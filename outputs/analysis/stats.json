@@ -14,6 +14,8 @@
   "eight_firm_ai_intensity_pct": 7.6,
   "gartner_to_vendor_labelled_ratio": 4.1,
   "eight_firm_share_of_gartner_ai_services_pct": 2.7,
+  "gartner_it_services_2026_usd_bn": 1866.9,
+  "implied_vendor_labelled_usd_bn": 142.1,
   "scenario_calibration": {
     "start_ai_usd_bn": 15.8,
     "start_total_usd_bn": 207.8,

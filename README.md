@@ -96,7 +96,7 @@ The test and evidence for each are in `outputs/analysis/hypotheses.csv` and on t
 
 | Deliverable | Where |
 |---|---|
-| Interactive web dashboard (filters for AI case and scenario, tooltips, table views, dark mode) | `docs/index.html` → GitHub Pages |
+| Interactive web dashboard: 8 tabs (overview, market, AI monetisation, AI vs core, positioning, 2030 scenario builder, hypotheses, method), market-to-money flow, revenue bridge, AI-share ribbons, treemap, filters, tooltips, table views, dark mode | `docs/index.html` → GitHub Pages |
 | Excel model: inputs, 300+ live formulas, Low/Mid/High and scenario dropdowns, checks sheet, Project 1 COUNTIFS join | `outputs/GenAI_Services_Market_Model.xlsx` |
 | Power BI star schema and step-by-step build guide with DAX and expected values | `powerbi/`, `guides/POWERBI_GUIDE.md` |
 | One-slide executive summary | `outputs/Executive_Summary.pptx` / `.pdf` |
@@ -120,7 +120,7 @@ data/raw/*.csv  ──clean.py──▶  data/processed  ──build_db.py──
   - **C:** estimate with a low/mid/high range (Capgemini, Cognizant, Wipro, Tech Mahindra).
 - **Python** (pandas) cleans the inputs, derives values, builds the AI pool and runs the scenarios; Spearman rank correlations are computed in pandas.
 - **SQL** does the analysis itself. Examples: share and growth, AI-pool ranges, core-vs-AI growth annualised with `POWER()`, ranking with `RANK()`, the join to Project 1, and a data-quality suite that stops the build if any check fails.
-- **Join to Project 1.** The 80 verified CI events from [ai-ci-tracker](https://github.com/lokpriye96/ai-ci-tracker) are loaded as a table and joined by company (H5).
+- **Join to Project 1.** The 80 verified CI events (snapshot of 22 Nov 2026; the live tracker has since grown to 92) from [ai-ci-tracker](https://github.com/lokpriye96/ai-ci-tracker) are loaded as a table and joined by company (H5).
 
 **SQL highlight.** Splitting AI and core revenue and annualising each (from `sql/03_core_vs_ai.sql`):
 

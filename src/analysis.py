@@ -57,7 +57,7 @@ def sizing(con) -> pd.DataFrame:
         ("A. Analyst top-down", "Gartner: worldwide AI services spending, 2026", g26, None, None,
          "Broadest definition: includes 'indirect' AI services where AI is embedded in ordinary projects.", "GARTNER_AI_SEP26"),
         ("B. Management view", "Infosys management: AI services market", 350, 300, 400,
-         "Stated as $300-400 bn; no year or definition given.", "INFY_MKT"),
+         "Management view (Infosys Investor AI Day, Feb-2026): stated as $300-400 bn, without a definition.", "INFY_MKT"),
         ("C. Bottom-up (this project)", "Eight firms' AI revenue run-rate, CY Q3 2026 x 4", pmid, plo, phi,
          f"Disclosed (TCS, HCLTech), derived (Infosys, Accenture) and estimated (others) - {pool.pool_pct_company_based.iloc[0]:.0f}% of the mid value rests on company figures.", "02_ai_pool.sql"),
         ("C. Bottom-up (this project)", "Implied vendor-labelled AI services market", pmid / eight_share, plo / eight_share, phi / eight_share,
@@ -72,6 +72,8 @@ def sizing(con) -> pd.DataFrame:
         "eight_firm_ai_intensity_pct": round(pmid / rev8 * 100, 1),
         "gartner_to_vendor_labelled_ratio": round(g26 / implied, 1),
         "eight_firm_share_of_gartner_ai_services_pct": round(pmid / g26 * 100, 1),
+        "gartner_it_services_2026_usd_bn": round(its26, 1),
+        "implied_vendor_labelled_usd_bn": round(implied, 1),
     }
     return df.round(1), notes
 
@@ -86,6 +88,11 @@ def hypotheses(con) -> tuple[pd.DataFrame, dict]:
 
     rho_ai_growth = spearman(mom.ai_share_of_revenue_pct, mom.revenue_yoy_cc_pct)
     rho_mom_ai = spearman(mom.p1_events, mom.ai_share_of_revenue_pct)
+    _ev = mom.p1_events.sort_values(ascending=False)
+    _top = _ev.head(3)
+    lead_txt = ("Most active announcers: " + ", ".join(f"{c} ({int(n)})" for c, n in _top.items())
+                + f"; they grew {mom.loc[_top.index,'revenue_yoy_cc_pct'].min():.1f}–{mom.loc[_top.index,'revenue_yoy_cc_pct'].max():.1f}% in constant currency.")
+    cap_ev = int(_ev.get("Capgemini", 0))
     rho_mom_growth = spearman(mom.p1_events, mom.revenue_yoy_cc_pct)
     disclosed = mom[mom.ai_disclosure_grade.isin(["A", "B"])]
     rho_ai_growth_disclosed = spearman(disclosed.ai_share_of_revenue_pct, disclosed.revenue_yoy_cc_pct)
@@ -139,8 +146,8 @@ def hypotheses(con) -> tuple[pd.DataFrame, dict]:
         {"id": "H5", "hypothesis": "Announcement momentum (Project 1's CI events) predicts AI monetisation.",
          "test": "Spearman rank correlation of verified Project 1 events per firm against AI share of revenue and against growth.",
          "evidence": (f"Rank correlations (n=8): events vs AI share {rho_mom_ai:+.2f} (p={p_mom_ai:.2f}); events vs growth {rho_mom_growth:+.2f} (p={p_mom_growth:.2f}, not significant). "
-                      f"HCLTech and Cognizant lead on event count (12 each), with TCS and Wipro on 11. "
-                      f"Wipro's revenue is flat and it discloses no AI revenue; Capgemini has no frontier-lab ties and the fastest growth (11.7% incl. WNS)."),
+                      f"{lead_txt} "
+                      f"Wipro's revenue is flat and it discloses no AI revenue; Capgemini, with {cap_ev} events, grew fastest (11.7% incl. WNS)."),
          "verdict": "Not supported: announcement counts do not predict AI revenue or growth (n=8, not significant)",
          "so_what": "Partnership press releases are a weak lead indicator. A CI programme should weight disclosed AI revenue, core growth and bookings above announcement counts. That is the main design lesson carried back to Project 1."},
     ]

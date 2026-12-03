@@ -1021,7 +1021,7 @@
    "value_usd_bn": 350.0,
    "low_usd_bn": 300.0,
    "high_usd_bn": 400.0,
-   "reading": "Stated as $300-400 bn; no year or definition given.",
+   "reading": "Management view (Infosys Investor AI Day, Feb-2026): stated as $300-400 bn, without a definition.",
    "source": "INFY_MKT"
   },
   {
@@ -1048,7 +1048,9 @@
   "eight_firm_share_of_gartner_it_services_pct": 11.1,
   "eight_firm_ai_intensity_pct": 7.6,
   "gartner_to_vendor_labelled_ratio": 4.1,
-  "eight_firm_share_of_gartner_ai_services_pct": 2.7
+  "eight_firm_share_of_gartner_ai_services_pct": 2.7,
+  "gartner_it_services_2026_usd_bn": 1866.9,
+  "implied_vendor_labelled_usd_bn": 142.1
  },
  "hypotheses": [
   {
@@ -1087,7 +1089,7 @@
    "id": "H5",
    "hypothesis": "Announcement momentum (Project 1's CI events) predicts AI monetisation.",
    "test": "Spearman rank correlation of verified Project 1 events per firm against AI share of revenue and against growth.",
-   "evidence": "Rank correlations (n=8): events vs AI share -0.14 (p=0.75); events vs growth -0.57 (p=0.14, not significant). HCLTech and Cognizant lead on event count (12 each), with TCS and Wipro on 11. Wipro's revenue is flat and it discloses no AI revenue; Capgemini has no frontier-lab ties and the fastest growth (11.7% incl. WNS).",
+   "evidence": "Rank correlations (n=8): events vs AI share -0.14 (p=0.75); events vs growth -0.57 (p=0.14, not significant). Most active announcers: Cognizant (12), HCLTech (12), TCS (11); they grew 2.6\u20134.8% in constant currency. Wipro's revenue is flat and it discloses no AI revenue; Capgemini, with 9 events, grew fastest (11.7% incl. WNS).",
    "verdict": "Not supported: announcement counts do not predict AI revenue or growth (n=8, not significant)",
    "so_what": "Partnership press releases are a weak lead indicator. A CI programme should weight disclosed AI revenue, core growth and bookings above announcement counts. That is the main design lesson carried back to Project 1."
   }
