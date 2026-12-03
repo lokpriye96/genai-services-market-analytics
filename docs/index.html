@@ -3495,6 +3495,24 @@ addEventListener("beforeprint",()=>{Object.values(R).flat().forEach(fn=>{try{fn(
 renderAssum();renderSources();document.getElementById("nSrc").textContent=D.sources.length;renderFocus();lastW=wrapW();
 showTab(location.hash.slice(1)||"overview");
 </script>
+<script>
+/* Visitor insights for GoatCounter: anonymous, no personal data. Each event counts once per visit. */
+(function () {
+  const P = 'P2 Market analytics', sent = new Set();
+  function track(name) {
+    if (sent.has(name)) return; sent.add(name);
+    const go = () => { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({path: P + ' · ' + name, title: name, event: true}); return true; } return false; };
+    if (!go()) { let n = 0; const t = setInterval(() => { if (go() || ++n > 20) clearInterval(t); }, 500); }
+  }
+  window.track = track;
+  let secs = 0;
+  setInterval(() => { if (document.visibilityState !== 'visible') return; secs += 5;
+    if (secs === 30) track('Engaged 30s+'); if (secs === 120) track('Engaged 2 min+'); if (secs === 300) track('Engaged 5 min+'); }, 5000);
+  addEventListener('scroll', () => { const h = document.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > .9) track('Scrolled to the end'); }, {passive: true});
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="http"]'); if (!a || a.host === location.host) return;
+    track('Opened link · ' + a.host.replace(/^www\./, '')); }, true);
+})();
+</script>
 <script data-goatcounter="https://utkarsh-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
