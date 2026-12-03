@@ -176,16 +176,38 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 .theme-btn{white-space:nowrap;float:none;flex:0 0 auto}
 @media (max-width:600px){.filters .grp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.filters .grp::-webkit-scrollbar{display:none}.filters{gap:10px}}
 .filters .pill{white-space:nowrap;flex:0 0 auto}.filters .gl{white-space:nowrap}
+
+/* ---- colour layer ---- */
+.hero{position:relative;border:1px solid var(--border);border-radius:16px;padding:22px 24px 20px;overflow:hidden;
+ background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c1) 21%,transparent) 0%,transparent 55%),radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--c7) 19%,transparent) 0%,transparent 55%),radial-gradient(80% 120% at 60% 120%,color-mix(in srgb,var(--c3) 13%,transparent) 0%,transparent 60%),var(--surface-1)}
+.hero .eyebrow{color:color-mix(in srgb,var(--c1) 70%,var(--text-primary))}
+.hero h1 .hl{background:linear-gradient(90deg,var(--c1),var(--c7));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .badges span{background:color-mix(in srgb,var(--surface-1) 70%,transparent);border-color:color-mix(in srgb,var(--c1) 25%,var(--border))}
+.hero .theme-btn{background:color-mix(in srgb,var(--surface-1) 80%,transparent)}
+.tabs button[aria-selected="true"]{background:linear-gradient(90deg,var(--c1),var(--c7));color:#fff}
+.tile{--ac:var(--c1);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 11%,var(--surface-1)),var(--surface-1) 75%);border-color:color-mix(in srgb,var(--ac) 32%,var(--border));border-top:3px solid var(--ac)}
+.tile:hover{border-color:var(--ac)}
+.tile .tic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);margin-bottom:8px}
+.tile .val{color:color-mix(in srgb,var(--ac) 35%,var(--text-primary))}
+.panel .card{border-top:3px solid var(--acc,var(--border))}
+.card.tint{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 7%,var(--surface-1)),var(--surface-1) 70%)}
+.fstep .fl{color:var(--text-primary)}
+.imp{background:color-mix(in srgb,var(--icc,var(--c1)) 7%,var(--surface-1));border-color:color-mix(in srgb,var(--icc,var(--c1)) 28%,var(--border))}
+.imp .lnk{color:var(--icc,var(--c1))}
+.next{background:linear-gradient(90deg,color-mix(in srgb,var(--c3) 12%,var(--surface-1)),color-mix(in srgb,var(--c1) 10%,var(--surface-1)));border-color:color-mix(in srgb,var(--c3) 35%,var(--border))}
+.hc{border-color:color-mix(in srgb,var(--c3) 20%,var(--border))}
+@media print{.hero{background:none}.tabs button[aria-selected="true"]{color:inherit;background:none}}
+.hero .question{font-size:15px}@media (min-width:1300px){.hero .question{white-space:nowrap}}
 </style>
 </head>
 <body>
 <div class="viz-root"><div class="wrap">
-<header class="top">
+<header class="top hero">
   <div class="top-row">
     <div class="eyebrow">Portfolio project 2 of 3 · Market analytics &amp; competitive dashboard · GenAI in IT services</div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark / light</button>
   </div>
-  <h1>AI is now a $16 bn business for eight IT services leaders, but at TCS and Infosys it is replacing core revenue, not adding to it</h1>
+  <h1>AI is now a <span class="hl">$16 bn business</span> for eight IT services leaders, but at TCS and Infosys it is <span class="hl">replacing core revenue</span>, not adding to it</h1>
   <p class="question"><b>Business question:</b> How big is the GenAI services revenue pool, who is actually monetising it, and is AI growing IT services firms or eating into their core business?</p>
   <p class="badges"><span>8 firms</span><span>Calendar Q3 2026</span><span>Public filings</span><span>Every AI figure graded A / B / C</span><span>Hover for detail · click to drill down</span></p>
 </header>
@@ -207,16 +229,16 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </div>
 
 <!-- ============ OVERVIEW ============ -->
-<section class="panel" id="p-overview" role="tabpanel">
+<section class="panel" id="p-overview" style="--acc:var(--c1)" role="tabpanel">
   <div class="kpis" id="kpis"></div>
   <div class="grid">
-    <div class="card wide">
+    <div class="card wide tint" style="--acc:var(--c7)">
       <h2>From market to money: how big is "AI services" really?</h2>
       <p class="takeaway" id="tkFlow"></p>
       <div class="flow" id="flow"></div>
       <div class="foot">Badges show each step as a share of the one before it. Bars are drawn to one scale, so the last bar is barely visible: that is the point.</div>
     </div>
-    <div class="card">
+    <div class="card" style="--acc:var(--c1)">
       <div class="tools"><button class="linkbtn" data-goto="monetise">Details →</button></div>
       <h2>Who earns the AI dollars?</h2>
       <p class="takeaway" id="tkMix8"></p>
@@ -224,7 +246,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
       <div id="cMix8"></div>
       <div class="foot">Top bar: share of the eight firms' revenue. Bottom bar: share of their AI revenue (selected estimate). Hover any segment.</div>
     </div>
-    <div class="card">
+    <div class="card" style="--acc:var(--c2)">
       <div class="tools"><button class="linkbtn" data-goto="core">Details →</button></div>
       <h2>Where the revenue went: <span class="bname"></span></h2>
       <p class="takeaway tk-bridge"></p>
@@ -233,7 +255,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
       <div id="cBridgeO"></div>
       <div class="foot">Quarterly revenue, USD m. Start → change in core (non-AI) → change in AI → end. Axis starts above zero to show the changes.</div>
     </div>
-    <div class="card wide">
+    <div class="card wide" style="--acc:var(--c3)">
       <h2>What it means</h2>
       <div class="impl" id="impl"></div>
     </div>
@@ -242,7 +264,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </section>
 
 <!-- ============ MARKET ============ -->
-<section class="panel" id="p-market" role="tabpanel" hidden>
+<section class="panel" id="p-market" style="--acc:var(--c7)" role="tabpanel" hidden>
   <div class="grid">
     <div class="card">
       <h2>Three ways to size AI services disagree by 4×</h2>
@@ -269,7 +291,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </section>
 
 <!-- ============ MONETISE ============ -->
-<section class="panel" id="p-monetise" role="tabpanel" hidden>
+<section class="panel" id="p-monetise" style="--acc:var(--c1)" role="tabpanel" hidden>
   <div class="grid">
     <div class="card">
       <div class="tools"><button class="linkbtn" data-table="tPool">Table</button></div>
@@ -307,7 +329,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </section>
 
 <!-- ============ CORE ============ -->
-<section class="panel" id="p-core" role="tabpanel" hidden>
+<section class="panel" id="p-core" style="--acc:var(--c2)" role="tabpanel" hidden>
   <div class="grid">
     <div class="card">
       <h2>Where the revenue went: <span class="bname"></span></h2>
@@ -337,7 +359,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </section>
 
 <!-- ============ POSITIONING ============ -->
-<section class="panel" id="p-position" role="tabpanel" hidden>
+<section class="panel" id="p-position" style="--acc:var(--c3)" role="tabpanel" hidden>
   <div class="grid">
     <div class="card">
       <h2>More AI revenue ≠ more growth (H3)</h2>
@@ -349,7 +371,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
       <h2>Announcements vs growth (H5)</h2>
       <p class="takeaway" id="tkMom"></p>
       <div id="cMom"></div>
-      <div class="foot">x: verified events per firm in the Project 1 snapshot of 22 Nov 2026 (80 events). y: revenue growth YoY, constant currency.</div>
+      <div class="foot">x: verified events per firm in Project 1 (92 events, as of 3 Dec 2026); dots with equal counts are nudged apart. y: revenue growth YoY, constant currency.</div>
     </div>
     <div class="card">
       <div class="tools"><button class="linkbtn" data-table="tProd">Table</button></div>
@@ -370,7 +392,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </section>
 
 <!-- ============ SCENARIOS ============ -->
-<section class="panel" id="p-scenarios" role="tabpanel" hidden>
+<section class="panel" id="p-scenarios" style="--acc:var(--c4)" role="tabpanel" hidden>
   <div class="card wide sim">
     <h2>Build your own 2030</h2>
     <p class="takeaway" id="tkSim"></p>
@@ -405,13 +427,13 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </section>
 
 <!-- ============ HYPOTHESES ============ -->
-<section class="panel" id="p-hyp" role="tabpanel" hidden>
+<section class="panel" id="p-hyp" style="--acc:var(--c3)" role="tabpanel" hidden>
   <p class="lead-in">Five hypotheses, each tested against the data. Click a card for the test and the evidence.</p>
   <div class="hcards" id="hcards"></div>
 </section>
 
 <!-- ============ METHOD ============ -->
-<section class="panel" id="p-method" role="tabpanel" hidden>
+<section class="panel" id="p-method" style="--acc:var(--c7)" role="tabpanel" hidden>
   <div class="grid">
     <div class="card">
       <h2>How to read this dashboard</h2>
@@ -852,8 +874,8 @@ const D = {
  "momentum": [
   {
    "company": "Cognizant",
-   "p1_events": 12,
-   "partnerships": 3,
+   "p1_events": 16,
+   "partnerships": 4,
    "frontier_lab_events": 2,
    "acquisitions": 3,
    "deals_gcc": 0,
@@ -866,9 +888,24 @@ const D = {
    "rank_growth": 4
   },
   {
+   "company": "TCS",
+   "p1_events": 15,
+   "partnerships": 6,
+   "frontier_lab_events": 3,
+   "acquisitions": 2,
+   "deals_gcc": 2,
+   "frontier_labs": "OpenAI,Mistral,Anthropic",
+   "ai_disclosure_grade": "A",
+   "ai_share_of_revenue_pct": 10.1,
+   "revenue_yoy_cc_pct": 2.8,
+   "rank_momentum": 2,
+   "rank_ai_intensity": 2,
+   "rank_growth": 5
+  },
+  {
    "company": "HCLTech",
-   "p1_events": 12,
-   "partnerships": 2,
+   "p1_events": 13,
+   "partnerships": 3,
    "frontier_lab_events": 2,
    "acquisitions": 2,
    "deals_gcc": 2,
@@ -876,24 +913,9 @@ const D = {
    "ai_disclosure_grade": "A",
    "ai_share_of_revenue_pct": 5.9,
    "revenue_yoy_cc_pct": 2.6,
-   "rank_momentum": 1,
+   "rank_momentum": 3,
    "rank_ai_intensity": 5,
    "rank_growth": 6
-  },
-  {
-   "company": "TCS",
-   "p1_events": 11,
-   "partnerships": 6,
-   "frontier_lab_events": 3,
-   "acquisitions": 2,
-   "deals_gcc": 1,
-   "frontier_labs": "OpenAI,Mistral,Anthropic",
-   "ai_disclosure_grade": "A",
-   "ai_share_of_revenue_pct": 10.1,
-   "revenue_yoy_cc_pct": 2.8,
-   "rank_momentum": 3,
-   "rank_ai_intensity": 2,
-   "rank_growth": 5
   },
   {
    "company": "Wipro",
@@ -906,7 +928,7 @@ const D = {
    "ai_disclosure_grade": "C",
    "ai_share_of_revenue_pct": 5.0,
    "revenue_yoy_cc_pct": 0.6,
-   "rank_momentum": 3,
+   "rank_momentum": 4,
    "rank_ai_intensity": 6,
    "rank_growth": 8
   },
@@ -926,6 +948,21 @@ const D = {
    "rank_growth": 7
   },
   {
+   "company": "Accenture",
+   "p1_events": 9,
+   "partnerships": 2,
+   "frontier_lab_events": 2,
+   "acquisitions": 4,
+   "deals_gcc": 2,
+   "frontier_labs": "OpenAI,Anthropic",
+   "ai_disclosure_grade": "B",
+   "ai_share_of_revenue_pct": 7.4,
+   "revenue_yoy_cc_pct": 7.0,
+   "rank_momentum": 6,
+   "rank_ai_intensity": 4,
+   "rank_growth": 3
+  },
+  {
    "company": "Capgemini",
    "p1_events": 9,
    "partnerships": 2,
@@ -941,24 +978,9 @@ const D = {
    "rank_growth": 1
   },
   {
-   "company": "Accenture",
-   "p1_events": 8,
-   "partnerships": 2,
-   "frontier_lab_events": 2,
-   "acquisitions": 4,
-   "deals_gcc": 1,
-   "frontier_labs": "OpenAI,Anthropic",
-   "ai_disclosure_grade": "B",
-   "ai_share_of_revenue_pct": 7.4,
-   "revenue_yoy_cc_pct": 7.0,
-   "rank_momentum": 7,
-   "rank_ai_intensity": 4,
-   "rank_growth": 3
-  },
-  {
    "company": "Tech Mahindra",
-   "p1_events": 7,
-   "partnerships": 4,
+   "p1_events": 9,
+   "partnerships": 6,
    "frontier_lab_events": 0,
    "acquisitions": 1,
    "deals_gcc": 0,
@@ -966,7 +988,7 @@ const D = {
    "ai_disclosure_grade": "C",
    "ai_share_of_revenue_pct": 5.0,
    "revenue_yoy_cc_pct": 7.2,
-   "rank_momentum": 8,
+   "rank_momentum": 6,
    "rank_ai_intensity": 6,
    "rank_growth": 2
   }
@@ -984,7 +1006,7 @@ const D = {
    "bookings_basis": "new bookings (quarter)",
    "rev_per_employee_k_usd": 91.8,
    "headcount_yoy_pct": 4.5,
-   "p1_events": 8,
+   "p1_events": 9,
    "p1_frontier_lab_events": 2
   },
   {
@@ -999,7 +1021,7 @@ const D = {
    "bookings_basis": "TCV (quarter)",
    "rev_per_employee_k_usd": 51.1,
    "headcount_yoy_pct": 0.8,
-   "p1_events": 11,
+   "p1_events": 15,
    "p1_frontier_lab_events": 3
   },
   {
@@ -1029,7 +1051,7 @@ const D = {
    "bookings_basis": "derived: trailing-12-month bookings 28700 / 4",
    "rev_per_employee_k_usd": 63.0,
    "headcount_yoy_pct": 2.9,
-   "p1_events": 12,
+   "p1_events": 16,
    "p1_frontier_lab_events": 2
   },
   {
@@ -1059,7 +1081,7 @@ const D = {
    "bookings_basis": "new bookings (quarter)",
    "rev_per_employee_k_usd": 64.7,
    "headcount_yoy_pct": 1.6,
-   "p1_events": 12,
+   "p1_events": 13,
    "p1_frontier_lab_events": 2
   },
   {
@@ -1089,7 +1111,7 @@ const D = {
    "bookings_basis": "TCV (quarter)",
    "rev_per_employee_k_usd": 44.5,
    "headcount_yoy_pct": -0.3,
-   "p1_events": 7,
+   "p1_events": 9,
    "p1_frontier_lab_events": 0
   }
  ],
@@ -1554,7 +1576,7 @@ const D = {
    "id": "H5",
    "hypothesis": "Announcement momentum (Project 1's CI events) predicts AI monetisation.",
    "test": "Spearman rank correlation of verified Project 1 events per firm against AI share of revenue and against growth.",
-   "evidence": "Rank correlations (n=8): events vs AI share -0.14 (p=0.75); events vs growth -0.57 (p=0.14, not significant). Most active announcers: Cognizant (12), HCLTech (12), TCS (11); they grew 2.6\u20134.8% in constant currency. Wipro's revenue is flat and it discloses no AI revenue; Capgemini, with 9 events, grew fastest (11.7% incl. WNS).",
+   "evidence": "Rank correlations (n=8): events vs AI share -0.12 (p=0.77); events vs growth -0.51 (p=0.19, not significant). Most active announcers: Cognizant (16), TCS (15), HCLTech (13); they grew 2.6\u20134.8% in constant currency. Wipro's revenue is flat and it discloses no AI revenue; Capgemini, with 9 events, grew fastest (11.7% incl. WNS).",
    "verdict": "Not supported: announcement counts do not predict AI revenue or growth (n=8, not significant)",
    "so_what": "Partnership press releases are a weak lead indicator. A CI programme should weight disclosed AI revenue, core growth and bookings above announcement counts. That is the main design lesson carried back to Project 1."
   }
@@ -1562,11 +1584,11 @@ const D = {
  "stats": {
   "spearman_ai_intensity_vs_growth_all8": -0.05,
   "spearman_ai_intensity_vs_growth_disclosers": -0.4,
-  "spearman_p1_events_vs_ai_intensity": -0.14,
-  "spearman_p1_events_vs_growth": -0.57,
+  "spearman_p1_events_vs_ai_intensity": -0.12,
+  "spearman_p1_events_vs_growth": -0.51,
   "p_value_ai_intensity_vs_growth_all8": 0.91,
-  "p_value_p1_events_vs_ai_intensity": 0.75,
-  "p_value_p1_events_vs_growth": 0.14,
+  "p_value_p1_events_vs_ai_intensity": 0.77,
+  "p_value_p1_events_vs_growth": 0.19,
   "median_decoupling_gap_pp": 1.4,
   "eight_firm_yoy_usd_pct": 5.12,
   "gartner_it_services_growth_2026_pct": 8.69
@@ -1803,7 +1825,37 @@ const D = {
    "counterparty": null,
    "counterparty_type": "Academic",
    "headline": "Cognizant opens AI training centre in Chennai",
-   "source_url": "https://www.moneycontrol.com/artificial-intelligence/cognizant-opens-chennai-training-centre-targets-15-000-ai-certified-employees-article-14085042.html"
+   "source_url": "https://www.dtnext.in/news/business/cognizant-unveils-immersive-learning-centre-in-chennai"
+  },
+  {
+   "event_id": "CTS-012",
+   "company": "Cognizant",
+   "event_date": "2026-11-18",
+   "event_type": "Launch",
+   "counterparty": "NVIDIA",
+   "counterparty_type": "Chip / compute",
+   "headline": "Cognizant launches NVIDIA-built Patient Hub Operations for patient access",
+   "source_url": "https://finviz.com/news/424657/introducing-cognizant-patient-hub-operations-ai-enabled-patient-access-offering-designed-to-shorten-the-path-from-prescription-to-therapy"
+  },
+  {
+   "event_id": "CTS-013",
+   "company": "Cognizant",
+   "event_date": "2026-11-18",
+   "event_type": "Partnership",
+   "counterparty": "Qualys",
+   "counterparty_type": "Software product",
+   "headline": "Cognizant joins Qualys Global mROC Alliance for AI-enabled cyber risk operations",
+   "source_url": "https://www.qualys.com/company/newsroom/news-releases/usa/cognizant-joins-qualys-global-mroc-alliance-deliver-managed-risk-operations-frontier-ai-era"
+  },
+  {
+   "event_id": "HCL-016",
+   "company": "HCLTech",
+   "event_date": "2026-11-17",
+   "event_type": "Partnership",
+   "counterparty": "Cohere",
+   "counterparty_type": "AI-native firm",
+   "headline": "HCLTech and Cohere partner to deliver sovereign AI",
+   "source_url": "https://www.hcltech.com/press-releases/hcltech-and-cohere-partner-build-and-deliver-sovereign-ai"
   },
   {
    "event_id": "CAP-011",
@@ -1846,16 +1898,6 @@ const D = {
    "source_url": "https://cxotoday.com/media-coverage/cognizant-formulates-25000-person-claude-delivery-group-to-drive-enterprise-managed-ai-operations/"
   },
   {
-   "event_id": "CAP-007",
-   "company": "Capgemini",
-   "event_date": "2026-11-09",
-   "event_type": "Partnership",
-   "counterparty": "European Commission AI Office (with Wavestone, LNE)",
-   "counterparty_type": "Public institution",
-   "headline": "Capgemini to lead EU consortium assessing advanced AI risks",
-   "source_url": "https://www.engineering.com/capgemini-to-lead-eu-consortium-assessing-advanced-ai-risks/"
-  },
-  {
    "event_id": "CAP-008",
    "company": "Capgemini",
    "event_date": "2026-11-09",
@@ -1868,12 +1910,42 @@ const D = {
   {
    "event_id": "CTS-011",
    "company": "Cognizant",
-   "event_date": "2026-11-08",
+   "event_date": "2026-11-06",
    "event_type": "Acquisition",
    "counterparty": "Wizeline",
    "counterparty_type": "Engineering services firm",
    "headline": "Cognizant acquires AI-native digital engineering firm Wizeline",
-   "source_url": "https://pulse2.com/cognizant-acquires-wizeline-to-expand-ai-native-digital-engineering-and-product-development-services/"
+   "source_url": "https://www.unite.ai/?p=507327"
+  },
+  {
+   "event_id": "CAP-007",
+   "company": "Capgemini",
+   "event_date": "2026-11-05",
+   "event_type": "Partnership",
+   "counterparty": "European Commission AI Office (with Wavestone, LNE)",
+   "counterparty_type": "Client",
+   "headline": "Capgemini to lead EU consortium assessing advanced AI risks",
+   "source_url": "https://www.capgemini.com/news/press-releases/capgemini-selected-to-lead-european-commission-consortium-for-ai-safety-and-cyber-risk-assessment-of-advanced-ai-models/"
+  },
+  {
+   "event_id": "ACN-010",
+   "company": "Accenture",
+   "event_date": "2026-11-05",
+   "event_type": "Deal / GCC",
+   "counterparty": "Mondel\u0113z International",
+   "counterparty_type": "Client",
+   "headline": "Accenture and Mondel\u0113z apply agentic AI to Order-to-Cash",
+   "source_url": "https://newsroom.accenture.com/news/2026/mondelez-international-and-accenture-transform-order-to-cash-with-ai"
+  },
+  {
+   "event_id": "TCS-016",
+   "company": "TCS",
+   "event_date": "2026-11-04",
+   "event_type": "Launch",
+   "counterparty": null,
+   "counterparty_type": null,
+   "headline": "TCS Enterprise AI Study: 84% cite productivity, only 10% let AI act without human approval",
+   "source_url": "https://www.tcs.com/content/dam/global-tcs/en/pdfs/insights/global-studies/report/enterprise-ai-study-key-findings.pdf"
   },
   {
    "event_id": "HCL-010",
@@ -1906,6 +1978,16 @@ const D = {
    "source_url": "https://www.staffingindustry.com/news/global-daily-news/capgeminis-q3-revenue-jumps-117-on-acquisitions"
   },
   {
+   "event_id": "CTS-016",
+   "company": "Cognizant",
+   "event_date": "2026-10-29",
+   "event_type": "Financial disclosure",
+   "counterparty": null,
+   "counterparty_type": null,
+   "headline": "Cognizant Q3 2026: revenue +4.8% cc; over 50% of code AI-assisted",
+   "source_url": "https://www.morningstar.com/news/pr-newswire/20261029ny84050/cognizant-reports-third-quarter-2026-results"
+  },
+  {
    "event_id": "INF-011",
    "company": "Infosys",
    "event_date": "2026-10-23",
@@ -1914,6 +1996,16 @@ const D = {
    "counterparty_type": null,
    "headline": "Infosys AI revenue reaches 10.5% of quarterly revenue",
    "source_url": "https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000044/exv99w02.htm"
+  },
+  {
+   "event_id": "TEM-011",
+   "company": "Tech Mahindra",
+   "event_date": "2026-10-22",
+   "event_type": "Partnership",
+   "counterparty": "SpaceXSI",
+   "counterparty_type": "AI-native firm",
+   "headline": "Tech Mahindra partners with SpaceXSI on AI-assisted software engineering",
+   "source_url": "https://www.mahindra.com/news-room/press-release/en/tech-mahindra-and-spacexsi-collaborate-to-accelerate-ai-powered-software-engineering-and-application-modernization"
   },
   {
    "event_id": "ACN-007",
@@ -1993,7 +2085,17 @@ const D = {
    "counterparty": null,
    "counterparty_type": null,
    "headline": "TCS annualised AI revenue reaches $3.1B (>10% of revenue)",
-   "source_url": "https://www.staffingindustry.com/news/global-daily-news/tcs-q2-revenue-climbs-28-as-ai-business-tops-3-billion"
+   "source_url": "https://pulse2.com/tcs-q2-revenue-rises-11-2-to-7-56-billion-%e2%82%b973188-crore-as-annualized-ai-revenue-reaches-3-1-billion/"
+  },
+  {
+   "event_id": "TEM-006",
+   "company": "Tech Mahindra",
+   "event_date": "2026-10-06",
+   "event_type": "Partnership",
+   "counterparty": "Google Cloud",
+   "counterparty_type": "Hyperscaler",
+   "headline": "Tech Mahindra expands Google Cloud partnership for agentic AI; 12,500+ staff to train on Gemini",
+   "source_url": "https://www.zawya.com/en/press-release/companies-news/tech-mahindra-expands-agentic-ai-readiness-with-google-cloud-gemini-enterprise-1517787"
   },
   {
    "event_id": "CTS-007",
@@ -2006,26 +2108,6 @@ const D = {
    "source_url": "https://finviz.com/news/398580/cognizant-launches-cognizant-activate-to-bring-enterprise-ai-transformation-for-emerging-enterprises"
   },
   {
-   "event_id": "TEM-006",
-   "company": "Tech Mahindra",
-   "event_date": "2026-10-05",
-   "event_type": "Partnership",
-   "counterparty": "Google Cloud",
-   "counterparty_type": "Hyperscaler",
-   "headline": "Tech Mahindra expands Google Cloud partnership for agentic AI; 12,500+ staff to train on Gemini",
-   "source_url": "https://www.zawya.com/en/press-release/companies-news/tech-mahindra-expands-agentic-ai-readiness-with-google-cloud-gemini-enterprise-1517787"
-  },
-  {
-   "event_id": "TCS-008",
-   "company": "TCS",
-   "event_date": "2026-10-02",
-   "event_type": "Deal / GCC",
-   "counterparty": "Best Buy",
-   "counterparty_type": "Client",
-   "headline": "TCS to take over Best Buy's India GCC as an AI Capability Centre",
-   "source_url": "https://www.tcs.com/who-we-are/newsroom/press-release/best-buys-global-capability-center-india-transition-tcs"
-  },
-  {
    "event_id": "ACN-005",
    "company": "Accenture",
    "event_date": "2026-10-01",
@@ -2033,7 +2115,17 @@ const D = {
    "counterparty": null,
    "counterparty_type": null,
    "headline": "Accenture: $4.9B across 17 acquisitions in FY26",
-   "source_url": "https://stocktwits.com/news-articles/markets/equity/accenture-acquires-sagacity-to-expand-ai-driven-customer-services-in-uk-ireland/cZxBLMKRBor"
+   "source_url": "https://www.zacks.com/stock/news/2999480/accenture-q4-earnings-call-sees-ai-demand-broaden-into-fy27"
+  },
+  {
+   "event_id": "TCS-008",
+   "company": "TCS",
+   "event_date": "2026-10-01",
+   "event_type": "Deal / GCC",
+   "counterparty": "Best Buy",
+   "counterparty_type": "Client",
+   "headline": "TCS to take over Best Buy's India GCC as an AI Capability Centre",
+   "source_url": "https://www.tcs.com/who-we-are/newsroom/press-release/best-buys-global-capability-center-india-transition-tcs"
   },
   {
    "event_id": "INF-007",
@@ -2053,7 +2145,7 @@ const D = {
    "counterparty": "Robotiq.ai",
    "counterparty_type": "Software product",
    "headline": "HCLSoftware to acquire RPA platform Robotiq.ai",
-   "source_url": "https://www.reworked.co/the-wire/hclsoftware-to-acquire-robotiq-ai-strengthening-enterprise-agentic-automation/"
+   "source_url": "https://www.hcltech.com/press-releases/hclsoftware-acquire-robotiqai-strengthening-enterprise-agentic-automation"
   },
   {
    "event_id": "CTS-006",
@@ -2083,17 +2175,7 @@ const D = {
    "counterparty": "ITC Federal (buyer)",
    "counterparty_type": "Buyer",
    "headline": "Capgemini agrees to sell Capgemini Government Solutions",
-   "source_url": "https://www.capgemini.com/co-es/news/press-releases/capgemini-firma-un-acuerdo-definitivo-para-vender-capgemini-government-solutions/"
-  },
-  {
-   "event_id": "CTS-005",
-   "company": "Cognizant",
-   "event_date": "2026-09-09",
-   "event_type": "Talent / CoE",
-   "counterparty": null,
-   "counterparty_type": null,
-   "headline": "Cognizant commits to 5,000 Frontier engineers + 10,000 AI operators",
-   "source_url": "https://www.techpartner.news/news/cognizant-commits-to-5000-ai-certified-engineers-and-10000-business-operators-628760"
+   "source_url": "https://www.capgemini.com/us-en/news/press-releases/capgemini-signs-a-definitive-agreement-to-sell-capgemini-government-solutions/"
   },
   {
    "event_id": "TEM-008",
@@ -2103,7 +2185,17 @@ const D = {
    "counterparty": "AWS",
    "counterparty_type": "Hyperscaler",
    "headline": "Tech Mahindra opens AWS Agentic Process Transformation Center",
-   "source_url": "https://finance.yahoo.com/technology/ai/articles/tech-mahindra-launches-aws-agentic-130000684.html"
+   "source_url": "https://www.mahindra.com/news-room/press-release/en/tech-mahindra-launches-aws-agentic-process-transformation-coe-to-redefine-ai-led-business-operations"
+  },
+  {
+   "event_id": "TEM-010",
+   "company": "Tech Mahindra",
+   "event_date": "2026-08-28",
+   "event_type": "Partnership",
+   "counterparty": "Rezolve Ai",
+   "counterparty_type": "AI-native firm",
+   "headline": "Tech Mahindra and Rezolve Ai form global agentic commerce alliance",
+   "source_url": "https://www.techmahindra.com/insights/news/rezolve-ai-and-techm-forge-global-alliance-bring-agentic-commerce-enterprise-scale/"
   },
   {
    "event_id": "WIP-008",
@@ -2138,7 +2230,7 @@ const D = {
   {
    "event_id": "HCL-008",
    "company": "HCLTech",
-   "event_date": "2026-07-17",
+   "event_date": "2026-07-16",
    "event_type": "Deal / GCC",
    "counterparty": "Guardian Life",
    "counterparty_type": "Client",
@@ -2153,7 +2245,37 @@ const D = {
    "counterparty": "Own AI data centres",
    "counterparty_type": "Infrastructure",
    "headline": "HCLTech board approves up to \u20b93,500 crore for India AI data centres",
-   "source_url": "https://www.sahi.com/news/hcltech-signs-7-year-ai-deal-with-guardian-acquires-india-gcc-for-10-5-million-2229-PE1_COR"
+   "source_url": "https://www.hcltech.com/press-releases/hcltech-launches-full-stack-ai-offering-powered-new-ai-data-center-investment"
+  },
+  {
+   "event_id": "TCS-014",
+   "company": "TCS",
+   "event_date": "2026-07-13",
+   "event_type": "Deal / GCC",
+   "counterparty": "ABB",
+   "counterparty_type": "Client",
+   "headline": "TCS wins multi-year ABB deal to run global network operations with AI",
+   "source_url": "https://www.tcs.com/who-we-are/newsroom/press-release/tcs-and-abb-sign-multi-million-multi-year-deal-to-transform-global-network-operations-with-ai"
+  },
+  {
+   "event_id": "TCS-015",
+   "company": "TCS",
+   "event_date": "2026-07-12",
+   "event_type": "Talent / CoE",
+   "counterparty": null,
+   "counterparty_type": null,
+   "headline": "TCS plans up to 8,900 forward-deployed AI engineers and eyes AI acquisitions",
+   "source_url": "https://business-standard.com/companies/news/tcs-plans-up-to-8-900-ai-deployment-engineers-seeks-ai-acquisitions-126071200332_1.html"
+  },
+  {
+   "event_id": "CTS-005",
+   "company": "Cognizant",
+   "event_date": "2026-07-09",
+   "event_type": "Talent / CoE",
+   "counterparty": null,
+   "counterparty_type": null,
+   "headline": "Cognizant commits to 5,000 Frontier engineers + 10,000 AI operators",
+   "source_url": "https://finviz.com/news/366814/cognizant-to-scale-to-5000-frontier-certified-engineers-and-10000-frontier-business-operators"
   },
   {
    "event_id": "HCL-005",
@@ -2186,6 +2308,16 @@ const D = {
    "source_url": "https://www.wipro.com/newsroom/press-releases/2026/metro-ag-achieves-major-milestone-in-partnership-with-wipro-towards-ai-led-transformation/"
   },
   {
+   "event_id": "CTS-015",
+   "company": "Cognizant",
+   "event_date": "2026-06-18",
+   "event_type": "Launch",
+   "counterparty": "Pearson",
+   "counterparty_type": "Academic",
+   "headline": "Cognizant and Pearson study: AI already does over a third of entry-level tasks",
+   "source_url": "https://news.cognizant.com/2026-06-18-37-of-Entry-Level-Tasks-in-India-Already-Done-by-AI,-Finds-Cognizant-and-Pearson-Study"
+  },
+  {
    "event_id": "HCL-004",
    "company": "HCLTech",
    "event_date": "2026-06-15",
@@ -2204,6 +2336,16 @@ const D = {
    "counterparty_type": "Frontier model lab",
    "headline": "TCS becomes Global Premier Partner for Anthropic's Claude",
    "source_url": "https://w.media/tcs-partners-with-anthropic-to-drive-enterprise-ai-adoption/"
+  },
+  {
+   "event_id": "TCS-018",
+   "company": "TCS",
+   "event_date": "2026-06-09",
+   "event_type": "Financial disclosure",
+   "counterparty": null,
+   "counterparty_type": null,
+   "headline": "TCS chairman cites $2.4B annualised AI revenue for Q4 FY26",
+   "source_url": "https://www.businesstoday.in/technology/news/story/tcs-could-soon-have-as-many-ai-agents-as-employees-says-n-chandrasekaran-535748-2026-06-09"
   },
   {
    "event_id": "WIP-007",
@@ -2233,7 +2375,7 @@ const D = {
    "counterparty": "ServiceNow",
    "counterparty_type": "Enterprise platform",
    "headline": "Wipro expands ServiceNow partnership for agentic workflows",
-   "source_url": "https://www.analyticsinsight.net/press-release/wipro-expands-servicenow-partnership-to-embed-agentic-ai-workflows-across-core-enterprise-functions"
+   "source_url": "https://wipro.com/newsroom/press-releases/2026/wipro-expands-servicenow-partnership-to-embed-agentic-ai-workflows-across-core-enterprise-functions/"
   },
   {
    "event_id": "TEM-002",
@@ -2343,7 +2485,7 @@ const D = {
    "counterparty": null,
    "counterparty_type": null,
    "headline": "HCLTech launches AI Force 2.0 agentic platform",
-   "source_url": "https://www.hcltech.com/ja-jp/press-releases/hcltech-launches-ai-force-20-deliver-enterprise-grade-agentic-ai"
+   "source_url": "https://www.hcltech.com/press-releases/hcltech-launches-hcltech-ai-force-20-deliver-enterprise-grade-agentic-ai"
   },
   {
    "event_id": "INF-004",
@@ -2363,17 +2505,17 @@ const D = {
    "counterparty": "Stratus",
    "counterparty_type": "Domain consultancy",
    "headline": "Infosys to acquire P&C insurance specialist Stratus",
-   "source_url": "https://ibsintelligence.com/ibsi-news/infosys-acquires-stratus-to-boost-insurance-capabilities/"
+   "source_url": "https://www.outlookbusiness.com/corporate/infosys-to-acquire-optimum-healthcare-it-stratus-global-in-560-million-deals"
   },
   {
    "event_id": "TEM-001",
    "company": "Tech Mahindra",
-   "event_date": "2026-03-06",
+   "event_date": "2026-03-05",
    "event_type": "Launch",
    "counterparty": "Microsoft",
    "counterparty_type": "Hyperscaler",
    "headline": "Tech Mahindra and Microsoft launch ontology-driven agentic AI platform",
-   "source_url": "https://www.mahindra.com/news-room/press-release/en/tech-mahindra-collaborates-with-microsoft-to-launch-ontology-driven-agentic-ai-platform-to-accelerate-telecom-and-data-mesh-transformation"
+   "source_url": "https://www.techmahindra.com/insights/press-releases/techm-collaborates-with-microsoft-to-launch-ontology-driven-agentic-ai-platform/"
   },
   {
    "event_id": "ACN-004",
@@ -2486,16 +2628,6 @@ const D = {
    "source_url": "https://www.autocarpro.in/news/tcs-and-amd-form-strategic-partnership-to-accelerate-enterprise-ai-deployment-130588?amp=1"
   },
   {
-   "event_id": "CTS-002",
-   "company": "Cognizant",
-   "event_date": "2026-01-09",
-   "event_type": "Partnership",
-   "counterparty": "Microsoft",
-   "counterparty_type": "Hyperscaler",
-   "headline": "Cognizant and Microsoft sign multi-year co-build, co-sell deal",
-   "source_url": "https://www.techpartner.news/news/cognizant-and-microsoft-partner-to-co-build-ai-solutions-622862"
-  },
-  {
    "event_id": "ACN-003",
    "company": "Accenture",
    "event_date": "2026-01-06",
@@ -2516,6 +2648,16 @@ const D = {
    "source_url": "https://www.verdict.co.uk/news/cognizant-acquires-3cloud/"
   },
   {
+   "event_id": "CTS-002",
+   "company": "Cognizant",
+   "event_date": "2025-12-18",
+   "event_type": "Partnership",
+   "counterparty": "Microsoft",
+   "counterparty_type": "Hyperscaler",
+   "headline": "Cognizant and Microsoft sign multi-year co-build, co-sell deal",
+   "source_url": "https://finviz.com/news/257309/cognizant-and-microsoft-expand-partnership-to-advance-ai-transformation-and-frontier-firm-experiences"
+  },
+  {
    "event_id": "TCS-009",
    "company": "TCS",
    "event_date": "2025-12-10",
@@ -2523,7 +2665,7 @@ const D = {
    "counterparty": "Coastal Cloud",
    "counterparty_type": "Domain consultancy",
    "headline": "TCS buys Salesforce consultancy Coastal Cloud, its largest acquisition",
-   "source_url": "https://www.moneycontrol.com/news/business/information-technology/tcs-salesforce-consulting-bets-gives-it-an-edge-over-rivals-in-agentic-ai-say-analysts-13721696.html"
+   "source_url": "https://www.business-standard.com/companies/news/tcs-to-acquire-coastal-cloud-in-all-cash-700-million-deal-125121001365_1.html"
   },
   {
    "event_id": "ACN-002",
@@ -2593,7 +2735,7 @@ const D = {
    "counterparty": "OpenAI",
    "counterparty_type": "Frontier model lab",
    "headline": "HCLTech signs multi-year strategic partnership with OpenAI",
-   "source_url": "https://itbrief.com.au/story/hcltech-partners-with-openai-to-drive-enterprise-ai-adoption"
+   "source_url": "https://www.hcltech.com/press-releases/hcltech-and-openai-collaborate-drive-enterprise-scale-ai-adoption"
   }
  ],
  "sources": [
@@ -3039,7 +3181,7 @@ const ST = D.stats, SN = D.sizing_notes;
 const aiOf = c => POOL[c]["ai_runrate_"+state.case+"_usd_bn"];
 const poolTot = () => COS.reduce((a,c)=>a+aiOf(c),0);
 const revTot = COS.reduce((a,c)=>a+MS[c].revenue_runrate_usd_bn,0);
-document.getElementById("asof").textContent = "Financial data as of 12 Nov 2026 (calendar Q3 2026 results); Project 1 snapshot of 22 Nov 2026 (80 verified events; the live tracker has since grown to 92). Next refresh after the December-quarter results (Jan 2027).";
+document.getElementById("asof").textContent = "Financial data as of 12 Nov 2026 (calendar Q3 2026 results); Project 1: 92 verified events as of 3 Dec 2026. Next refresh after the December-quarter results (Jan 2027).";
 function renderSizing(){
   const S=D.sizing, f=frame("cSizing",560,232,isMob()?{t:6,r:62,b:20,l:168}:{t:6,r:110,b:20,l:196});
   const max=600, x=v=>f.m.l+v/max*f.iw;
@@ -3199,15 +3341,15 @@ function renderFilters(){
 function renderKpis(){
   const pt=poolTot(), s30=D.scenarios.find(r=>r.scenario===state.scen&&r.year===2030);
   const tiles=[
-    {lab:"AI revenue run-rate ("+state.case+")",val:"$"+pt.toFixed(1)+" bn",sub:"Range $"+f1(POOL.TCS.pool_low_usd_bn)+"–"+f1(POOL.TCS.pool_high_usd_bn)+" bn · "+f0(POOL.TCS.pool_pct_company_based)+"% company-based",go:"monetise"},
-    {lab:"AI share of revenue",val:(pt/revTot*100).toFixed(1)+"%",sub:"TCS 10.1% · Infosys 10.5% (disclosed)",go:"monetise"},
-    {lab:"Infosys core growth p.a.",val:pct(CORE.Infosys.core_growth_annualised_pct),sub:"TCS "+pct(CORE.TCS.core_growth_annualised_pct)+" · Accenture "+pct(CORE.Accenture.core_growth_annualised_pct),go:"core",neg:1},
-    {lab:"Eight-firm growth (YoY)",val:pct(ST.eight_firm_yoy_usd_pct),sub:"Market "+pct(ST.gartner_it_services_growth_2026_pct)+": losing share",go:"market"},
-    {lab:"Gartner AI services 2026",val:"$"+f0(D.sizing[0].value_usd_bn)+" bn",sub:SN.gartner_to_vendor_labelled_ratio+"× what vendors label AI",go:"market"},
-    {lab:"2030 revenue ("+state.scen+")",val:"$"+f0(s30.total_usd_bn)+" bn",sub:"CAGR "+pct(s30.cagr_2026_2030_pct)+" · AI "+f0(s30.ai_share_pct)+"% of total",go:"scenarios"},
+    {lab:"AI revenue run-rate ("+state.case+")",val:"$"+pt.toFixed(1)+" bn",sub:"Range $"+f1(POOL.TCS.pool_low_usd_bn)+"–"+f1(POOL.TCS.pool_high_usd_bn)+" bn · "+f0(POOL.TCS.pool_pct_company_based)+"% company-based",go:"monetise",ac:"--c1",ic:"$"},
+    {lab:"AI share of revenue",val:(pt/revTot*100).toFixed(1)+"%",sub:"TCS 10.1% · Infosys 10.5% (disclosed)",go:"monetise",ac:"--c7",ic:"%"},
+    {lab:"Infosys core growth p.a.",val:pct(CORE.Infosys.core_growth_annualised_pct),sub:"TCS "+pct(CORE.TCS.core_growth_annualised_pct)+" · Accenture "+pct(CORE.Accenture.core_growth_annualised_pct),go:"core",neg:1,ac:"--c2",ic:"↓"},
+    {lab:"Eight-firm growth (YoY)",val:pct(ST.eight_firm_yoy_usd_pct),sub:"Market "+pct(ST.gartner_it_services_growth_2026_pct)+": losing share",go:"market",ac:"--c3",ic:"↗"},
+    {lab:"Gartner AI services 2026",val:"$"+f0(D.sizing[0].value_usd_bn)+" bn",sub:SN.gartner_to_vendor_labelled_ratio+"× what vendors label AI",go:"market",ac:"--c5",ic:"◎"},
+    {lab:"2030 revenue ("+state.scen+")",val:"$"+f0(s30.total_usd_bn)+" bn",sub:"CAGR "+pct(s30.cagr_2026_2030_pct)+" · AI "+f0(s30.ai_share_pct)+"% of total",go:"scenarios",ac:"--c4",ic:"→"},
   ];
   const K=document.getElementById("kpis");K.replaceChildren();
-  tiles.forEach(t=>{const d=h("button",{class:"tile",type:"button","aria-label":t.lab+": "+t.val+". Open details"});d.appendChild(h("span",{class:"go","aria-hidden":"true"},"→"));d.appendChild(h("div",{class:"lab"},t.lab));const v=h("div",{class:"val"},t.val);if(t.neg)v.style.color="var(--neg)";d.appendChild(v);d.appendChild(h("div",{class:"sub"},t.sub));d.addEventListener("click",()=>{showTab(t.go,true);scrollTo({top:document.querySelector(".tabs").offsetTop-4,behavior:"smooth"});});K.appendChild(d);});
+  tiles.forEach(t=>{const d=h("button",{class:"tile",type:"button","aria-label":t.lab+": "+t.val+". Open details"});d.style.setProperty("--ac","var("+t.ac+")");d.appendChild(h("span",{class:"go","aria-hidden":"true"},"→"));d.appendChild(h("span",{class:"tic","aria-hidden":"true"},t.ic));d.appendChild(h("div",{class:"lab"},t.lab));const v=h("div",{class:"val"},t.val);if(t.neg)v.style.color="var(--neg)";d.appendChild(v);d.appendChild(h("div",{class:"sub"},t.sub));d.addEventListener("click",()=>{showTab(t.go,true);scrollTo({top:document.querySelector(".tabs").offsetTop-4,behavior:"smooth"});});K.appendChild(d);});
 }
 
 /* ---------- Overview: market-to-money flow ---------- */
@@ -3221,7 +3363,7 @@ function renderFlow(){
   ];
   const F=document.getElementById("flow");F.replaceChildren();
   steps.forEach((st,i)=>{const d=h("div",{class:"fstep"});if(st.r){const r=h("span",{class:"fratio",title:"Share of the previous step"},st.r);d.appendChild(r);}
-    d.appendChild(h("div",{class:"fv"},st.v));d.appendChild(h("div",{class:"fl"},st.l));d.appendChild(h("div",{class:"fs"},st.s));
+    const fv=h("div",{class:"fv"},st.v);fv.style.color=i?st.c:"var(--text-primary)";d.appendChild(fv);d.style.setProperty("--ac",st.c);d.appendChild(h("div",{class:"fl"},st.l));d.appendChild(h("div",{class:"fs"},st.s));
     const b=h("div",{class:"fbar"}),bi=h("i");bi.style.width=Math.max(1.5,st.w*100)+"%";bi.style.background=st.c;b.appendChild(bi);d.appendChild(b);F.appendChild(d);});
   document.getElementById("tkFlow").textContent=`Of $${(IT/1000).toFixed(2)} tn spent on IT services, Gartner calls $${f0(G)} bn "AI services", but vendors themselves report only about $${f0(V)} bn as AI. The eight leaders earn $${f1(E)} bn of it: real money, but still a small slice of their business.`;
 }
@@ -3286,8 +3428,8 @@ function renderImpl(){
   const I=document.getElementById("impl");I.replaceChildren();
   [{n:"1",c:"var(--neg)",t:"Count AI net of the core",s:`AI is growing 70–140% a year, yet core revenue shrinks at Infosys (${pct(CORE.Infosys.core_growth_annualised_pct)}/yr) and TCS (${pct(CORE.TCS.core_growth_annualised_pct)}/yr).`,go:"core",lk:"See AI vs core"},
    {n:"2",c:"var(--c7)",t:"Size the market by definition",s:`"AI services" is $${f0(D.sizing[0].value_usd_bn)} bn or $${f0(SN.implied_vendor_labelled_usd_bn)} bn depending on who counts. Always state the basis.`,go:"market",lk:"See market sizing"},
-   {n:"3",c:"var(--c1)",t:"Track revenue, not press releases",s:`Firms announcing the most AI deals grew the slowest (ρ ${(+ST.spearman_p1_events_vs_growth).toFixed(2)}). Disclosed AI revenue is the better signal.`,go:"position",lk:"See positioning"}]
-  .forEach(x=>{const b=h("button",{class:"imp",type:"button"});b.dataset.goto=x.go;const ic=h("span",{class:"ic","aria-hidden":"true"},x.n);ic.style.background=x.c;b.appendChild(ic);const d=h("div");d.appendChild(h("b",{},x.t));d.appendChild(h("span",{},x.s));d.appendChild(h("span",{class:"lnk"},x.lk+" →"));b.appendChild(d);I.appendChild(b);});
+   {n:"3",c:"var(--c1)",t:"Track revenue, not press releases",s:`More AI announcements went with slower growth, not faster (ρ ${(+ST.spearman_p1_events_vs_growth).toFixed(2)}). Disclosed AI revenue is the better signal.`,go:"position",lk:"See positioning"}]
+  .forEach(x=>{const b=h("button",{class:"imp",type:"button"});b.style.setProperty("--icc",x.c);b.dataset.goto=x.go;const ic=h("span",{class:"ic","aria-hidden":"true"},x.n);ic.style.background=x.c;b.appendChild(ic);const d=h("div");d.appendChild(h("b",{},x.t));d.appendChild(h("span",{},x.s));d.appendChild(h("span",{class:"lnk"},x.lk+" →"));b.appendChild(d);I.appendChild(b);});
 }
 
 /* ---------- Market: treemap ---------- */
@@ -3397,6 +3539,7 @@ function renderPos(){
 function renderMom(){
   const pts=COS.map(c=>({c,x:MOM[c].p1_events,y:MS[c].yoy_cc_pct,s:MS[c].revenue_runrate_usd_bn,r:7,hollow:false,tip:[{k:"Project 1 verified events",v:String(MOM[c].p1_events),c:COL[c]},{k:"Frontier-lab ties",v:MOM[c].frontier_labs},{k:"Partnerships",v:String(MOM[c].partnerships)},{k:"Growth YoY CC",v:pct(MS[c].yoy_cc_pct)}]}));
   const ev=COS.map(c=>MOM[c].p1_events);
+  pts.forEach((p,i)=>pts.slice(i+1).forEach(q=>{if(p.x===q.x&&Math.abs(p.y-q.y)<1){const up=p.y>=q.y?p:q,dn=up===p?q:p;up.x-=0.2;dn.x+=0.2;}}));
   scatter("cMom",pts,{min:Math.min(...ev)-1,max:Math.max(...ev)+1,n:7,fmt:t=>String(t),label:"Verified GenAI events in Project 1 →"},{min:0,max:12});
   const top=[...COS].sort((a,b)=>MOM[b].p1_events-MOM[a].p1_events).slice(0,3), g=top.map(c=>MS[c].yoy_cc_pct);
   document.getElementById("tkMom").textContent=`The busiest announcers (${top.join(", ")}) grew only ${f1(Math.min(...g))}–${f1(Math.max(...g))}%, and rank correlation is ${(+ST.spearman_p1_events_vs_growth).toFixed(2)} (p ${ST.p_value_p1_events_vs_growth}, n=8). Weight disclosed revenue above press releases.`;

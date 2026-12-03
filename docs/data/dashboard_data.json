@@ -387,8 +387,8 @@
  "momentum": [
   {
    "company": "Cognizant",
-   "p1_events": 12,
-   "partnerships": 3,
+   "p1_events": 16,
+   "partnerships": 4,
    "frontier_lab_events": 2,
    "acquisitions": 3,
    "deals_gcc": 0,
@@ -401,9 +401,24 @@
    "rank_growth": 4
   },
   {
+   "company": "TCS",
+   "p1_events": 15,
+   "partnerships": 6,
+   "frontier_lab_events": 3,
+   "acquisitions": 2,
+   "deals_gcc": 2,
+   "frontier_labs": "OpenAI,Mistral,Anthropic",
+   "ai_disclosure_grade": "A",
+   "ai_share_of_revenue_pct": 10.1,
+   "revenue_yoy_cc_pct": 2.8,
+   "rank_momentum": 2,
+   "rank_ai_intensity": 2,
+   "rank_growth": 5
+  },
+  {
    "company": "HCLTech",
-   "p1_events": 12,
-   "partnerships": 2,
+   "p1_events": 13,
+   "partnerships": 3,
    "frontier_lab_events": 2,
    "acquisitions": 2,
    "deals_gcc": 2,
@@ -411,24 +426,9 @@
    "ai_disclosure_grade": "A",
    "ai_share_of_revenue_pct": 5.9,
    "revenue_yoy_cc_pct": 2.6,
-   "rank_momentum": 1,
+   "rank_momentum": 3,
    "rank_ai_intensity": 5,
    "rank_growth": 6
-  },
-  {
-   "company": "TCS",
-   "p1_events": 11,
-   "partnerships": 6,
-   "frontier_lab_events": 3,
-   "acquisitions": 2,
-   "deals_gcc": 1,
-   "frontier_labs": "OpenAI,Mistral,Anthropic",
-   "ai_disclosure_grade": "A",
-   "ai_share_of_revenue_pct": 10.1,
-   "revenue_yoy_cc_pct": 2.8,
-   "rank_momentum": 3,
-   "rank_ai_intensity": 2,
-   "rank_growth": 5
   },
   {
    "company": "Wipro",
@@ -441,7 +441,7 @@
    "ai_disclosure_grade": "C",
    "ai_share_of_revenue_pct": 5.0,
    "revenue_yoy_cc_pct": 0.6,
-   "rank_momentum": 3,
+   "rank_momentum": 4,
    "rank_ai_intensity": 6,
    "rank_growth": 8
   },
@@ -461,6 +461,21 @@
    "rank_growth": 7
   },
   {
+   "company": "Accenture",
+   "p1_events": 9,
+   "partnerships": 2,
+   "frontier_lab_events": 2,
+   "acquisitions": 4,
+   "deals_gcc": 2,
+   "frontier_labs": "OpenAI,Anthropic",
+   "ai_disclosure_grade": "B",
+   "ai_share_of_revenue_pct": 7.4,
+   "revenue_yoy_cc_pct": 7.0,
+   "rank_momentum": 6,
+   "rank_ai_intensity": 4,
+   "rank_growth": 3
+  },
+  {
    "company": "Capgemini",
    "p1_events": 9,
    "partnerships": 2,
@@ -476,24 +491,9 @@
    "rank_growth": 1
   },
   {
-   "company": "Accenture",
-   "p1_events": 8,
-   "partnerships": 2,
-   "frontier_lab_events": 2,
-   "acquisitions": 4,
-   "deals_gcc": 1,
-   "frontier_labs": "OpenAI,Anthropic",
-   "ai_disclosure_grade": "B",
-   "ai_share_of_revenue_pct": 7.4,
-   "revenue_yoy_cc_pct": 7.0,
-   "rank_momentum": 7,
-   "rank_ai_intensity": 4,
-   "rank_growth": 3
-  },
-  {
    "company": "Tech Mahindra",
-   "p1_events": 7,
-   "partnerships": 4,
+   "p1_events": 9,
+   "partnerships": 6,
    "frontier_lab_events": 0,
    "acquisitions": 1,
    "deals_gcc": 0,
@@ -501,7 +501,7 @@
    "ai_disclosure_grade": "C",
    "ai_share_of_revenue_pct": 5.0,
    "revenue_yoy_cc_pct": 7.2,
-   "rank_momentum": 8,
+   "rank_momentum": 6,
    "rank_ai_intensity": 6,
    "rank_growth": 2
   }
@@ -519,7 +519,7 @@
    "bookings_basis": "new bookings (quarter)",
    "rev_per_employee_k_usd": 91.8,
    "headcount_yoy_pct": 4.5,
-   "p1_events": 8,
+   "p1_events": 9,
    "p1_frontier_lab_events": 2
   },
   {
@@ -534,7 +534,7 @@
    "bookings_basis": "TCV (quarter)",
    "rev_per_employee_k_usd": 51.1,
    "headcount_yoy_pct": 0.8,
-   "p1_events": 11,
+   "p1_events": 15,
    "p1_frontier_lab_events": 3
   },
   {
@@ -564,7 +564,7 @@
    "bookings_basis": "derived: trailing-12-month bookings 28700 / 4",
    "rev_per_employee_k_usd": 63.0,
    "headcount_yoy_pct": 2.9,
-   "p1_events": 12,
+   "p1_events": 16,
    "p1_frontier_lab_events": 2
   },
   {
@@ -594,7 +594,7 @@
    "bookings_basis": "new bookings (quarter)",
    "rev_per_employee_k_usd": 64.7,
    "headcount_yoy_pct": 1.6,
-   "p1_events": 12,
+   "p1_events": 13,
    "p1_frontier_lab_events": 2
   },
   {
@@ -624,7 +624,7 @@
    "bookings_basis": "TCV (quarter)",
    "rev_per_employee_k_usd": 44.5,
    "headcount_yoy_pct": -0.3,
-   "p1_events": 7,
+   "p1_events": 9,
    "p1_frontier_lab_events": 0
   }
  ],
@@ -1089,7 +1089,7 @@
    "id": "H5",
    "hypothesis": "Announcement momentum (Project 1's CI events) predicts AI monetisation.",
    "test": "Spearman rank correlation of verified Project 1 events per firm against AI share of revenue and against growth.",
-   "evidence": "Rank correlations (n=8): events vs AI share -0.14 (p=0.75); events vs growth -0.57 (p=0.14, not significant). Most active announcers: Cognizant (12), HCLTech (12), TCS (11); they grew 2.6\u20134.8% in constant currency. Wipro's revenue is flat and it discloses no AI revenue; Capgemini, with 9 events, grew fastest (11.7% incl. WNS).",
+   "evidence": "Rank correlations (n=8): events vs AI share -0.12 (p=0.77); events vs growth -0.51 (p=0.19, not significant). Most active announcers: Cognizant (16), TCS (15), HCLTech (13); they grew 2.6\u20134.8% in constant currency. Wipro's revenue is flat and it discloses no AI revenue; Capgemini, with 9 events, grew fastest (11.7% incl. WNS).",
    "verdict": "Not supported: announcement counts do not predict AI revenue or growth (n=8, not significant)",
    "so_what": "Partnership press releases are a weak lead indicator. A CI programme should weight disclosed AI revenue, core growth and bookings above announcement counts. That is the main design lesson carried back to Project 1."
   }
@@ -1097,11 +1097,11 @@
  "stats": {
   "spearman_ai_intensity_vs_growth_all8": -0.05,
   "spearman_ai_intensity_vs_growth_disclosers": -0.4,
-  "spearman_p1_events_vs_ai_intensity": -0.14,
-  "spearman_p1_events_vs_growth": -0.57,
+  "spearman_p1_events_vs_ai_intensity": -0.12,
+  "spearman_p1_events_vs_growth": -0.51,
   "p_value_ai_intensity_vs_growth_all8": 0.91,
-  "p_value_p1_events_vs_ai_intensity": 0.75,
-  "p_value_p1_events_vs_growth": 0.14,
+  "p_value_p1_events_vs_ai_intensity": 0.77,
+  "p_value_p1_events_vs_growth": 0.19,
   "median_decoupling_gap_pp": 1.4,
   "eight_firm_yoy_usd_pct": 5.12,
   "gartner_it_services_growth_2026_pct": 8.69
@@ -1338,7 +1338,37 @@
    "counterparty": null,
    "counterparty_type": "Academic",
    "headline": "Cognizant opens AI training centre in Chennai",
-   "source_url": "https://www.moneycontrol.com/artificial-intelligence/cognizant-opens-chennai-training-centre-targets-15-000-ai-certified-employees-article-14085042.html"
+   "source_url": "https://www.dtnext.in/news/business/cognizant-unveils-immersive-learning-centre-in-chennai"
+  },
+  {
+   "event_id": "CTS-012",
+   "company": "Cognizant",
+   "event_date": "2026-11-18",
+   "event_type": "Launch",
+   "counterparty": "NVIDIA",
+   "counterparty_type": "Chip / compute",
+   "headline": "Cognizant launches NVIDIA-built Patient Hub Operations for patient access",
+   "source_url": "https://finviz.com/news/424657/introducing-cognizant-patient-hub-operations-ai-enabled-patient-access-offering-designed-to-shorten-the-path-from-prescription-to-therapy"
+  },
+  {
+   "event_id": "CTS-013",
+   "company": "Cognizant",
+   "event_date": "2026-11-18",
+   "event_type": "Partnership",
+   "counterparty": "Qualys",
+   "counterparty_type": "Software product",
+   "headline": "Cognizant joins Qualys Global mROC Alliance for AI-enabled cyber risk operations",
+   "source_url": "https://www.qualys.com/company/newsroom/news-releases/usa/cognizant-joins-qualys-global-mroc-alliance-deliver-managed-risk-operations-frontier-ai-era"
+  },
+  {
+   "event_id": "HCL-016",
+   "company": "HCLTech",
+   "event_date": "2026-11-17",
+   "event_type": "Partnership",
+   "counterparty": "Cohere",
+   "counterparty_type": "AI-native firm",
+   "headline": "HCLTech and Cohere partner to deliver sovereign AI",
+   "source_url": "https://www.hcltech.com/press-releases/hcltech-and-cohere-partner-build-and-deliver-sovereign-ai"
   },
   {
    "event_id": "CAP-011",
@@ -1381,16 +1411,6 @@
    "source_url": "https://cxotoday.com/media-coverage/cognizant-formulates-25000-person-claude-delivery-group-to-drive-enterprise-managed-ai-operations/"
   },
   {
-   "event_id": "CAP-007",
-   "company": "Capgemini",
-   "event_date": "2026-11-09",
-   "event_type": "Partnership",
-   "counterparty": "European Commission AI Office (with Wavestone, LNE)",
-   "counterparty_type": "Public institution",
-   "headline": "Capgemini to lead EU consortium assessing advanced AI risks",
-   "source_url": "https://www.engineering.com/capgemini-to-lead-eu-consortium-assessing-advanced-ai-risks/"
-  },
-  {
    "event_id": "CAP-008",
    "company": "Capgemini",
    "event_date": "2026-11-09",
@@ -1403,12 +1423,42 @@
   {
    "event_id": "CTS-011",
    "company": "Cognizant",
-   "event_date": "2026-11-08",
+   "event_date": "2026-11-06",
    "event_type": "Acquisition",
    "counterparty": "Wizeline",
    "counterparty_type": "Engineering services firm",
    "headline": "Cognizant acquires AI-native digital engineering firm Wizeline",
-   "source_url": "https://pulse2.com/cognizant-acquires-wizeline-to-expand-ai-native-digital-engineering-and-product-development-services/"
+   "source_url": "https://www.unite.ai/?p=507327"
+  },
+  {
+   "event_id": "CAP-007",
+   "company": "Capgemini",
+   "event_date": "2026-11-05",
+   "event_type": "Partnership",
+   "counterparty": "European Commission AI Office (with Wavestone, LNE)",
+   "counterparty_type": "Client",
+   "headline": "Capgemini to lead EU consortium assessing advanced AI risks",
+   "source_url": "https://www.capgemini.com/news/press-releases/capgemini-selected-to-lead-european-commission-consortium-for-ai-safety-and-cyber-risk-assessment-of-advanced-ai-models/"
+  },
+  {
+   "event_id": "ACN-010",
+   "company": "Accenture",
+   "event_date": "2026-11-05",
+   "event_type": "Deal / GCC",
+   "counterparty": "Mondel\u0113z International",
+   "counterparty_type": "Client",
+   "headline": "Accenture and Mondel\u0113z apply agentic AI to Order-to-Cash",
+   "source_url": "https://newsroom.accenture.com/news/2026/mondelez-international-and-accenture-transform-order-to-cash-with-ai"
+  },
+  {
+   "event_id": "TCS-016",
+   "company": "TCS",
+   "event_date": "2026-11-04",
+   "event_type": "Launch",
+   "counterparty": null,
+   "counterparty_type": null,
+   "headline": "TCS Enterprise AI Study: 84% cite productivity, only 10% let AI act without human approval",
+   "source_url": "https://www.tcs.com/content/dam/global-tcs/en/pdfs/insights/global-studies/report/enterprise-ai-study-key-findings.pdf"
   },
   {
    "event_id": "HCL-010",
@@ -1441,6 +1491,16 @@
    "source_url": "https://www.staffingindustry.com/news/global-daily-news/capgeminis-q3-revenue-jumps-117-on-acquisitions"
   },
   {
+   "event_id": "CTS-016",
+   "company": "Cognizant",
+   "event_date": "2026-10-29",
+   "event_type": "Financial disclosure",
+   "counterparty": null,
+   "counterparty_type": null,
+   "headline": "Cognizant Q3 2026: revenue +4.8% cc; over 50% of code AI-assisted",
+   "source_url": "https://www.morningstar.com/news/pr-newswire/20261029ny84050/cognizant-reports-third-quarter-2026-results"
+  },
+  {
    "event_id": "INF-011",
    "company": "Infosys",
    "event_date": "2026-10-23",
@@ -1449,6 +1509,16 @@
    "counterparty_type": null,
    "headline": "Infosys AI revenue reaches 10.5% of quarterly revenue",
    "source_url": "https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000044/exv99w02.htm"
+  },
+  {
+   "event_id": "TEM-011",
+   "company": "Tech Mahindra",
+   "event_date": "2026-10-22",
+   "event_type": "Partnership",
+   "counterparty": "SpaceXSI",
+   "counterparty_type": "AI-native firm",
+   "headline": "Tech Mahindra partners with SpaceXSI on AI-assisted software engineering",
+   "source_url": "https://www.mahindra.com/news-room/press-release/en/tech-mahindra-and-spacexsi-collaborate-to-accelerate-ai-powered-software-engineering-and-application-modernization"
   },
   {
    "event_id": "ACN-007",
@@ -1528,7 +1598,17 @@
    "counterparty": null,
    "counterparty_type": null,
    "headline": "TCS annualised AI revenue reaches $3.1B (>10% of revenue)",
-   "source_url": "https://www.staffingindustry.com/news/global-daily-news/tcs-q2-revenue-climbs-28-as-ai-business-tops-3-billion"
+   "source_url": "https://pulse2.com/tcs-q2-revenue-rises-11-2-to-7-56-billion-%e2%82%b973188-crore-as-annualized-ai-revenue-reaches-3-1-billion/"
+  },
+  {
+   "event_id": "TEM-006",
+   "company": "Tech Mahindra",
+   "event_date": "2026-10-06",
+   "event_type": "Partnership",
+   "counterparty": "Google Cloud",
+   "counterparty_type": "Hyperscaler",
+   "headline": "Tech Mahindra expands Google Cloud partnership for agentic AI; 12,500+ staff to train on Gemini",
+   "source_url": "https://www.zawya.com/en/press-release/companies-news/tech-mahindra-expands-agentic-ai-readiness-with-google-cloud-gemini-enterprise-1517787"
   },
   {
    "event_id": "CTS-007",
@@ -1541,26 +1621,6 @@
    "source_url": "https://finviz.com/news/398580/cognizant-launches-cognizant-activate-to-bring-enterprise-ai-transformation-for-emerging-enterprises"
   },
   {
-   "event_id": "TEM-006",
-   "company": "Tech Mahindra",
-   "event_date": "2026-10-05",
-   "event_type": "Partnership",
-   "counterparty": "Google Cloud",
-   "counterparty_type": "Hyperscaler",
-   "headline": "Tech Mahindra expands Google Cloud partnership for agentic AI; 12,500+ staff to train on Gemini",
-   "source_url": "https://www.zawya.com/en/press-release/companies-news/tech-mahindra-expands-agentic-ai-readiness-with-google-cloud-gemini-enterprise-1517787"
-  },
-  {
-   "event_id": "TCS-008",
-   "company": "TCS",
-   "event_date": "2026-10-02",
-   "event_type": "Deal / GCC",
-   "counterparty": "Best Buy",
-   "counterparty_type": "Client",
-   "headline": "TCS to take over Best Buy's India GCC as an AI Capability Centre",
-   "source_url": "https://www.tcs.com/who-we-are/newsroom/press-release/best-buys-global-capability-center-india-transition-tcs"
-  },
-  {
    "event_id": "ACN-005",
    "company": "Accenture",
    "event_date": "2026-10-01",
@@ -1568,7 +1628,17 @@
    "counterparty": null,
    "counterparty_type": null,
    "headline": "Accenture: $4.9B across 17 acquisitions in FY26",
-   "source_url": "https://stocktwits.com/news-articles/markets/equity/accenture-acquires-sagacity-to-expand-ai-driven-customer-services-in-uk-ireland/cZxBLMKRBor"
+   "source_url": "https://www.zacks.com/stock/news/2999480/accenture-q4-earnings-call-sees-ai-demand-broaden-into-fy27"
+  },
+  {
+   "event_id": "TCS-008",
+   "company": "TCS",
+   "event_date": "2026-10-01",
+   "event_type": "Deal / GCC",
+   "counterparty": "Best Buy",
+   "counterparty_type": "Client",
+   "headline": "TCS to take over Best Buy's India GCC as an AI Capability Centre",
+   "source_url": "https://www.tcs.com/who-we-are/newsroom/press-release/best-buys-global-capability-center-india-transition-tcs"
   },
   {
    "event_id": "INF-007",
@@ -1588,7 +1658,7 @@
    "counterparty": "Robotiq.ai",
    "counterparty_type": "Software product",
    "headline": "HCLSoftware to acquire RPA platform Robotiq.ai",
-   "source_url": "https://www.reworked.co/the-wire/hclsoftware-to-acquire-robotiq-ai-strengthening-enterprise-agentic-automation/"
+   "source_url": "https://www.hcltech.com/press-releases/hclsoftware-acquire-robotiqai-strengthening-enterprise-agentic-automation"
   },
   {
    "event_id": "CTS-006",
@@ -1618,17 +1688,7 @@
    "counterparty": "ITC Federal (buyer)",
    "counterparty_type": "Buyer",
    "headline": "Capgemini agrees to sell Capgemini Government Solutions",
-   "source_url": "https://www.capgemini.com/co-es/news/press-releases/capgemini-firma-un-acuerdo-definitivo-para-vender-capgemini-government-solutions/"
-  },
-  {
-   "event_id": "CTS-005",
-   "company": "Cognizant",
-   "event_date": "2026-09-09",
-   "event_type": "Talent / CoE",
-   "counterparty": null,
-   "counterparty_type": null,
-   "headline": "Cognizant commits to 5,000 Frontier engineers + 10,000 AI operators",
-   "source_url": "https://www.techpartner.news/news/cognizant-commits-to-5000-ai-certified-engineers-and-10000-business-operators-628760"
+   "source_url": "https://www.capgemini.com/us-en/news/press-releases/capgemini-signs-a-definitive-agreement-to-sell-capgemini-government-solutions/"
   },
   {
    "event_id": "TEM-008",
@@ -1638,7 +1698,17 @@
    "counterparty": "AWS",
    "counterparty_type": "Hyperscaler",
    "headline": "Tech Mahindra opens AWS Agentic Process Transformation Center",
-   "source_url": "https://finance.yahoo.com/technology/ai/articles/tech-mahindra-launches-aws-agentic-130000684.html"
+   "source_url": "https://www.mahindra.com/news-room/press-release/en/tech-mahindra-launches-aws-agentic-process-transformation-coe-to-redefine-ai-led-business-operations"
+  },
+  {
+   "event_id": "TEM-010",
+   "company": "Tech Mahindra",
+   "event_date": "2026-08-28",
+   "event_type": "Partnership",
+   "counterparty": "Rezolve Ai",
+   "counterparty_type": "AI-native firm",
+   "headline": "Tech Mahindra and Rezolve Ai form global agentic commerce alliance",
+   "source_url": "https://www.techmahindra.com/insights/news/rezolve-ai-and-techm-forge-global-alliance-bring-agentic-commerce-enterprise-scale/"
   },
   {
    "event_id": "WIP-008",
@@ -1673,7 +1743,7 @@
   {
    "event_id": "HCL-008",
    "company": "HCLTech",
-   "event_date": "2026-07-17",
+   "event_date": "2026-07-16",
    "event_type": "Deal / GCC",
    "counterparty": "Guardian Life",
    "counterparty_type": "Client",
@@ -1688,7 +1758,37 @@
    "counterparty": "Own AI data centres",
    "counterparty_type": "Infrastructure",
    "headline": "HCLTech board approves up to \u20b93,500 crore for India AI data centres",
-   "source_url": "https://www.sahi.com/news/hcltech-signs-7-year-ai-deal-with-guardian-acquires-india-gcc-for-10-5-million-2229-PE1_COR"
+   "source_url": "https://www.hcltech.com/press-releases/hcltech-launches-full-stack-ai-offering-powered-new-ai-data-center-investment"
+  },
+  {
+   "event_id": "TCS-014",
+   "company": "TCS",
+   "event_date": "2026-07-13",
+   "event_type": "Deal / GCC",
+   "counterparty": "ABB",
+   "counterparty_type": "Client",
+   "headline": "TCS wins multi-year ABB deal to run global network operations with AI",
+   "source_url": "https://www.tcs.com/who-we-are/newsroom/press-release/tcs-and-abb-sign-multi-million-multi-year-deal-to-transform-global-network-operations-with-ai"
+  },
+  {
+   "event_id": "TCS-015",
+   "company": "TCS",
+   "event_date": "2026-07-12",
+   "event_type": "Talent / CoE",
+   "counterparty": null,
+   "counterparty_type": null,
+   "headline": "TCS plans up to 8,900 forward-deployed AI engineers and eyes AI acquisitions",
+   "source_url": "https://business-standard.com/companies/news/tcs-plans-up-to-8-900-ai-deployment-engineers-seeks-ai-acquisitions-126071200332_1.html"
+  },
+  {
+   "event_id": "CTS-005",
+   "company": "Cognizant",
+   "event_date": "2026-07-09",
+   "event_type": "Talent / CoE",
+   "counterparty": null,
+   "counterparty_type": null,
+   "headline": "Cognizant commits to 5,000 Frontier engineers + 10,000 AI operators",
+   "source_url": "https://finviz.com/news/366814/cognizant-to-scale-to-5000-frontier-certified-engineers-and-10000-frontier-business-operators"
   },
   {
    "event_id": "HCL-005",
@@ -1721,6 +1821,16 @@
    "source_url": "https://www.wipro.com/newsroom/press-releases/2026/metro-ag-achieves-major-milestone-in-partnership-with-wipro-towards-ai-led-transformation/"
   },
   {
+   "event_id": "CTS-015",
+   "company": "Cognizant",
+   "event_date": "2026-06-18",
+   "event_type": "Launch",
+   "counterparty": "Pearson",
+   "counterparty_type": "Academic",
+   "headline": "Cognizant and Pearson study: AI already does over a third of entry-level tasks",
+   "source_url": "https://news.cognizant.com/2026-06-18-37-of-Entry-Level-Tasks-in-India-Already-Done-by-AI,-Finds-Cognizant-and-Pearson-Study"
+  },
+  {
    "event_id": "HCL-004",
    "company": "HCLTech",
    "event_date": "2026-06-15",
@@ -1739,6 +1849,16 @@
    "counterparty_type": "Frontier model lab",
    "headline": "TCS becomes Global Premier Partner for Anthropic's Claude",
    "source_url": "https://w.media/tcs-partners-with-anthropic-to-drive-enterprise-ai-adoption/"
+  },
+  {
+   "event_id": "TCS-018",
+   "company": "TCS",
+   "event_date": "2026-06-09",
+   "event_type": "Financial disclosure",
+   "counterparty": null,
+   "counterparty_type": null,
+   "headline": "TCS chairman cites $2.4B annualised AI revenue for Q4 FY26",
+   "source_url": "https://www.businesstoday.in/technology/news/story/tcs-could-soon-have-as-many-ai-agents-as-employees-says-n-chandrasekaran-535748-2026-06-09"
   },
   {
    "event_id": "WIP-007",
@@ -1768,7 +1888,7 @@
    "counterparty": "ServiceNow",
    "counterparty_type": "Enterprise platform",
    "headline": "Wipro expands ServiceNow partnership for agentic workflows",
-   "source_url": "https://www.analyticsinsight.net/press-release/wipro-expands-servicenow-partnership-to-embed-agentic-ai-workflows-across-core-enterprise-functions"
+   "source_url": "https://wipro.com/newsroom/press-releases/2026/wipro-expands-servicenow-partnership-to-embed-agentic-ai-workflows-across-core-enterprise-functions/"
   },
   {
    "event_id": "TEM-002",
@@ -1878,7 +1998,7 @@
    "counterparty": null,
    "counterparty_type": null,
    "headline": "HCLTech launches AI Force 2.0 agentic platform",
-   "source_url": "https://www.hcltech.com/ja-jp/press-releases/hcltech-launches-ai-force-20-deliver-enterprise-grade-agentic-ai"
+   "source_url": "https://www.hcltech.com/press-releases/hcltech-launches-hcltech-ai-force-20-deliver-enterprise-grade-agentic-ai"
   },
   {
    "event_id": "INF-004",
@@ -1898,17 +2018,17 @@
    "counterparty": "Stratus",
    "counterparty_type": "Domain consultancy",
    "headline": "Infosys to acquire P&C insurance specialist Stratus",
-   "source_url": "https://ibsintelligence.com/ibsi-news/infosys-acquires-stratus-to-boost-insurance-capabilities/"
+   "source_url": "https://www.outlookbusiness.com/corporate/infosys-to-acquire-optimum-healthcare-it-stratus-global-in-560-million-deals"
   },
   {
    "event_id": "TEM-001",
    "company": "Tech Mahindra",
-   "event_date": "2026-03-06",
+   "event_date": "2026-03-05",
    "event_type": "Launch",
    "counterparty": "Microsoft",
    "counterparty_type": "Hyperscaler",
    "headline": "Tech Mahindra and Microsoft launch ontology-driven agentic AI platform",
-   "source_url": "https://www.mahindra.com/news-room/press-release/en/tech-mahindra-collaborates-with-microsoft-to-launch-ontology-driven-agentic-ai-platform-to-accelerate-telecom-and-data-mesh-transformation"
+   "source_url": "https://www.techmahindra.com/insights/press-releases/techm-collaborates-with-microsoft-to-launch-ontology-driven-agentic-ai-platform/"
   },
   {
    "event_id": "ACN-004",
@@ -2021,16 +2141,6 @@
    "source_url": "https://www.autocarpro.in/news/tcs-and-amd-form-strategic-partnership-to-accelerate-enterprise-ai-deployment-130588?amp=1"
   },
   {
-   "event_id": "CTS-002",
-   "company": "Cognizant",
-   "event_date": "2026-01-09",
-   "event_type": "Partnership",
-   "counterparty": "Microsoft",
-   "counterparty_type": "Hyperscaler",
-   "headline": "Cognizant and Microsoft sign multi-year co-build, co-sell deal",
-   "source_url": "https://www.techpartner.news/news/cognizant-and-microsoft-partner-to-co-build-ai-solutions-622862"
-  },
-  {
    "event_id": "ACN-003",
    "company": "Accenture",
    "event_date": "2026-01-06",
@@ -2051,6 +2161,16 @@
    "source_url": "https://www.verdict.co.uk/news/cognizant-acquires-3cloud/"
   },
   {
+   "event_id": "CTS-002",
+   "company": "Cognizant",
+   "event_date": "2025-12-18",
+   "event_type": "Partnership",
+   "counterparty": "Microsoft",
+   "counterparty_type": "Hyperscaler",
+   "headline": "Cognizant and Microsoft sign multi-year co-build, co-sell deal",
+   "source_url": "https://finviz.com/news/257309/cognizant-and-microsoft-expand-partnership-to-advance-ai-transformation-and-frontier-firm-experiences"
+  },
+  {
    "event_id": "TCS-009",
    "company": "TCS",
    "event_date": "2025-12-10",
@@ -2058,7 +2178,7 @@
    "counterparty": "Coastal Cloud",
    "counterparty_type": "Domain consultancy",
    "headline": "TCS buys Salesforce consultancy Coastal Cloud, its largest acquisition",
-   "source_url": "https://www.moneycontrol.com/news/business/information-technology/tcs-salesforce-consulting-bets-gives-it-an-edge-over-rivals-in-agentic-ai-say-analysts-13721696.html"
+   "source_url": "https://www.business-standard.com/companies/news/tcs-to-acquire-coastal-cloud-in-all-cash-700-million-deal-125121001365_1.html"
   },
   {
    "event_id": "ACN-002",
@@ -2128,7 +2248,7 @@
    "counterparty": "OpenAI",
    "counterparty_type": "Frontier model lab",
    "headline": "HCLTech signs multi-year strategic partnership with OpenAI",
-   "source_url": "https://itbrief.com.au/story/hcltech-partners-with-openai-to-drive-enterprise-ai-adoption"
+   "source_url": "https://www.hcltech.com/press-releases/hcltech-and-openai-collaborate-drive-enterprise-scale-ai-adoption"
   }
  ],
  "sources": [

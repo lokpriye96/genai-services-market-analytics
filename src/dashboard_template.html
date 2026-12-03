@@ -176,16 +176,38 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 .theme-btn{white-space:nowrap;float:none;flex:0 0 auto}
 @media (max-width:600px){.filters .grp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.filters .grp::-webkit-scrollbar{display:none}.filters{gap:10px}}
 .filters .pill{white-space:nowrap;flex:0 0 auto}.filters .gl{white-space:nowrap}
+
+/* ---- colour layer ---- */
+.hero{position:relative;border:1px solid var(--border);border-radius:16px;padding:22px 24px 20px;overflow:hidden;
+ background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c1) 21%,transparent) 0%,transparent 55%),radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--c7) 19%,transparent) 0%,transparent 55%),radial-gradient(80% 120% at 60% 120%,color-mix(in srgb,var(--c3) 13%,transparent) 0%,transparent 60%),var(--surface-1)}
+.hero .eyebrow{color:color-mix(in srgb,var(--c1) 70%,var(--text-primary))}
+.hero h1 .hl{background:linear-gradient(90deg,var(--c1),var(--c7));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .badges span{background:color-mix(in srgb,var(--surface-1) 70%,transparent);border-color:color-mix(in srgb,var(--c1) 25%,var(--border))}
+.hero .theme-btn{background:color-mix(in srgb,var(--surface-1) 80%,transparent)}
+.tabs button[aria-selected="true"]{background:linear-gradient(90deg,var(--c1),var(--c7));color:#fff}
+.tile{--ac:var(--c1);background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 11%,var(--surface-1)),var(--surface-1) 75%);border-color:color-mix(in srgb,var(--ac) 32%,var(--border));border-top:3px solid var(--ac)}
+.tile:hover{border-color:var(--ac)}
+.tile .tic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);margin-bottom:8px}
+.tile .val{color:color-mix(in srgb,var(--ac) 35%,var(--text-primary))}
+.panel .card{border-top:3px solid var(--acc,var(--border))}
+.card.tint{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 7%,var(--surface-1)),var(--surface-1) 70%)}
+.fstep .fl{color:var(--text-primary)}
+.imp{background:color-mix(in srgb,var(--icc,var(--c1)) 7%,var(--surface-1));border-color:color-mix(in srgb,var(--icc,var(--c1)) 28%,var(--border))}
+.imp .lnk{color:var(--icc,var(--c1))}
+.next{background:linear-gradient(90deg,color-mix(in srgb,var(--c3) 12%,var(--surface-1)),color-mix(in srgb,var(--c1) 10%,var(--surface-1)));border-color:color-mix(in srgb,var(--c3) 35%,var(--border))}
+.hc{border-color:color-mix(in srgb,var(--c3) 20%,var(--border))}
+@media print{.hero{background:none}.tabs button[aria-selected="true"]{color:inherit;background:none}}
+.hero .question{font-size:15px}@media (min-width:1300px){.hero .question{white-space:nowrap}}
 </style>
 </head>
 <body>
 <div class="viz-root"><div class="wrap">
-<header class="top">
+<header class="top hero">
   <div class="top-row">
     <div class="eyebrow">Portfolio project 2 of 3 · Market analytics &amp; competitive dashboard · GenAI in IT services</div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark / light</button>
   </div>
-  <h1>AI is now a $16 bn business for eight IT services leaders, but at TCS and Infosys it is replacing core revenue, not adding to it</h1>
+  <h1>AI is now a <span class="hl">$16 bn business</span> for eight IT services leaders, but at TCS and Infosys it is <span class="hl">replacing core revenue</span>, not adding to it</h1>
   <p class="question"><b>Business question:</b> How big is the GenAI services revenue pool, who is actually monetising it, and is AI growing IT services firms or eating into their core business?</p>
   <p class="badges"><span>8 firms</span><span>Calendar Q3 2026</span><span>Public filings</span><span>Every AI figure graded A / B / C</span><span>Hover for detail · click to drill down</span></p>
 </header>
@@ -207,16 +229,16 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </div>
 
 <!-- ============ OVERVIEW ============ -->
-<section class="panel" id="p-overview" role="tabpanel">
+<section class="panel" id="p-overview" style="--acc:var(--c1)" role="tabpanel">
   <div class="kpis" id="kpis"></div>
   <div class="grid">
-    <div class="card wide">
+    <div class="card wide tint" style="--acc:var(--c7)">
       <h2>From market to money: how big is "AI services" really?</h2>
       <p class="takeaway" id="tkFlow"></p>
       <div class="flow" id="flow"></div>
       <div class="foot">Badges show each step as a share of the one before it. Bars are drawn to one scale, so the last bar is barely visible: that is the point.</div>
     </div>
-    <div class="card">
+    <div class="card" style="--acc:var(--c1)">
       <div class="tools"><button class="linkbtn" data-goto="monetise">Details →</button></div>
       <h2>Who earns the AI dollars?</h2>
       <p class="takeaway" id="tkMix8"></p>
@@ -224,7 +246,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
       <div id="cMix8"></div>
       <div class="foot">Top bar: share of the eight firms' revenue. Bottom bar: share of their AI revenue (selected estimate). Hover any segment.</div>
     </div>
-    <div class="card">
+    <div class="card" style="--acc:var(--c2)">
       <div class="tools"><button class="linkbtn" data-goto="core">Details →</button></div>
       <h2>Where the revenue went: <span class="bname"></span></h2>
       <p class="takeaway tk-bridge"></p>
@@ -233,7 +255,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
       <div id="cBridgeO"></div>
       <div class="foot">Quarterly revenue, USD m. Start → change in core (non-AI) → change in AI → end. Axis starts above zero to show the changes.</div>
     </div>
-    <div class="card wide">
+    <div class="card wide" style="--acc:var(--c3)">
       <h2>What it means</h2>
       <div class="impl" id="impl"></div>
     </div>
@@ -242,7 +264,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </section>
 
 <!-- ============ MARKET ============ -->
-<section class="panel" id="p-market" role="tabpanel" hidden>
+<section class="panel" id="p-market" style="--acc:var(--c7)" role="tabpanel" hidden>
   <div class="grid">
     <div class="card">
       <h2>Three ways to size AI services disagree by 4×</h2>
@@ -269,7 +291,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </section>
 
 <!-- ============ MONETISE ============ -->
-<section class="panel" id="p-monetise" role="tabpanel" hidden>
+<section class="panel" id="p-monetise" style="--acc:var(--c1)" role="tabpanel" hidden>
   <div class="grid">
     <div class="card">
       <div class="tools"><button class="linkbtn" data-table="tPool">Table</button></div>
@@ -307,7 +329,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </section>
 
 <!-- ============ CORE ============ -->
-<section class="panel" id="p-core" role="tabpanel" hidden>
+<section class="panel" id="p-core" style="--acc:var(--c2)" role="tabpanel" hidden>
   <div class="grid">
     <div class="card">
       <h2>Where the revenue went: <span class="bname"></span></h2>
@@ -337,7 +359,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </section>
 
 <!-- ============ POSITIONING ============ -->
-<section class="panel" id="p-position" role="tabpanel" hidden>
+<section class="panel" id="p-position" style="--acc:var(--c3)" role="tabpanel" hidden>
   <div class="grid">
     <div class="card">
       <h2>More AI revenue ≠ more growth (H3)</h2>
@@ -349,7 +371,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
       <h2>Announcements vs growth (H5)</h2>
       <p class="takeaway" id="tkMom"></p>
       <div id="cMom"></div>
-      <div class="foot">x: verified events per firm in the Project 1 snapshot of 22 Nov 2026 (80 events). y: revenue growth YoY, constant currency.</div>
+      <div class="foot">x: verified events per firm in Project 1 (92 events, as of 3 Dec 2026); dots with equal counts are nudged apart. y: revenue growth YoY, constant currency.</div>
     </div>
     <div class="card">
       <div class="tools"><button class="linkbtn" data-table="tProd">Table</button></div>
@@ -370,7 +392,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </section>
 
 <!-- ============ SCENARIOS ============ -->
-<section class="panel" id="p-scenarios" role="tabpanel" hidden>
+<section class="panel" id="p-scenarios" style="--acc:var(--c4)" role="tabpanel" hidden>
   <div class="card wide sim">
     <h2>Build your own 2030</h2>
     <p class="takeaway" id="tkSim"></p>
@@ -405,13 +427,13 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 </section>
 
 <!-- ============ HYPOTHESES ============ -->
-<section class="panel" id="p-hyp" role="tabpanel" hidden>
+<section class="panel" id="p-hyp" style="--acc:var(--c3)" role="tabpanel" hidden>
   <p class="lead-in">Five hypotheses, each tested against the data. Click a card for the test and the evidence.</p>
   <div class="hcards" id="hcards"></div>
 </section>
 
 <!-- ============ METHOD ============ -->
-<section class="panel" id="p-method" role="tabpanel" hidden>
+<section class="panel" id="p-method" style="--acc:var(--c7)" role="tabpanel" hidden>
   <div class="grid">
     <div class="card">
       <h2>How to read this dashboard</h2>
@@ -496,7 +518,7 @@ const ST = D.stats, SN = D.sizing_notes;
 const aiOf = c => POOL[c]["ai_runrate_"+state.case+"_usd_bn"];
 const poolTot = () => COS.reduce((a,c)=>a+aiOf(c),0);
 const revTot = COS.reduce((a,c)=>a+MS[c].revenue_runrate_usd_bn,0);
-document.getElementById("asof").textContent = "Financial data as of 12 Nov 2026 (calendar Q3 2026 results); Project 1 snapshot of 22 Nov 2026 (80 verified events; the live tracker has since grown to 92). Next refresh after the December-quarter results (Jan 2027).";
+document.getElementById("asof").textContent = "Financial data as of 12 Nov 2026 (calendar Q3 2026 results); Project 1: 92 verified events as of 3 Dec 2026. Next refresh after the December-quarter results (Jan 2027).";
 function renderSizing(){
   const S=D.sizing, f=frame("cSizing",560,232,isMob()?{t:6,r:62,b:20,l:168}:{t:6,r:110,b:20,l:196});
   const max=600, x=v=>f.m.l+v/max*f.iw;
@@ -656,15 +678,15 @@ function renderFilters(){
 function renderKpis(){
   const pt=poolTot(), s30=D.scenarios.find(r=>r.scenario===state.scen&&r.year===2030);
   const tiles=[
-    {lab:"AI revenue run-rate ("+state.case+")",val:"$"+pt.toFixed(1)+" bn",sub:"Range $"+f1(POOL.TCS.pool_low_usd_bn)+"–"+f1(POOL.TCS.pool_high_usd_bn)+" bn · "+f0(POOL.TCS.pool_pct_company_based)+"% company-based",go:"monetise"},
-    {lab:"AI share of revenue",val:(pt/revTot*100).toFixed(1)+"%",sub:"TCS 10.1% · Infosys 10.5% (disclosed)",go:"monetise"},
-    {lab:"Infosys core growth p.a.",val:pct(CORE.Infosys.core_growth_annualised_pct),sub:"TCS "+pct(CORE.TCS.core_growth_annualised_pct)+" · Accenture "+pct(CORE.Accenture.core_growth_annualised_pct),go:"core",neg:1},
-    {lab:"Eight-firm growth (YoY)",val:pct(ST.eight_firm_yoy_usd_pct),sub:"Market "+pct(ST.gartner_it_services_growth_2026_pct)+": losing share",go:"market"},
-    {lab:"Gartner AI services 2026",val:"$"+f0(D.sizing[0].value_usd_bn)+" bn",sub:SN.gartner_to_vendor_labelled_ratio+"× what vendors label AI",go:"market"},
-    {lab:"2030 revenue ("+state.scen+")",val:"$"+f0(s30.total_usd_bn)+" bn",sub:"CAGR "+pct(s30.cagr_2026_2030_pct)+" · AI "+f0(s30.ai_share_pct)+"% of total",go:"scenarios"},
+    {lab:"AI revenue run-rate ("+state.case+")",val:"$"+pt.toFixed(1)+" bn",sub:"Range $"+f1(POOL.TCS.pool_low_usd_bn)+"–"+f1(POOL.TCS.pool_high_usd_bn)+" bn · "+f0(POOL.TCS.pool_pct_company_based)+"% company-based",go:"monetise",ac:"--c1",ic:"$"},
+    {lab:"AI share of revenue",val:(pt/revTot*100).toFixed(1)+"%",sub:"TCS 10.1% · Infosys 10.5% (disclosed)",go:"monetise",ac:"--c7",ic:"%"},
+    {lab:"Infosys core growth p.a.",val:pct(CORE.Infosys.core_growth_annualised_pct),sub:"TCS "+pct(CORE.TCS.core_growth_annualised_pct)+" · Accenture "+pct(CORE.Accenture.core_growth_annualised_pct),go:"core",neg:1,ac:"--c2",ic:"↓"},
+    {lab:"Eight-firm growth (YoY)",val:pct(ST.eight_firm_yoy_usd_pct),sub:"Market "+pct(ST.gartner_it_services_growth_2026_pct)+": losing share",go:"market",ac:"--c3",ic:"↗"},
+    {lab:"Gartner AI services 2026",val:"$"+f0(D.sizing[0].value_usd_bn)+" bn",sub:SN.gartner_to_vendor_labelled_ratio+"× what vendors label AI",go:"market",ac:"--c5",ic:"◎"},
+    {lab:"2030 revenue ("+state.scen+")",val:"$"+f0(s30.total_usd_bn)+" bn",sub:"CAGR "+pct(s30.cagr_2026_2030_pct)+" · AI "+f0(s30.ai_share_pct)+"% of total",go:"scenarios",ac:"--c4",ic:"→"},
   ];
   const K=document.getElementById("kpis");K.replaceChildren();
-  tiles.forEach(t=>{const d=h("button",{class:"tile",type:"button","aria-label":t.lab+": "+t.val+". Open details"});d.appendChild(h("span",{class:"go","aria-hidden":"true"},"→"));d.appendChild(h("div",{class:"lab"},t.lab));const v=h("div",{class:"val"},t.val);if(t.neg)v.style.color="var(--neg)";d.appendChild(v);d.appendChild(h("div",{class:"sub"},t.sub));d.addEventListener("click",()=>{showTab(t.go,true);scrollTo({top:document.querySelector(".tabs").offsetTop-4,behavior:"smooth"});});K.appendChild(d);});
+  tiles.forEach(t=>{const d=h("button",{class:"tile",type:"button","aria-label":t.lab+": "+t.val+". Open details"});d.style.setProperty("--ac","var("+t.ac+")");d.appendChild(h("span",{class:"go","aria-hidden":"true"},"→"));d.appendChild(h("span",{class:"tic","aria-hidden":"true"},t.ic));d.appendChild(h("div",{class:"lab"},t.lab));const v=h("div",{class:"val"},t.val);if(t.neg)v.style.color="var(--neg)";d.appendChild(v);d.appendChild(h("div",{class:"sub"},t.sub));d.addEventListener("click",()=>{showTab(t.go,true);scrollTo({top:document.querySelector(".tabs").offsetTop-4,behavior:"smooth"});});K.appendChild(d);});
 }
 
 /* ---------- Overview: market-to-money flow ---------- */
@@ -678,7 +700,7 @@ function renderFlow(){
   ];
   const F=document.getElementById("flow");F.replaceChildren();
   steps.forEach((st,i)=>{const d=h("div",{class:"fstep"});if(st.r){const r=h("span",{class:"fratio",title:"Share of the previous step"},st.r);d.appendChild(r);}
-    d.appendChild(h("div",{class:"fv"},st.v));d.appendChild(h("div",{class:"fl"},st.l));d.appendChild(h("div",{class:"fs"},st.s));
+    const fv=h("div",{class:"fv"},st.v);fv.style.color=i?st.c:"var(--text-primary)";d.appendChild(fv);d.style.setProperty("--ac",st.c);d.appendChild(h("div",{class:"fl"},st.l));d.appendChild(h("div",{class:"fs"},st.s));
     const b=h("div",{class:"fbar"}),bi=h("i");bi.style.width=Math.max(1.5,st.w*100)+"%";bi.style.background=st.c;b.appendChild(bi);d.appendChild(b);F.appendChild(d);});
   document.getElementById("tkFlow").textContent=`Of $${(IT/1000).toFixed(2)} tn spent on IT services, Gartner calls $${f0(G)} bn "AI services", but vendors themselves report only about $${f0(V)} bn as AI. The eight leaders earn $${f1(E)} bn of it: real money, but still a small slice of their business.`;
 }
@@ -743,8 +765,8 @@ function renderImpl(){
   const I=document.getElementById("impl");I.replaceChildren();
   [{n:"1",c:"var(--neg)",t:"Count AI net of the core",s:`AI is growing 70–140% a year, yet core revenue shrinks at Infosys (${pct(CORE.Infosys.core_growth_annualised_pct)}/yr) and TCS (${pct(CORE.TCS.core_growth_annualised_pct)}/yr).`,go:"core",lk:"See AI vs core"},
    {n:"2",c:"var(--c7)",t:"Size the market by definition",s:`"AI services" is $${f0(D.sizing[0].value_usd_bn)} bn or $${f0(SN.implied_vendor_labelled_usd_bn)} bn depending on who counts. Always state the basis.`,go:"market",lk:"See market sizing"},
-   {n:"3",c:"var(--c1)",t:"Track revenue, not press releases",s:`Firms announcing the most AI deals grew the slowest (ρ ${(+ST.spearman_p1_events_vs_growth).toFixed(2)}). Disclosed AI revenue is the better signal.`,go:"position",lk:"See positioning"}]
-  .forEach(x=>{const b=h("button",{class:"imp",type:"button"});b.dataset.goto=x.go;const ic=h("span",{class:"ic","aria-hidden":"true"},x.n);ic.style.background=x.c;b.appendChild(ic);const d=h("div");d.appendChild(h("b",{},x.t));d.appendChild(h("span",{},x.s));d.appendChild(h("span",{class:"lnk"},x.lk+" →"));b.appendChild(d);I.appendChild(b);});
+   {n:"3",c:"var(--c1)",t:"Track revenue, not press releases",s:`More AI announcements went with slower growth, not faster (ρ ${(+ST.spearman_p1_events_vs_growth).toFixed(2)}). Disclosed AI revenue is the better signal.`,go:"position",lk:"See positioning"}]
+  .forEach(x=>{const b=h("button",{class:"imp",type:"button"});b.style.setProperty("--icc",x.c);b.dataset.goto=x.go;const ic=h("span",{class:"ic","aria-hidden":"true"},x.n);ic.style.background=x.c;b.appendChild(ic);const d=h("div");d.appendChild(h("b",{},x.t));d.appendChild(h("span",{},x.s));d.appendChild(h("span",{class:"lnk"},x.lk+" →"));b.appendChild(d);I.appendChild(b);});
 }
 
 /* ---------- Market: treemap ---------- */
@@ -854,6 +876,7 @@ function renderPos(){
 function renderMom(){
   const pts=COS.map(c=>({c,x:MOM[c].p1_events,y:MS[c].yoy_cc_pct,s:MS[c].revenue_runrate_usd_bn,r:7,hollow:false,tip:[{k:"Project 1 verified events",v:String(MOM[c].p1_events),c:COL[c]},{k:"Frontier-lab ties",v:MOM[c].frontier_labs},{k:"Partnerships",v:String(MOM[c].partnerships)},{k:"Growth YoY CC",v:pct(MS[c].yoy_cc_pct)}]}));
   const ev=COS.map(c=>MOM[c].p1_events);
+  pts.forEach((p,i)=>pts.slice(i+1).forEach(q=>{if(p.x===q.x&&Math.abs(p.y-q.y)<1){const up=p.y>=q.y?p:q,dn=up===p?q:p;up.x-=0.2;dn.x+=0.2;}}));
   scatter("cMom",pts,{min:Math.min(...ev)-1,max:Math.max(...ev)+1,n:7,fmt:t=>String(t),label:"Verified GenAI events in Project 1 →"},{min:0,max:12});
   const top=[...COS].sort((a,b)=>MOM[b].p1_events-MOM[a].p1_events).slice(0,3), g=top.map(c=>MS[c].yoy_cc_pct);
   document.getElementById("tkMom").textContent=`The busiest announcers (${top.join(", ")}) grew only ${f1(Math.min(...g))}–${f1(Math.max(...g))}%, and rank correlation is ${(+ST.spearman_p1_events_vs_growth).toFixed(2)} (p ${ST.p_value_p1_events_vs_growth}, n=8). Weight disclosed revenue above press releases.`;

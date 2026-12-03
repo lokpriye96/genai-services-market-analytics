@@ -41,7 +41,7 @@ Project 1 tracked *what* eight IT services leaders announced about GenAI: partne
 | 3 | **"AI market size" is a definition choice.** Gartner's $576.5 bn AI services market is ~4.1× the ~$142 bn that vendors actually label as AI. The eight firms hold only 2.7% of Gartner's figure. | `outputs/analysis/market_sizing.csv` |
 | 4 | **More AI revenue is not (yet) more growth.** The most AI-intensive firms (Infosys, TCS) are among the slowest growers. Spearman ρ = −0.05 across all eight (p≈0.9); the four disclosers cannot be tested for significance. | Positioning chart |
 | 5 | **Growth trails the market forecast.** The eight grew +5.1% YoY in USD against Gartner's +8.7% 2026 IT services forecast. The periods differ (fiscal quarters vs a calendar-year forecast), and Capgemini's growth includes WNS. | `sql/01_market_share.sql` |
-| 6 | **Announcements do not predict money.** Project 1 event counts correlate −0.57 with growth (n=8, p≈0.14, not significant). The most active announcers include HCLTech, TCS and Wipro, all growing under 3%. | `sql/05_momentum_vs_money.sql` |
+| 6 | **Announcements do not predict money.** Project 1 event counts correlate −0.51 with growth (n=8, p≈0.19, not significant). The three most active announcers (Cognizant, TCS, HCLTech) all grew under 5%, while Capgemini, with fewer events, grew fastest. | `sql/05_momentum_vs_money.sql` |
 | 7 | **Little sign yet of non-linear growth.** The median gap between revenue growth and headcount growth is only +1.4pp. Tech Mahindra is the exception (+6.9% revenue per employee). | `sql/04_productivity.sql` |
 
 **So what:** judge AI by core growth and book-to-bill, not by the AI revenue line or partnership headlines. With a ~$190 bn core that is shrinking, AI must grow ~7–9% a year just to hold total revenue flat.
@@ -120,7 +120,7 @@ data/raw/*.csv  ──clean.py──▶  data/processed  ──build_db.py──
   - **C:** estimate with a low/mid/high range (Capgemini, Cognizant, Wipro, Tech Mahindra).
 - **Python** (pandas) cleans the inputs, derives values, builds the AI pool and runs the scenarios; Spearman rank correlations are computed in pandas.
 - **SQL** does the analysis itself. Examples: share and growth, AI-pool ranges, core-vs-AI growth annualised with `POWER()`, ranking with `RANK()`, the join to Project 1, and a data-quality suite that stops the build if any check fails.
-- **Join to Project 1.** The 80 verified CI events (snapshot of 22 Nov 2026; the live tracker has since grown to 92) from [ai-ci-tracker](https://github.com/lokpriye96/ai-ci-tracker) are loaded as a table and joined by company (H5).
+- **Join to Project 1.** The 92 verified CI events (tracker as of 3 Dec 2026) from [ai-ci-tracker](https://github.com/lokpriye96/ai-ci-tracker) are loaded as a table and joined by company (H5).
 
 **SQL highlight.** Splitting AI and core revenue and annualising each (from `sql/03_core_vs_ai.sql`):
 
@@ -161,7 +161,7 @@ npm install pptxgenjs              # only for the slide
   - Accenture's quarter ends in August; the others end in September.
 - **M&A.** Capgemini's growth (+11.7%) and headcount include the WNS acquisition.
 - **Bookings bases differ.** Infosys reports large deals only; Cognizant reports trailing twelve months only. Book-to-bill is comparable within a firm, not across firms.
-- **Small sample.** The correlations rest on 8 firms (4 for the disclosers). p-values for the three all-eight correlations are ≈0.14 (−0.57), ≈0.75 (−0.14) and ≈0.91 (−0.05). None is significant, so they are directional, not statistical proof.
+- **Small sample.** The correlations rest on 8 firms (4 for the disclosers). p-values for the three all-eight correlations are ≈0.19 (−0.51), ≈0.77 (−0.12) and ≈0.91 (−0.05). None is significant, so they are directional, not statistical proof.
 - **Sources.**
   - 22 of 51 sources are primary (filings, releases, Gartner); 29 are press reports of company figures.
   - Headline figures are listed for manual checking in `guides/VERIFICATION_CHECKLIST.md`.
