@@ -89,7 +89,7 @@ def hypotheses(con) -> tuple[pd.DataFrame, dict]:
     rho_ai_growth = spearman(mom.ai_share_of_revenue_pct, mom.revenue_yoy_cc_pct)
     rho_mom_ai = spearman(mom.p1_events, mom.ai_share_of_revenue_pct)
     _ev = mom.p1_events.sort_values(ascending=False)
-    _top = _ev.head(3)
+    _top = _ev[_ev >= _ev.iloc[2]]  # top three, keeping ties at third place
     lead_txt = ("Most active announcers: " + ", ".join(f"{c} ({int(n)})" for c, n in _top.items())
                 + f"; they grew {mom.loc[_top.index,'revenue_yoy_cc_pct'].min():.1f}–{mom.loc[_top.index,'revenue_yoy_cc_pct'].max():.1f}% in constant currency.")
     cap_ev = int(_ev.get("Capgemini", 0))

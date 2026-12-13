@@ -386,34 +386,34 @@
  ],
  "momentum": [
   {
-   "company": "Cognizant",
-   "p1_events": 16,
-   "partnerships": 4,
-   "frontier_lab_events": 2,
-   "acquisitions": 3,
-   "deals_gcc": 0,
-   "frontier_labs": "OpenAI,Anthropic",
-   "ai_disclosure_grade": "C",
-   "ai_share_of_revenue_pct": 5.0,
-   "revenue_yoy_cc_pct": 4.8,
-   "rank_momentum": 1,
-   "rank_ai_intensity": 6,
-   "rank_growth": 4
-  },
-  {
    "company": "TCS",
-   "p1_events": 15,
-   "partnerships": 6,
+   "p1_events": 18,
+   "partnerships": 7,
    "frontier_lab_events": 3,
    "acquisitions": 2,
-   "deals_gcc": 2,
+   "deals_gcc": 4,
    "frontier_labs": "OpenAI,Mistral,Anthropic",
    "ai_disclosure_grade": "A",
    "ai_share_of_revenue_pct": 10.1,
    "revenue_yoy_cc_pct": 2.8,
-   "rank_momentum": 2,
+   "rank_momentum": 1,
    "rank_ai_intensity": 2,
    "rank_growth": 5
+  },
+  {
+   "company": "Cognizant",
+   "p1_events": 17,
+   "partnerships": 4,
+   "frontier_lab_events": 2,
+   "acquisitions": 3,
+   "deals_gcc": 1,
+   "frontier_labs": "OpenAI,Anthropic",
+   "ai_disclosure_grade": "C",
+   "ai_share_of_revenue_pct": 5.0,
+   "revenue_yoy_cc_pct": 4.8,
+   "rank_momentum": 2,
+   "rank_ai_intensity": 6,
+   "rank_growth": 4
   },
   {
    "company": "HCLTech",
@@ -432,23 +432,38 @@
   },
   {
    "company": "Wipro",
-   "p1_events": 11,
-   "partnerships": 3,
+   "p1_events": 13,
+   "partnerships": 4,
    "frontier_lab_events": 0,
    "acquisitions": 3,
-   "deals_gcc": 0,
+   "deals_gcc": 1,
    "frontier_labs": "-",
    "ai_disclosure_grade": "C",
    "ai_share_of_revenue_pct": 5.0,
    "revenue_yoy_cc_pct": 0.6,
-   "rank_momentum": 4,
+   "rank_momentum": 3,
    "rank_ai_intensity": 6,
    "rank_growth": 8
   },
   {
+   "company": "Accenture",
+   "p1_events": 12,
+   "partnerships": 3,
+   "frontier_lab_events": 3,
+   "acquisitions": 5,
+   "deals_gcc": 2,
+   "frontier_labs": "OpenAI,Anthropic,Reflection",
+   "ai_disclosure_grade": "B",
+   "ai_share_of_revenue_pct": 7.4,
+   "revenue_yoy_cc_pct": 7.0,
+   "rank_momentum": 5,
+   "rank_ai_intensity": 4,
+   "rank_growth": 3
+  },
+  {
    "company": "Infosys",
-   "p1_events": 10,
-   "partnerships": 4,
+   "p1_events": 11,
+   "partnerships": 5,
    "frontier_lab_events": 2,
    "acquisitions": 2,
    "deals_gcc": 1,
@@ -456,44 +471,14 @@
    "ai_disclosure_grade": "B",
    "ai_share_of_revenue_pct": 10.5,
    "revenue_yoy_cc_pct": 1.5,
-   "rank_momentum": 5,
+   "rank_momentum": 6,
    "rank_ai_intensity": 1,
    "rank_growth": 7
   },
   {
-   "company": "Accenture",
-   "p1_events": 9,
-   "partnerships": 2,
-   "frontier_lab_events": 2,
-   "acquisitions": 4,
-   "deals_gcc": 2,
-   "frontier_labs": "OpenAI,Anthropic",
-   "ai_disclosure_grade": "B",
-   "ai_share_of_revenue_pct": 7.4,
-   "revenue_yoy_cc_pct": 7.0,
-   "rank_momentum": 6,
-   "rank_ai_intensity": 4,
-   "rank_growth": 3
-  },
-  {
-   "company": "Capgemini",
-   "p1_events": 9,
-   "partnerships": 2,
-   "frontier_lab_events": 0,
-   "acquisitions": 2,
-   "deals_gcc": 1,
-   "frontier_labs": "-",
-   "ai_disclosure_grade": "C",
-   "ai_share_of_revenue_pct": 8.0,
-   "revenue_yoy_cc_pct": 11.7,
-   "rank_momentum": 6,
-   "rank_ai_intensity": 3,
-   "rank_growth": 1
-  },
-  {
    "company": "Tech Mahindra",
-   "p1_events": 9,
-   "partnerships": 6,
+   "p1_events": 11,
+   "partnerships": 7,
    "frontier_lab_events": 0,
    "acquisitions": 1,
    "deals_gcc": 0,
@@ -504,6 +489,21 @@
    "rank_momentum": 6,
    "rank_ai_intensity": 6,
    "rank_growth": 2
+  },
+  {
+   "company": "Capgemini",
+   "p1_events": 10,
+   "partnerships": 2,
+   "frontier_lab_events": 0,
+   "acquisitions": 2,
+   "deals_gcc": 1,
+   "frontier_labs": "-",
+   "ai_disclosure_grade": "C",
+   "ai_share_of_revenue_pct": 8.0,
+   "revenue_yoy_cc_pct": 11.7,
+   "rank_momentum": 8,
+   "rank_ai_intensity": 3,
+   "rank_growth": 1
   }
  ],
  "scorecard": [
@@ -519,8 +519,8 @@
    "bookings_basis": "new bookings (quarter)",
    "rev_per_employee_k_usd": 91.8,
    "headcount_yoy_pct": 4.5,
-   "p1_events": 9,
-   "p1_frontier_lab_events": 2
+   "p1_events": 12,
+   "p1_frontier_lab_events": 3
   },
   {
    "company": "TCS",
@@ -534,7 +534,7 @@
    "bookings_basis": "TCV (quarter)",
    "rev_per_employee_k_usd": 51.1,
    "headcount_yoy_pct": 0.8,
-   "p1_events": 15,
+   "p1_events": 18,
    "p1_frontier_lab_events": 3
   },
   {
@@ -549,7 +549,7 @@
    "bookings_basis": "converted: EUR 5401 / 0.8957",
    "rev_per_employee_k_usd": 65.0,
    "headcount_yoy_pct": 17.7,
-   "p1_events": 9,
+   "p1_events": 10,
    "p1_frontier_lab_events": 0
   },
   {
@@ -564,7 +564,7 @@
    "bookings_basis": "derived: trailing-12-month bookings 28700 / 4",
    "rev_per_employee_k_usd": 63.0,
    "headcount_yoy_pct": 2.9,
-   "p1_events": 16,
+   "p1_events": 17,
    "p1_frontier_lab_events": 2
   },
   {
@@ -579,7 +579,7 @@
    "bookings_basis": "large-deal TCV (quarter)",
    "rev_per_employee_k_usd": 61.9,
    "headcount_yoy_pct": 0.2,
-   "p1_events": 10,
+   "p1_events": 11,
    "p1_frontier_lab_events": 2
   },
   {
@@ -609,7 +609,7 @@
    "bookings_basis": "total bookings (quarter)",
    "rev_per_employee_k_usd": 44.2,
    "headcount_yoy_pct": 0.4,
-   "p1_events": 11,
+   "p1_events": 13,
    "p1_frontier_lab_events": 0
   },
   {
@@ -624,7 +624,7 @@
    "bookings_basis": "TCV (quarter)",
    "rev_per_employee_k_usd": 44.5,
    "headcount_yoy_pct": -0.3,
-   "p1_events": 9,
+   "p1_events": 11,
    "p1_frontier_lab_events": 0
   }
  ],
@@ -1089,7 +1089,7 @@
    "id": "H5",
    "hypothesis": "Announcement momentum (Project 1's CI events) predicts AI monetisation.",
    "test": "Spearman rank correlation of verified Project 1 events per firm against AI share of revenue and against growth.",
-   "evidence": "Rank correlations (n=8): events vs AI share -0.12 (p=0.77); events vs growth -0.51 (p=0.19, not significant). Most active announcers: Cognizant (16), TCS (15), HCLTech (13); they grew 2.6\u20134.8% in constant currency. Wipro's revenue is flat and it discloses no AI revenue; Capgemini, with 9 events, grew fastest (11.7% incl. WNS).",
+   "evidence": "Rank correlations (n=8): events vs AI share -0.20 (p=0.64); events vs growth -0.45 (p=0.27, not significant). Most active announcers: TCS (18), Cognizant (17), HCLTech (13), Wipro (13); they grew 0.6\u20134.8% in constant currency. Wipro's revenue is flat and it discloses no AI revenue; Capgemini, with 10 events, grew fastest (11.7% incl. WNS).",
    "verdict": "Not supported: announcement counts do not predict AI revenue or growth (n=8, not significant)",
    "so_what": "Partnership press releases are a weak lead indicator. A CI programme should weight disclosed AI revenue, core growth and bookings above announcement counts. That is the main design lesson carried back to Project 1."
   }
@@ -1097,11 +1097,11 @@
  "stats": {
   "spearman_ai_intensity_vs_growth_all8": -0.05,
   "spearman_ai_intensity_vs_growth_disclosers": -0.4,
-  "spearman_p1_events_vs_ai_intensity": -0.12,
-  "spearman_p1_events_vs_growth": -0.51,
+  "spearman_p1_events_vs_ai_intensity": -0.2,
+  "spearman_p1_events_vs_growth": -0.45,
   "p_value_ai_intensity_vs_growth_all8": 0.91,
-  "p_value_p1_events_vs_ai_intensity": 0.77,
-  "p_value_p1_events_vs_growth": 0.19,
+  "p_value_p1_events_vs_ai_intensity": 0.64,
+  "p_value_p1_events_vs_growth": 0.27,
   "median_decoupling_gap_pp": 1.4,
   "eight_firm_yoy_usd_pct": 5.12,
   "gartner_it_services_growth_2026_pct": 8.69
@@ -1330,6 +1330,66 @@
   "gartner_it_services_growth_2026_pct": 8.69
  },
  "p1_events": [
+  {
+   "event_id": "CTS-018",
+   "company": "Cognizant",
+   "event_date": "2026-12-07",
+   "event_type": "Deal / GCC",
+   "counterparty": "Tyro",
+   "counterparty_type": "Client",
+   "headline": "Tyro picks Cognizant for a three-year data and agentic AI programme",
+   "source_url": "https://en.prnasia.com/story/559405-0.shtml"
+  },
+  {
+   "event_id": "TEM-014",
+   "company": "Tech Mahindra",
+   "event_date": "2026-12-07",
+   "event_type": "Launch",
+   "counterparty": null,
+   "counterparty_type": null,
+   "headline": "Tech Mahindra launches a Forward Deployed Engineering unit of 2,000+ AI engineers",
+   "source_url": "https://cxotoday.com/media-coverage/tech-mahindra-launches-forward-deployed-engineering-unit-to-move-enterprise-ai-from-adoption-to-advantage/"
+  },
+  {
+   "event_id": "ACN-013",
+   "company": "Accenture",
+   "event_date": "2026-12-02",
+   "event_type": "Investment",
+   "counterparty": "Jio Platforms",
+   "counterparty_type": "Client",
+   "headline": "Accenture and Jio Platforms form a $480M autonomous-AI venture",
+   "source_url": "https://yourstory.com/2026/12/accenture-jio-to-form-new-company-with-480-mn-investment-for-ai-led-autonomous-offerings"
+  },
+  {
+   "event_id": "ACN-014",
+   "company": "Accenture",
+   "event_date": "2026-12-02",
+   "event_type": "Partnership",
+   "counterparty": "Reflection",
+   "counterparty_type": "Frontier model lab",
+   "headline": "Accenture Federal Services partners with Reflection on open-weight AI",
+   "source_url": "https://newsroom.accenture.com/news/2026/accenture-federal-services-and-reflection-partner-to-accelerate-sovereign-open-weight-si-across-the-u-s-federal-government"
+  },
+  {
+   "event_id": "ACN-012",
+   "company": "Accenture",
+   "event_date": "2026-11-30",
+   "event_type": "Acquisition",
+   "counterparty": "IAV (from Volkswagen Group)",
+   "counterparty_type": "Engineering services firm",
+   "headline": "Accenture to take a 70% stake in VW engineering firm IAV",
+   "source_url": "https://www.volkswagen-group.com/en/press-releases/volkswagen-group-and-accenture-to-form-ai-driven-engineering-joint-venture-20905"
+  },
+  {
+   "event_id": "WIP-019",
+   "company": "Wipro",
+   "event_date": "2026-11-25",
+   "event_type": "Deal / GCC",
+   "counterparty": "bp",
+   "counterparty_type": "Client",
+   "headline": "bp moves its core finance operations and ~3,000 staff to Wipro",
+   "source_url": "https://cxotoday.com/media-coverage/bp-signs-strategic-partnership-with-wipro-to-build-best-in-class-finance-operations/"
+  },
   {
    "event_id": "CTS-014",
    "company": "Cognizant",
@@ -1651,6 +1711,16 @@
    "source_url": "https://www.infosys.com/newsroom/press-releases/2026/collaboration-drive-innovation-unlock-business-value.html"
   },
   {
+   "event_id": "TEM-013",
+   "company": "Tech Mahindra",
+   "event_date": "2026-09-29",
+   "event_type": "Partnership",
+   "counterparty": "Infinite Uptime",
+   "counterparty_type": "AI-native firm",
+   "headline": "Tech Mahindra partners with Infinite Uptime on Physical AI for manufacturing",
+   "source_url": "https://m.thewire.in/article/ptiprnews/infinite-uptime-and-tech-mahindra-partner-to-scale-physical-ai-with-outcome-intelligence"
+  },
+  {
    "event_id": "HCL-009",
    "company": "HCLTech",
    "event_date": "2026-09-28",
@@ -1889,6 +1959,26 @@
    "counterparty_type": "Enterprise platform",
    "headline": "Wipro expands ServiceNow partnership for agentic workflows",
    "source_url": "https://wipro.com/newsroom/press-releases/2026/wipro-expands-servicenow-partnership-to-embed-agentic-ai-workflows-across-core-enterprise-functions/"
+  },
+  {
+   "event_id": "TCS-017",
+   "company": "TCS",
+   "event_date": "2026-05-27",
+   "event_type": "Deal / GCC",
+   "counterparty": "SKF",
+   "counterparty_type": "Client",
+   "headline": "SKF awards TCS a global AI-led transformation contract",
+   "source_url": "https://www.tcs.com/who-we-are/newsroom/press-release/skf-awards-global-ai-led-business-transformation-contract-tcs"
+  },
+  {
+   "event_id": "TCS-021",
+   "company": "TCS",
+   "event_date": "2026-05-12",
+   "event_type": "Partnership",
+   "counterparty": "Rezolve Ai",
+   "counterparty_type": "AI-native firm",
+   "headline": "TCS partners with Rezolve Ai to enter agentic commerce",
+   "source_url": "https://rezolve.com/press-releases/tcs-and-rezolve-ai-forge-first-of-its-kind-partnership-to-scale-agentic-commerce-globally/"
   },
   {
    "event_id": "TEM-002",
@@ -2131,6 +2221,16 @@
    "source_url": "https://www.nasdaq.com/press-release/cognizant-and-cognition-partner-scale-autonomous-software-engineering-and-deliver"
   },
   {
+   "event_id": "WIP-020",
+   "company": "Wipro",
+   "event_date": "2026-01-28",
+   "event_type": "Partnership",
+   "counterparty": "Factory",
+   "counterparty_type": "AI-native firm",
+   "headline": "Wipro partners with Factory on agent-native software development",
+   "source_url": "https://www.wipro.com/newsroom/press-releases/2026/wipro-and-factory-partner-to-accelerate-agent-native-software-development-for-enterprises-globally/"
+  },
+  {
    "event_id": "TCS-001",
    "company": "TCS",
    "event_date": "2026-01-14",
@@ -2139,6 +2239,16 @@
    "counterparty_type": "Chip / compute",
    "headline": "TCS and AMD form strategic AI partnership",
    "source_url": "https://www.autocarpro.in/news/tcs-and-amd-form-strategic-partnership-to-accelerate-enterprise-ai-deployment-130588?amp=1"
+  },
+  {
+   "event_id": "INF-017",
+   "company": "Infosys",
+   "event_date": "2026-01-07",
+   "event_type": "Partnership",
+   "counterparty": "Cognition",
+   "counterparty_type": "AI-native firm",
+   "headline": "Infosys and Cognition partner to scale the Devin AI software engineer",
+   "source_url": "https://www.infosys.com/newsroom/press-releases/2026/collaboration-accelerate-ai-value-journey.html"
   },
   {
    "event_id": "ACN-003",
@@ -2231,6 +2341,16 @@
    "source_url": "https://www.outlookbusiness.com/corporate/wipro-to-acquire-harmans-dts-business-unit-for-usd-375-million"
   },
   {
+   "event_id": "TCS-020",
+   "company": "TCS",
+   "event_date": "2025-08-05",
+   "event_type": "Deal / GCC",
+   "counterparty": "Weatherford International",
+   "counterparty_type": "Client",
+   "headline": "TCS wins five-year, outcome-based AI renewal with Weatherford",
+   "source_url": "https://cxotoday.com/press-release/tcs-extends-partnership-with-weatherford-international-to-enable-ai-driven-business-transformation/"
+  },
+  {
    "event_id": "CAP-001",
    "company": "Capgemini",
    "event_date": "2025-07-07",
@@ -2239,6 +2359,16 @@
    "counterparty_type": "BPM / operations firm",
    "headline": "Capgemini to acquire WNS for $3.3B to lead agentic 'Intelligent Operations'",
    "source_url": "https://www.business-standard.com/companies/news/capgemini-acquires-wns-cash-deal-ai-agentic-strategy-125070700371_1.html"
+  },
+  {
+   "event_id": "CAP-015",
+   "company": "Capgemini",
+   "event_date": "2025-07-03",
+   "event_type": "Launch",
+   "counterparty": null,
+   "counterparty_type": null,
+   "headline": "Capgemini launches its Resonance AI Framework",
+   "source_url": "https://www.capgemini.com/news/press-releases/capgemini-unveils-strategic-ai-framework-to-turn-enterprise-ambition-into-measurable-business-impact/"
   },
   {
    "event_id": "HCL-001",
