@@ -195,6 +195,44 @@ def scenarios() -> tuple[pd.DataFrame, dict]:
 
 
 # ---------------------------------------------------------------------------
+def _neg(x: float, nd: int = 2) -> str:
+    """Format a number the way the public text prints it: Unicode minus, fixed decimals."""
+    return f"{x:.{nd}f}".replace("-", "\u2212")
+
+
+def text_facts(stats: dict, mom: pd.DataFrame, snap: dict) -> dict:
+    """Every figure that public text (READMEs, dashboard notes) quotes and that can change
+    when Project 1 changes. src/sync_text.py writes these into the READMEs; the consistency
+    test fails if any public file quotes a different value."""
+    mom = mom.sort_values(["p1_events", "company"], ascending=[False, True])
+    cut = mom.p1_events.iloc[2]
+    top = mom[mom.p1_events >= cut]
+    groups = [list(g.company) for _, g in top.groupby("p1_events", sort=False)]
+    if len(groups[-1]) > 1 and len(groups) > 1:
+        busiest = ", ".join(n for g in groups[:-1] for n in g) + ", then " + " and ".join(groups[-1])
+    else:
+        names = [n for g in groups for n in g]
+        busiest = ", ".join(names[:-1]) + " and " + names[-1]
+    fastest = mom.sort_values("revenue_yoy_cc_pct", ascending=False).iloc[0]
+    fewest = mom.p1_events.min()
+    as_of = pd.Timestamp(snap["as_of"])
+    return {
+        "p1_events": str(snap["events_verified"]),
+        "p1_as_of": f"{as_of.day} {as_of:%b %Y}",
+        "rho_events_growth": _neg(stats["spearman_p1_events_vs_growth"]),
+        "p_events_growth": f"{stats['p_value_p1_events_vs_growth']:.2f}",
+        "rho_events_ai": _neg(stats["spearman_p1_events_vs_ai_intensity"]),
+        "p_events_ai": f"{stats['p_value_p1_events_vs_ai_intensity']:.2f}",
+        "rho_ai_growth": _neg(stats["spearman_ai_intensity_vs_growth_all8"]),
+        "p_ai_growth": f"{stats['p_value_ai_intensity_vs_growth_all8']:.2f}",
+        "busiest_announcers": busiest,
+        "busiest_growth_ceiling": f"{int(-(-top.revenue_yoy_cc_pct.max() // 1))}%",
+        "fastest_grower_note": (f", while {fastest.company}, with the fewest events, grew fastest"
+                                if fastest.p1_events == fewest else f", while {fastest.company} grew fastest"),
+        "tcs_events": str(int(mom.set_index("company").loc["TCS", "p1_events"])),
+    }
+
+
 def main() -> None:
     con = sqlite3.connect(DB)
     size_df, size_notes = sizing(con)
@@ -206,7 +244,10 @@ def main() -> None:
     (OUT / "stats.json").write_text(json.dumps({**stats, **size_notes, "scenario_calibration": calib}, indent=2))
 
     sql = {p.stem: pd.read_csv(p) for p in RES.glob("*.csv")}
+    snap = json.loads((ROOT / "data" / "raw" / "p1_snapshot.json").read_text())
+    (OUT / "facts.json").write_text(json.dumps(text_facts(stats, sql["05_momentum_vs_money"], snap), indent=2, ensure_ascii=False) + "\n")
     bundle = {
+        "p1_snapshot": snap,
         "as_of": "2026-11-12",
         "market_share": sql["01_market_share"].to_dict("records"),
         "ai_pool": sql["02_ai_pool"].to_dict("records"),

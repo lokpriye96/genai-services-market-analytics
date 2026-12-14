@@ -169,6 +169,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
 @media (max-width:600px){.fstep .fv{font-size:21px}.tabs button{padding:7px 11px;font-size:13px}header.top h1{font-size:20px}}
 @media print{.tabs,.filters,.tile .go,.pills,.sl input{display:none!important}.panel[hidden]{display:block!important}.panel{break-before:page}.panel:first-of-type{break-before:auto}}
 .filters[hidden]{display:none!important}
+svg text.halo{paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke-linejoin:round}
 .tile{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%}
 .hc.sum{border-top:3px solid var(--text-primary);background:var(--page)}.hc.sum .btn{align-self:flex-start;margin-top:auto}
 .hc .dots{display:flex;gap:6px;flex-wrap:wrap}.hc .dot{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;border:1px solid var(--border);color:var(--text-secondary);background:var(--chip)}
@@ -375,7 +376,7 @@ header.top h1{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:10px 0 8p
       <h2>Announcements vs growth (H5)</h2>
       <p class="takeaway" id="tkMom"></p>
       <div id="cMom"></div>
-      <div class="foot">x: verified events per firm in Project 1 (105 events, as of 13 Dec 2026); dots with equal counts are nudged apart. y: revenue growth YoY, constant currency.</div>
+      <div class="foot" id="ftMom"></div>
     </div>
     <div class="card">
       <div class="tools"><button class="linkbtn" data-table="tProd">Table</button></div>
@@ -495,7 +496,7 @@ const SCOL = {Bear:"var(--c8)",Base:"var(--c1)",Bull:"var(--c3)"};
 const state = {case:"mid", scen:"Base", co:"All"};
 const isMob=()=>(document.querySelector(".wrap").clientWidth<560);
 const NS="http://www.w3.org/2000/svg";
-const f1=v=>v==null?"–":(+v).toFixed(1), f2=v=>v==null?"–":(+v).toFixed(2), f0=v=>v==null?"–":Math.round(v).toLocaleString("en-US");
+const rho=v=>(+v).toFixed(2).replace("-","−"), f1=v=>v==null?"–":(+v).toFixed(1), f2=v=>v==null?"–":(+v).toFixed(2), f0=v=>v==null?"–":Math.round(v).toLocaleString("en-US");
 const pct=v=>v==null?"–":((v>0?"+":"")+(+v).toFixed(1)+"%");
 function el(t,a={},p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 function h(t,a={},x){const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
@@ -504,7 +505,7 @@ function showTip(ev,title,rows){tip.replaceChildren();tip.appendChild(h("div",{c
 function hideTip(){tip.style.display="none";}
 function bindTip(node,title,rows){node.setAttribute("tabindex","0");node.addEventListener("pointermove",e=>showTip(e,title,rows));node.addEventListener("pointerleave",hideTip);node.addEventListener("focus",()=>{const b=node.getBoundingClientRect();showTip({clientX:b.x+b.width/2,clientY:b.y},title,rows);});node.addEventListener("blur",hideTip);}
 function niceTicks(min,max,n=5){const span=max-min||1,s0=span/n,mag=Math.pow(10,Math.floor(Math.log10(s0)));const st=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=s0);const lo=Math.floor(min/st)*st,hi=Math.ceil(max/st)*st,t=[];for(let v=lo;v<=hi+1e-9;v+=st)t.push(+v.toFixed(10));return t;}
-function frame(id,W,H,m){const c=document.getElementById(id);const cw=c.clientWidth||W;if(cw<520){W=Math.round(Math.max(360,cw*1.12));}else if(W>cw*1.3){W=Math.round(cw*1.12);}c.replaceChildren();const card=document.getElementById(id).closest(".card");const ttl=card?card.querySelector("h2").textContent:id;const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Chart: "+ttl+". Use the Table button for the data."});c.appendChild(svg);return {svg,W,H,m,iw:W-m.l-m.r,ih:H-m.t-m.b};}
+function frame(id,W,H,m){const c=document.getElementById(id);const cw=c.clientWidth||W;if(cw<520){W=Math.round(Math.max(360,cw*1.12));}else if(W>cw*1.2){W=Math.round(cw*1.12);}c.replaceChildren();const card=document.getElementById(id).closest(".card");const ttl=card?card.querySelector("h2").textContent:id;const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Chart: "+ttl+". Use the Table button for the data."});c.appendChild(svg);return {svg,W,H,m,iw:W-m.l-m.r,ih:H-m.t-m.b};}
 function legend(id,items,box){const L=document.getElementById(id);L.replaceChildren();items.forEach(it=>{const s=h("span");const i=h("i",{class:box?"box":""});i.style.background=it.c;if(it.o)i.style.opacity=it.o;if(it.w){i.className="";i.style.cssText="display:inline-block;width:14px;height:8px;border-left:1.5px solid var(--text-primary);border-right:1.5px solid var(--text-primary);background:linear-gradient(var(--text-primary),var(--text-primary)) center/100% 1.5px no-repeat";}s.appendChild(i);s.appendChild(document.createTextNode(it.k));L.appendChild(s);});}
 function table(id,head,rows,num=[]){const T=document.getElementById(id);T.replaceChildren();const t=h("table"),th=h("thead"),tr=h("tr");head.forEach((x,i)=>tr.appendChild(h("th",{class:num.includes(i)?"num":""},x)));th.appendChild(tr);t.appendChild(th);const tb=h("tbody");rows.forEach(r=>{const tr=h("tr");r.forEach((x,i)=>{const td=h("td",{class:num.includes(i)?"num":""});if(x instanceof Node)td.appendChild(x);else td.textContent=x;tr.appendChild(td);});tb.appendChild(tr);});t.appendChild(tb);T.appendChild(t);}
 document.querySelectorAll("[data-table]").forEach(b=>b.addEventListener("click",()=>{const t=document.getElementById(b.dataset.table);t.classList.toggle("on");b.textContent=t.classList.contains("on")?"Hide table":"Table";}));
@@ -521,7 +522,10 @@ const ST = D.stats, SN = D.sizing_notes;
 const aiOf = c => POOL[c]["ai_runrate_"+state.case+"_usd_bn"];
 const poolTot = () => COS.reduce((a,c)=>a+aiOf(c),0);
 const revTot = COS.reduce((a,c)=>a+MS[c].revenue_runrate_usd_bn,0);
-document.getElementById("asof").textContent = "Financial data as of 12 Nov 2026 (calendar Q3 2026 results); Project 1: 105 verified events as of 13 Dec 2026. Next refresh after the December-quarter results (Jan 2027).";
+const P1S = D.p1_snapshot, P1D = (d => d.getUTCDate() + " " + d.toLocaleString("en-GB", {month: "short", timeZone: "UTC"}) + " " + d.getUTCFullYear())(new Date(P1S.as_of + "T00:00:00Z"));
+if (P1S.events_verified !== D.p1_events.length) console.error("p1 snapshot count mismatch");
+document.getElementById("asof").textContent = "Financial data as of 12 Nov 2026 (calendar Q3 2026 results); Project 1: " + P1S.events_verified + " verified events as of " + P1D + ". Next refresh after the December-quarter results (Jan 2027).";
+document.getElementById("ftMom").textContent = "x: verified events per firm in Project 1 (" + P1S.events_verified + " events, as of " + P1D + "); dots with equal counts are nudged apart. y: revenue growth YoY, constant currency.";
 function renderSizing(){
   const S=D.sizing, f=frame("cSizing",560,232,isMob()?{t:6,r:62,b:20,l:168}:{t:6,r:110,b:20,l:196});
   const max=600, x=v=>f.m.l+v/max*f.iw;
@@ -631,7 +635,7 @@ function renderMix(){
   pts.forEach((p,i)=>{const x0=f.m.l+i*bw+bw*0.2,w=bw*0.6;
     el("rect",{x:x0,y:y(p.core_usd_bn),width:w,height:y(0)-y(p.core_usd_bn),fill:"var(--muted)",class:"mark"},f.svg);
     el("rect",{x:x0,y:y(p.total_usd_bn),width:w,height:Math.max(0,y(p.core_usd_bn)-y(p.total_usd_bn)-2),rx:3,fill:SCOL[state.scen],class:"mark"},f.svg);
-    const t=el("text",{x:x0+w/2,y:y(p.total_usd_bn)-6,"text-anchor":"middle",class:"lbl"},f.svg);const g=p.ai_growth_needed_for_flat_total_pct;t.textContent=g==null?"start":(g<=0.05?(isMob()?"core ↑":"core growing"):((isMob()?"+":"needs AI +")+f1(g)+"%"));
+    const t=el("text",{x:x0+w/2,y:y(p.total_usd_bn)-6,"text-anchor":"middle",class:"lbl"},f.svg);const g=p.ai_growth_needed_for_flat_total_pct;t.textContent=g==null?"start":(g<=0.05?(isMob()?"core ↑":"core growing"):((isMob()?"+":"AI +")+f1(g)+"%"));
     const tx=el("text",{x:x0+w/2,y:f.H-f.m.b+15,"text-anchor":"middle"},f.svg);tx.textContent=p.year;
     const hit=el("rect",{x:x0,y:f.m.t,width:w,height:f.ih,class:"hit"},f.svg);bindTip(hit,state.scen+" · "+p.year,[{k:"AI",v:"$"+f1(p.ai_usd_bn)+" bn",c:SCOL[state.scen]},{k:"Core",v:"$"+f1(p.core_usd_bn)+" bn",c:"var(--muted)"},{k:"AI share",v:f1(p.ai_share_pct)+"%"}]);});
   const p30=pts[pts.length-1];
@@ -768,7 +772,7 @@ function renderImpl(){
   const I=document.getElementById("impl");I.replaceChildren();
   [{n:"1",c:"var(--neg)",t:"Count AI net of the core",s:`AI is growing 70–140% a year, yet core revenue shrinks at Infosys (${pct(CORE.Infosys.core_growth_annualised_pct)}/yr) and TCS (${pct(CORE.TCS.core_growth_annualised_pct)}/yr).`,go:"core",lk:"See AI vs core"},
    {n:"2",c:"var(--c7)",t:"Size the market by definition",s:`"AI services" is $${f0(D.sizing[0].value_usd_bn)} bn or $${f0(SN.implied_vendor_labelled_usd_bn)} bn depending on who counts. Always state the basis.`,go:"market",lk:"See market sizing"},
-   {n:"3",c:"var(--c1)",t:"Track revenue, not press releases",s:`More AI announcements went with slower growth, not faster (ρ ${(+ST.spearman_p1_events_vs_growth).toFixed(2)}). Disclosed AI revenue is the better signal.`,go:"position",lk:"See positioning"}]
+   {n:"3",c:"var(--c1)",t:"Track revenue, not press releases",s:`More AI announcements went with slower growth, not faster (ρ ${rho(ST.spearman_p1_events_vs_growth)}). Disclosed AI revenue is the better signal.`,go:"position",lk:"See positioning"}]
   .forEach(x=>{const b=h("button",{class:"imp",type:"button"});b.style.setProperty("--icc",x.c);b.dataset.goto=x.go;const ic=h("span",{class:"ic","aria-hidden":"true"},x.n);ic.style.background=x.c;b.appendChild(ic);const d=h("div");d.appendChild(h("b",{},x.t));d.appendChild(h("span",{},x.s));d.appendChild(h("span",{class:"lnk"},x.lk+" →"));b.appendChild(d);I.appendChild(b);});
 }
 
@@ -808,7 +812,7 @@ function renderGrowth(){
   rows.forEach((r,i)=>{const cy=f.m.t+rh*i+rh/2;const t=el("text",{x:f.m.l-10,y:cy+4,"text-anchor":"end",class:"lbl"},f.svg);t.textContent=r.company;
     el("line",{x1:x(0),x2:x(r.yoy_cc_pct),y1:cy,y2:cy,stroke:COL[r.company],"stroke-width":2,"data-co":r.company},f.svg);
     el("circle",{cx:x(r.yoy_cc_pct),cy,r:6,fill:COL[r.company],stroke:"var(--surface-1)","stroke-width":2,class:"mark","data-co":r.company},f.svg);
-    const v=el("text",{x:x(r.yoy_cc_pct)+(r.yoy_cc_pct<0?-11:11),y:cy+4,"text-anchor":r.yoy_cc_pct<0?"end":"start"},f.svg);v.textContent=pct(r.yoy_cc_pct)+(r.company==="Capgemini"&&!mob?" (incl. WNS)":"");
+    const v=el("text",{x:x(r.yoy_cc_pct)+(r.yoy_cc_pct<0?-11:11),y:cy+4,"text-anchor":r.yoy_cc_pct<0?"end":"start",class:"halo"},f.svg);v.textContent=pct(r.yoy_cc_pct)+(r.company==="Capgemini"&&!mob?" (incl. WNS)":"");
     const hit=el("rect",{x:f.m.l,y:cy-rh/2,width:f.iw,height:rh,class:"hit"},f.svg);bindTip(hit,r.company,[{k:"Growth YoY CC",v:pct(r.yoy_cc_pct),c:COL[r.company]},{k:"Growth YoY USD",v:pct(r.yoy_usd_pct)},{k:"Gap to market",v:(r.yoy_cc_pct-ST.gartner_it_services_growth_2026_pct>0?"+":"")+f1(r.yoy_cc_pct-ST.gartner_it_services_growth_2026_pct)+" pp"}]);});
   el("line",{x1:x(0),x2:x(0),y1:f.m.t,y2:f.H-f.m.b,stroke:"var(--axis)"},f.svg);
   const beat=rows.filter(r=>r.yoy_cc_pct>=ST.gartner_it_services_growth_2026_pct).map(r=>r.company);
@@ -826,7 +830,7 @@ function renderIndex(){
   rows.forEach((r,i)=>{const cy=f.m.t+rh*i+rh/2,est=POOL[r.c].evidence_grade==="C";const t=el("text",{x:f.m.l-10,y:cy+4,"text-anchor":"end",class:"lbl"},f.svg);t.textContent=r.c;
     el("line",{x1:x(1),x2:x(r.v),y1:cy,y2:cy,stroke:COL[r.c],"stroke-width":2,"data-co":r.c},f.svg);
     el("circle",{cx:x(r.v),cy,r:6,fill:est?"var(--surface-1)":COL[r.c],stroke:COL[r.c],"stroke-width":2.5,class:"mark","data-co":r.c},f.svg);
-    const v=el("text",{x:x(r.v)+(r.v>=1?11:-11),y:cy+4,"text-anchor":r.v>=1?"start":"end"},f.svg);v.textContent=f2(r.v)+"×";
+    const v=el("text",{x:x(r.v)+(r.v>=1?11:-11),y:cy+4,"text-anchor":r.v>=1?"start":"end",class:"halo"},f.svg);v.textContent=f2(r.v)+"×";
     const hit=el("rect",{x:f.m.l,y:cy-rh/2,width:f.iw,height:rh,class:"hit"},f.svg);bindTip(hit,r.c+" · grade "+POOL[r.c].evidence_grade,[{k:"AI share index",v:f2(r.v)+"×",c:COL[r.c]},{k:"Share of AI pool",v:f1(aiOf(r.c)/poolTot()*100)+"%"},{k:"Share of revenue",v:f1(shareOf(r.c)*100)+"%"}]);});
   legend("lgIndex",[{k:"Company-based (A/B)",c:"var(--text-secondary)"},{k:"Estimate (C), hollow",c:"var(--text-secondary)",o:.35},{k:"1.0× = AI in line with size",c:"var(--text-primary)"}],true);
   const top=rows.filter(r=>r.v>1.15).map(r=>r.c);
@@ -874,7 +878,7 @@ function renderShift(){
 function renderPos(){
   const pts=COS.map(c=>({c,x:aiOf(c)/MS[c].revenue_runrate_usd_bn*100,y:MS[c].yoy_cc_pct,s:MS[c].revenue_runrate_usd_bn,r:5+Math.sqrt(MS[c].revenue_runrate_usd_bn)*1.6,hollow:POOL[c].evidence_grade==="C",tip:[{k:"AI share of revenue",v:f1(aiOf(c)/MS[c].revenue_runrate_usd_bn*100)+"%",c:COL[c]},{k:"Growth YoY CC",v:pct(MS[c].yoy_cc_pct)},{k:"Revenue run-rate",v:"$"+f1(MS[c].revenue_runrate_usd_bn)+" bn"},{k:"AI grade",v:POOL[c].evidence_grade}]}));
   scatter("cPos",pts,{min:0,max:12,n:6,fmt:t=>t+"%",label:"AI share of revenue →"},{min:0,max:12});
-  document.getElementById("tkPos").textContent=`The two most AI-intensive firms, Infosys and TCS, are among the slowest growers. Rank correlation is ${(+ST.spearman_ai_intensity_vs_growth_all8).toFixed(2)} across all eight and ${(+ST.spearman_ai_intensity_vs_growth_disclosers).toFixed(2)} across the four disclosers: AI revenue is not yet a growth signal.`;
+  document.getElementById("tkPos").textContent=`The two most AI-intensive firms, Infosys and TCS, are among the slowest growers. Rank correlation is ${rho(ST.spearman_ai_intensity_vs_growth_all8)} across all eight and ${rho(ST.spearman_ai_intensity_vs_growth_disclosers)} across the four disclosers: AI revenue is not yet a growth signal.`;
 }
 function renderMom(){
   const pts=COS.map(c=>({c,x:MOM[c].p1_events,y:MS[c].yoy_cc_pct,s:MS[c].revenue_runrate_usd_bn,r:7,hollow:false,tip:[{k:"Project 1 verified events",v:String(MOM[c].p1_events),c:COL[c]},{k:"Frontier-lab ties",v:MOM[c].frontier_labs},{k:"Partnerships",v:String(MOM[c].partnerships)},{k:"Growth YoY CC",v:pct(MS[c].yoy_cc_pct)}]}));
@@ -882,7 +886,7 @@ function renderMom(){
   pts.forEach((p,i)=>pts.slice(i+1).forEach(q=>{if(p.x===q.x&&Math.abs(p.y-q.y)<1){const up=p.y>=q.y?p:q,dn=up===p?q:p;up.x-=0.2;dn.x+=0.2;}}));
   scatter("cMom",pts,{min:Math.min(...ev)-1,max:Math.max(...ev)+1,n:7,fmt:t=>String(t),label:"Verified GenAI events in Project 1 →"},{min:0,max:12});
   const srt=[...COS].sort((a,b)=>MOM[b].p1_events-MOM[a].p1_events), cut=MOM[srt[2]].p1_events, top=srt.filter(c=>MOM[c].p1_events>=cut), g=top.map(c=>MS[c].yoy_cc_pct);
-  document.getElementById("tkMom").textContent=`The busiest announcers (${top.join(", ")}) grew only ${f1(Math.min(...g))}–${f1(Math.max(...g))}%, and rank correlation is ${(+ST.spearman_p1_events_vs_growth).toFixed(2)} (p ${ST.p_value_p1_events_vs_growth}, n=8). Weight disclosed revenue above press releases.`;
+  document.getElementById("tkMom").textContent=`The busiest announcers (${top.join(", ")}) grew only ${f1(Math.min(...g))}–${f1(Math.max(...g))}%, and rank correlation is ${rho(ST.spearman_p1_events_vs_growth)} (p ${ST.p_value_p1_events_vs_growth}, n=8). Weight disclosed revenue above press releases.`;
 }
 function renderScore(){
   const S=D.scorecard, cols=[["revenue_runrate_usd_bn",f1],["growth_cc_pct",pct],[r=>aiOf(r.company),f2],[r=>aiOf(r.company)/MS[r.company].revenue_runrate_usd_bn*100,v=>f1(v)+"%"],null,["book_to_bill",f2],["rev_per_employee_k_usd",f1],["p1_events",v=>String(v)]];
@@ -945,9 +949,9 @@ function renderHyp(){
   const H=document.getElementById("hcards");H.replaceChildren();const pt=poolTot();
   const K={H1:{n:"$"+f1(pt)+" bn",t:"AI revenue run-rate, "+f1(pt/revTot*100)+"% of revenue",go:"monetise"},
     H2:{n:pct(CORE.Infosys.core_growth_annualised_pct),t:"Infosys core growth a year (TCS "+pct(CORE.TCS.core_growth_annualised_pct)+")",go:"core"},
-    H3:{n:"ρ "+(+ST.spearman_ai_intensity_vs_growth_all8).toFixed(2),t:"AI share vs growth, 8 firms (p "+ST.p_value_ai_intensity_vs_growth_all8+")",go:"position"},
+    H3:{n:"ρ "+rho(ST.spearman_ai_intensity_vs_growth_all8),t:"AI share vs growth, 8 firms (p "+ST.p_value_ai_intensity_vs_growth_all8+")",go:"position"},
     H4:{n:(ST.median_decoupling_gap_pp>0?"+":"")+ST.median_decoupling_gap_pp+" pp",t:"median gap: revenue minus headcount growth",go:"position"},
-    H5:{n:"ρ "+(+ST.spearman_p1_events_vs_growth).toFixed(2),t:"announcements vs growth (p "+ST.p_value_p1_events_vs_growth+", n=8)",go:"position"}};
+    H5:{n:"ρ "+rho(ST.spearman_p1_events_vs_growth),t:"announcements vs growth (p "+ST.p_value_p1_events_vs_growth+", n=8)",go:"position"}};
   D.hypotheses.forEach(r=>{const ci=r.verdict.indexOf(":"),tag=ci>0?r.verdict.slice(0,ci):r.verdict,note=ci>0?r.verdict.slice(ci+1).trim():"";const yes=/^supported/i.test(tag),k=K[r.id]||{n:"",t:""};
     const c=h("article",{class:"hc"});c.style.borderTop="3px solid "+(yes?"var(--c3)":"var(--muted)");
     const hh=h("div",{class:"hh"});hh.appendChild(h("span",{class:"id"},r.id));const v=h("span",{class:"verdict "+(yes?"v-yes":"v-no")},(yes?"✓ ":"○ ")+tag);hh.appendChild(v);c.appendChild(hh);

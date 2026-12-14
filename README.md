@@ -38,9 +38,9 @@ Project 1 tracked *what* eight IT services leaders announced about GenAI: partne
 | 1 | **AI is a ~$15.8 bn business for the eight** (range $13.2–18.9 bn), 7.6% of their $207.8 bn revenue run-rate. 74% of that figure rests on company-reported numbers. | TCS $3.1 bn annualised (10.1% of revenue); Infosys 10.5% of revenue; HCLTech $0.9 bn |
 | 2 | **At the Indian-heritage disclosers, AI is replacing core revenue, not adding to it.** Core (non-AI) revenue shrank −5.9%/yr at Infosys, −3.6%/yr at TCS and −0.5%/yr at HCLTech, while AI grew 78–140% a year. Accenture's core still grew +4.7% (FY25). | `sql/03_core_vs_ai.sql` |
 | 3 | **"AI market size" is a definition choice.** Gartner's $576.5 bn AI services market is ~4.1× the ~$142 bn that vendors actually label as AI. The eight firms hold only 2.7% of Gartner's figure. | `outputs/analysis/market_sizing.csv` |
-| 4 | **More AI revenue is not (yet) more growth.** The most AI-intensive firms (Infosys, TCS) are among the slowest growers. Spearman ρ = −0.05 across all eight (p≈0.9); the four disclosers cannot be tested for significance. | Positioning chart |
+| 4 | **More AI revenue is not (yet) more growth.** The most AI-intensive firms (Infosys, TCS) are among the slowest growers. Spearman ρ = <!--f:rho_ai_growth-->−0.05<!--/f--> across all eight (p≈<!--f:p_ai_growth-->0.91<!--/f-->); the four disclosers cannot be tested for significance. | Positioning chart |
 | 5 | **Growth trails the market forecast.** The eight grew +5.1% YoY in USD against Gartner's +8.7% 2026 IT services forecast. The periods differ (fiscal quarters vs a calendar-year forecast), and Capgemini's growth includes WNS. | `sql/01_market_share.sql` |
-| 6 | **Announcements do not predict money.** Project 1 event counts correlate −0.45 with growth (n=8, p≈0.27, not significant). The most active announcers (TCS, Cognizant, then HCLTech and Wipro) all grew under 5%, while Capgemini, with the fewest events, grew fastest. | `sql/05_momentum_vs_money.sql` |
+| 6 | **Announcements do not predict money.** Project 1 event counts correlate <!--f:rho_events_growth-->−0.45<!--/f--> with growth (n=8, p≈<!--f:p_events_growth-->0.27<!--/f-->, not significant). The most active announcers (<!--f:busiest_announcers-->TCS, Cognizant, then HCLTech and Wipro<!--/f-->) all grew under <!--f:busiest_growth_ceiling-->5%<!--/f--><!--f:fastest_grower_note-->, while Capgemini, with the fewest events, grew fastest<!--/f-->. | `sql/05_momentum_vs_money.sql` |
 | 7 | **Little sign yet of non-linear growth.** The median gap between revenue growth and headcount growth is only +1.4pp. Tech Mahindra is the exception (+6.9% revenue per employee). | `sql/04_productivity.sql` |
 
 **So what:** judge AI by core growth and book-to-bill, not by the AI revenue line or partnership headlines. With a ~$190 bn core that is shrinking, AI must grow ~7–9% a year just to hold total revenue flat.
@@ -119,7 +119,7 @@ data/raw/*.csv  ──clean.py──▶  data/processed  ──build_db.py──
   - **C:** estimate with a low/mid/high range (Capgemini, Cognizant, Wipro, Tech Mahindra).
 - **Python** (pandas) cleans the inputs, derives values, builds the AI pool and runs the scenarios; Spearman rank correlations are computed in pandas.
 - **SQL** does the analysis itself. Examples: share and growth, AI-pool ranges, core-vs-AI growth annualised with `POWER()`, ranking with `RANK()`, the join to Project 1, and a data-quality suite that stops the build if any check fails.
-- **Join to Project 1.** The 105 verified CI events (tracker as of 13 Dec 2026) from [ai-ci-tracker](https://github.com/lokpriye96/ai-ci-tracker) are loaded as a table and joined by company (H5).
+- **Join to Project 1.** The <!--f:p1_events-->105<!--/f--> verified CI events (tracker as of <!--f:p1_as_of-->13 Dec 2026<!--/f-->) from [ai-ci-tracker](https://github.com/lokpriye96/ai-ci-tracker) are loaded as a table and joined by company (H5).
 
 **SQL highlight.** Splitting AI and core revenue and annualising each (from `sql/03_core_vs_ai.sql`):
 
@@ -136,7 +136,7 @@ FROM pts ORDER BY core_growth_annualised_pct;
 ```bash
 pip install -r requirements.txt   # Python 3.11+
 npm install pptxgenjs              # only for the slide
-./run_all.sh                       # rebuilds every output and runs the tests
+./run_all.sh                       # rebuilds every output and runs all checks
 ```
 
 ## Limitations (read before quoting a number)
@@ -160,7 +160,7 @@ npm install pptxgenjs              # only for the slide
   - Accenture's quarter ends in August; the others end in September.
 - **M&A.** Capgemini's growth (+11.7%) and headcount include the WNS acquisition.
 - **Bookings bases differ.** Infosys reports large deals only; Cognizant reports trailing twelve months only. Book-to-bill is comparable within a firm, not across firms.
-- **Small sample.** The correlations rest on 8 firms (4 for the disclosers). p-values for the three all-eight correlations are ≈0.27 (−0.45), ≈0.64 (−0.20) and ≈0.91 (−0.05). None is significant, so they are directional, not statistical proof.
+- **Small sample.** The correlations rest on 8 firms (4 for the disclosers). p-values for the three all-eight correlations are ≈<!--f:p_events_growth-->0.27<!--/f--> (<!--f:rho_events_growth-->−0.45<!--/f-->), ≈<!--f:p_events_ai-->0.64<!--/f--> (<!--f:rho_events_ai-->−0.20<!--/f-->) and ≈<!--f:p_ai_growth-->0.91<!--/f--> (<!--f:rho_ai_growth-->−0.05<!--/f-->). None is significant, so they are directional, not statistical proof.
 - **Sources.**
   - 22 of 51 sources are primary (filings, releases, Gartner); 29 are press reports of company figures.
   - Headline figures are listed for manual checking in `guides/VERIFICATION_CHECKLIST.md`.
@@ -186,8 +186,11 @@ npm install pptxgenjs              # only for the slide
   1. Every row in `data/raw/` carries a `source_id` that links to a URL in `sources.csv`.
   2. 22 SQL data-quality checks run on every build, which stops if any check fails. They test that printed growth recomputes, AI ranges are ordered, disclosed AI series never fall, and every row is sourced.
   3. `tests/test_data.py` pins every headline number.
-  4. The Excel model recomputes the core figures independently with live formulas; its `Checks` sheet ties them back.
-  5. A verification checklist covers the headline figures. The starred figures that carry the main finding were checked against company documents on 12 Nov 2026 with an AI assistant; an owner spot-check is still pending. 10 of the 18 checklist rows are still open.
+  4. Consistency checks on every rebuild (`tests/test_consistency.py`): figures that change with Project 1 are written into this README from the data (never typed), and the build fails if the README, the executive summary PDF, the Excel checks or the dashboard quote any figure the data does not support, or if the Project 1 copy is out of date.
+  5. A layout check (`tests/check_layout.py`) opens the dashboard in Chrome at five screen widths, light and dark, on every tab, and fails on clipped, overlapping or too-small chart text.
+  6. A live check (`tools/check_live.py`, run on GitHub after each publish and daily) confirms the published site serves exactly the files in `docs/`.
+  7. The Excel model recomputes the core figures independently with live formulas; its `Checks` sheet ties them back.
+  8. A verification checklist covers the headline figures. The starred figures that carry the main finding were checked against company documents on 12 Nov 2026 with an AI assistant; an owner spot-check is still pending. 10 of the 18 checklist rows are still open.
 - **Independence.** This is an independent portfolio project on public data. It is not affiliated with any of the companies named, and it is not investment advice.
 
 ## Repository layout
@@ -201,7 +204,8 @@ outputs/             Excel model, slide, charts, sql_results, analysis
 docs/                GitHub Pages dashboard
 powerbi/             Power BI star-schema CSVs
 guides/              Power BI guide, data dictionary, verification checklist
-tests/               data and analysis tests
+tests/               data, consistency and layout checks
+tools/               live-site check
 ```
 
 ## Licence
