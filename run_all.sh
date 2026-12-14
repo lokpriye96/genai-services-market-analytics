@@ -2,6 +2,7 @@
 # Rebuild everything from the raw transcribed data, in order, then prove every public
 # file agrees with the data. Stops at the first failure.
 set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1   # never run tests from a stale cached copy
 cd "$(dirname "$0")"
 # 0. Take the latest Project 1 events (if the ai-ci-tracker repo sits next to this one)
 if [ -f ../ai-ci-tracker/data/ci_events.csv ]; then python src/sync_p1.py; fi

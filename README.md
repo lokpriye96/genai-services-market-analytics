@@ -187,7 +187,7 @@ npm install pptxgenjs              # only for the slide
   2. 22 SQL data-quality checks run on every build, which stops if any check fails. They test that printed growth recomputes, AI ranges are ordered, disclosed AI series never fall, and every row is sourced.
   3. `tests/test_data.py` pins every headline number.
   4. Consistency checks on every rebuild (`tests/test_consistency.py`): figures that change with Project 1 are written into this README from the data (never typed), and the build fails if the README, the executive summary PDF, the Excel checks or the dashboard quote any figure the data does not support, or if the Project 1 copy is out of date.
-  5. A layout check (`tests/check_layout.py`) opens the dashboard in Chrome at five screen widths, light and dark, on every tab, and fails on clipped, overlapping or too-small chart text.
+  5. A layout check (`tests/check_layout.py`) opens the dashboard in Chrome at five screen widths, light and dark, on every tab, with the usual and a wide fallback font, and fails on clipped, overlapping or too-small chart text. A test also confirms the link-preview image (`docs/social-card.png`) shows the current numbers.
   6. A live check (`tools/check_live.py`, run on GitHub after each publish and daily) confirms the published site serves exactly the files in `docs/`.
   7. The Excel model recomputes the core figures independently with live formulas; its `Checks` sheet ties them back.
   8. A verification checklist covers the headline figures. The starred figures that carry the main finding were checked against company documents on 12 Nov 2026 with an AI assistant; an owner spot-check is still pending. 10 of the 18 checklist rows are still open.

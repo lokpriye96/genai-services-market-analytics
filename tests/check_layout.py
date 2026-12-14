@@ -49,23 +49,30 @@ async def run(shots: bool) -> list[str]:
     problems = []
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
-        for scheme in ["light", "dark"]:
+        import tempfile
+        src = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        tmp = Path(tempfile.mkdtemp())
+        # second pass with a wide fallback font, as a visitor whose device lacks the usual system fonts would see it
+        for font in [None, '"DejaVu Sans", "Liberation Sans", Arial, sans-serif']:
+          f = tmp / ("wide.html" if font else "index.html")
+          f.write_text(src if not font else src.replace("</head>", f"<style>body, svg text {{ font-family: {font} !important; }}</style></head>", 1), encoding="utf-8")
+          for scheme in ["light", "dark"]:
             for w in WIDTHS:
                 page = await browser.new_page(viewport={"width": w, "height": 900}, color_scheme=scheme)
                 errors = []
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
                 await page.route("**/gc.zgo.at/**", lambda r: r.abort())  # no analytics hits from tests
-                await page.goto(PAGE)
+                await page.goto(f.as_uri())
                 await page.wait_for_timeout(500)
                 for tab in TABS:
                     await page.click(f'.tabs [data-tab="{tab}"]')
                     await page.wait_for_timeout(250)
-                    problems += [f"{scheme} {w}px {tab}: {x}" for x in await page.evaluate(PROBE)]
+                    problems += [f"{scheme} {w}px{' wide-font' if font else ''} {tab}: {x}" for x in await page.evaluate(PROBE)]
                     if shots:
                         d = ROOT / "outputs" / "layout_shots"
                         d.mkdir(parents=True, exist_ok=True)
-                        await page.screenshot(path=str(d / f"{scheme}_{w}_{tab}.png"), full_page=True)
+                        await page.screenshot(path=str(d / f"{scheme}_{w}_{tab}{'_wide' if font else ''}.png"), full_page=True)
                 problems += [f"{scheme} {w}px: page error {e}" for e in errors if "gc.zgo.at" not in e and "ERR_FAILED" not in e]
                 await page.close()
         await browser.close()
@@ -86,7 +93,7 @@ def main():
         print(p)
     if problems:
         sys.exit(f"layout check FAILED: {len(problems)} problem(s)")
-    print(f"layout check passed: {len(WIDTHS)} widths x {len(TABS)} tabs x light/dark, no clipped, overlapping or tiny text, no errors")
+    print(f"layout check passed: {len(WIDTHS)} widths x {len(TABS)} tabs x light/dark x 2 fonts, no clipped, overlapping or tiny text, no errors")
 
 
 if __name__ == "__main__":

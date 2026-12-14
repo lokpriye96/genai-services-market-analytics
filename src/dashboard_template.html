@@ -495,6 +495,9 @@ const COL = {Accenture:"var(--c1)",TCS:"var(--c2)",Infosys:"var(--c3)",HCLTech:"
 const SCOL = {Bear:"var(--c8)",Base:"var(--c1)",Bull:"var(--c3)"};
 const state = {case:"mid", scen:"Base", co:"All"};
 const isMob=()=>(document.querySelector(".wrap").clientWidth<560);
+// Width of a chart label in the font this visitor actually has (so margins never cut a label).
+const _tw=document.createElement("canvas").getContext("2d");
+const textW=(str,px=12,wt=600)=>{_tw.font=`${wt} ${px}px ${getComputedStyle(document.body).fontFamily}`;return _tw.measureText(str).width;};
 const NS="http://www.w3.org/2000/svg";
 const rho=v=>(+v).toFixed(2).replace("-","−"), f1=v=>v==null?"–":(+v).toFixed(1), f2=v=>v==null?"–":(+v).toFixed(2), f0=v=>v==null?"–":Math.round(v).toLocaleString("en-US");
 const pct=v=>v==null?"–":((v>0?"+":"")+(+v).toFixed(1)+"%");
@@ -527,10 +530,11 @@ if (P1S.events_verified !== D.p1_events.length) console.error("p1 snapshot count
 document.getElementById("asof").textContent = "Financial data as of 12 Nov 2026 (calendar Q3 2026 results); Project 1: " + P1S.events_verified + " verified events as of " + P1D + ". Next refresh after the December-quarter results (Jan 2027).";
 document.getElementById("ftMom").textContent = "x: verified events per firm in Project 1 (" + P1S.events_verified + " events, as of " + P1D + "); dots with equal counts are nudged apart. y: revenue growth YoY, constant currency.";
 function renderSizing(){
-  const S=D.sizing, f=frame("cSizing",560,232,isMob()?{t:6,r:62,b:20,l:168}:{t:6,r:110,b:20,l:196});
+  const labels=isMob()?["Gartner AI services","Infosys mgmt view","Vendor-labelled mkt","Eight firms' AI"]:["Gartner AI services 2026","Infosys mgmt: AI services mkt","Implied vendor-labelled market","Eight firms' AI run-rate"];
+  const lw=Math.ceil(Math.max(...labels.map(t=>textW(t))))+14;
+  const S=D.sizing, f=frame("cSizing",560,232,isMob()?{t:6,r:62,b:20,l:Math.max(168,lw)}:{t:6,r:110,b:20,l:Math.max(196,lw)});
   const max=600, x=v=>f.m.l+v/max*f.iw;
   (isMob()?[0,300,600]:niceTicks(0,max,3)).forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:f.m.t,y2:f.H-f.m.b,stroke:"var(--grid)"},f.svg);const tx=el("text",{x:x(t),y:f.H-f.m.b+13,"text-anchor":"middle"},f.svg);tx.textContent="$"+t+"bn";});
-  const labels=isMob()?["Gartner AI services","Infosys mgmt view","Vendor-labelled mkt","Eight firms' AI"]:["Gartner AI services 2026","Infosys mgmt: AI services mkt","Implied vendor-labelled market","Eight firms' AI run-rate"];
   const order=[0,1,3,2];
   order.forEach((k,i)=>{const r=S[k],yy=f.m.t+i*50+6;const t=el("text",{x:f.m.l-8,y:yy+15,"text-anchor":"end",class:"lbl"},f.svg);t.textContent=labels[i];
     const v=k===2?poolTot():r.value_usd_bn, col=i<2?"var(--muted)":"var(--c1)";
@@ -922,7 +926,10 @@ function renderSim(){
 function renderScen(){
   const yrs=[2026,2027,2028,2029,2030], sim=state.sim?simCalc(state.sim.ai,state.sim.core):null, mob=isMob();
   const all=D.scenarios.map(r=>r.total_usd_bn).concat(sim?sim.path:[]);
-  const f=frame("cScen",560,284,{t:14,r:mob?96:138,b:40,l:46});const yt=niceTicks(Math.min(...all)-4,Math.max(...all)+4,4),y0=yt[0],y1=yt[yt.length-1];
+  const endLabs=["Bear","Base","Bull"].map(sn=>{const l=D.scenarios.filter(r=>r.scenario===sn).slice(-1)[0];return mob?(sn+" $"+f0(l.total_usd_bn)+"bn"):(sn+" $"+f0(l.total_usd_bn)+"bn · "+pct(l.cagr_2026_2030_pct));});
+  if(sim)endLabs.push(mob?("Yours $"+f0(sim.tot)+"bn"):("Yours $"+f0(sim.tot)+"bn · "+pct(sim.cagr)));
+  const rw=Math.ceil(Math.max(...endLabs.map(t=>textW(t))))+14;
+  const f=frame("cScen",560,284,{t:14,r:Math.max(mob?96:138,rw),b:40,l:46});const yt=niceTicks(Math.min(...all)-4,Math.max(...all)+4,4),y0=yt[0],y1=yt[yt.length-1];
   const x=i=>f.m.l+i*f.iw/(yrs.length-1),y=v=>f.m.t+f.ih-(v-y0)/(y1-y0)*f.ih;
   yt.forEach(t=>{el("line",{x1:f.m.l,x2:f.W-f.m.r,y1:y(t),y2:y(t),stroke:"var(--grid)"},f.svg);const tx=el("text",{x:f.m.l-6,y:y(t)+3.5,"text-anchor":"end"},f.svg);tx.textContent="$"+t;});
   yrs.forEach((yy,i)=>{const tx=el("text",{x:x(i),y:f.H-f.m.b+18,"text-anchor":"middle"},f.svg);tx.textContent=yy;if(yy===2026){const t2=el("text",{x:x(i),y:f.H-f.m.b+31,"text-anchor":"middle"},f.svg);t2.textContent="(run-rate)";}});
