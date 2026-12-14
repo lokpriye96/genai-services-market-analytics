@@ -119,7 +119,7 @@ data/raw/*.csv  ──clean.py──▶  data/processed  ──build_db.py──
   - **C:** estimate with a low/mid/high range (Capgemini, Cognizant, Wipro, Tech Mahindra).
 - **Python** (pandas) cleans the inputs, derives values, builds the AI pool and runs the scenarios; Spearman rank correlations are computed in pandas.
 - **SQL** does the analysis itself. Examples: share and growth, AI-pool ranges, core-vs-AI growth annualised with `POWER()`, ranking with `RANK()`, the join to Project 1, and a data-quality suite that stops the build if any check fails.
-- **Join to Project 1.** The <!--f:p1_events-->105<!--/f--> verified CI events (tracker as of <!--f:p1_as_of-->13 Dec 2026<!--/f-->) from [ai-ci-tracker](https://github.com/lokpriye96/ai-ci-tracker) are loaded as a table and joined by company (H5).
+- **Join to Project 1.** The <!--f:p1_events-->105<!--/f--> verified CI events (tracker as of <!--f:p1_as_of-->14 Dec 2026<!--/f-->) from [ai-ci-tracker](https://github.com/lokpriye96/ai-ci-tracker) are loaded as a table and joined by company (H5).
 
 **SQL highlight.** Splitting AI and core revenue and annualising each (from `sql/03_core_vs_ai.sql`):
 

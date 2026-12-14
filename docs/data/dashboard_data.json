@@ -1,7 +1,7 @@
 {
  "p1_snapshot": {
-  "as_of": "2026-12-13",
-  "p1_commit": "3a6eff6",
+  "as_of": "2026-12-14",
+  "p1_commit": "8d73cb5",
   "events_verified": 105,
   "events_in_file": 105
  },
@@ -1402,7 +1402,7 @@
    "event_date": "2026-11-19",
    "event_type": "Talent / CoE",
    "counterparty": null,
-   "counterparty_type": "Academic",
+   "counterparty_type": null,
    "headline": "Cognizant opens AI training centre in Chennai",
    "source_url": "https://www.dtnext.in/news/business/cognizant-unveils-immersive-learning-centre-in-chennai"
   },
