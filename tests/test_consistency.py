@@ -153,3 +153,12 @@ def test_social_card_numbers_match_data():
     drawn = json.loads((ROOT / "outputs" / "social_card_values.json").read_text(encoding="utf-8"))
     now = card.card_values()
     assert drawn == now, f"docs/social-card.png shows {drawn}, data says {now}: run tools/make_social_card.py"
+
+
+def test_preview_image_version_matches_card():
+    """The page points sites like LinkedIn at social-card.png?v=<hash of the card>; a stale version means they keep the old picture."""
+    import hashlib, re
+    ver = hashlib.sha256((ROOT / "docs" / "social-card.png").read_bytes()).hexdigest()[:10]
+    page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    found = set(re.findall(r"social-card\.png\?v=([0-9a-f]+)", page))
+    assert found == {ver}, f"index.html points at card version {found}, the card is {ver}: rerun src/build_dashboard.py"

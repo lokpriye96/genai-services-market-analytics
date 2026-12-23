@@ -13,6 +13,13 @@ def main() -> None:
     tpl = (ROOT / "src" / "dashboard_template.html").read_text(encoding="utf-8")
     data = (ROOT / "docs" / "data" / "dashboard_data.json").read_text(encoding="utf-8").replace("</", "<\\/")
     out = ROOT / "docs" / "index.html"
+    # Version the link-preview image by its content, so LinkedIn and other sites fetch the new card
+    # whenever it changes (they cache images by address). Rendering is deterministic, so the
+    # version only moves when the card's content does.
+    import hashlib
+    card = ROOT / "docs" / "social-card.png"
+    ver = hashlib.sha256(card.read_bytes()).hexdigest()[:10] if card.exists() else "0"
+    tpl = tpl.replace("/social-card.png\"", f"/social-card.png?v={ver}\"")
     out.write_text(tpl.replace("/*__DATA__*/null", data), encoding="utf-8")
     (ROOT / "docs" / ".nojekyll").write_text("")
     print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size / 1024:.0f} KB)")
