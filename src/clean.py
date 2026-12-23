@@ -2,9 +2,9 @@
 Step 1 - Clean and normalise the hand-collected raw files into analysis-ready tables.
 
 The hard part of this project is that every company discloses AI differently:
-TCS gives annualised AI revenue, Infosys a share of revenue, HCLTech a quarterly figure,
+TCS gives annualised AI services revenue, Infosys a share of revenue, HCLTech a quarterly figure,
 Accenture stopped quarterly disclosure after Q1 FY26, Capgemini gives a share of bookings,
-and Cognizant, Wipro and Tech Mahindra give no AI revenue at all.
+and Cognizant, Wipro and Tech Mahindra give no AI services revenue at all.
 
 This script puts all of it on ONE basis - annualised USD run-rate for the latest quarter
 (calendar Q3 2026) - and keeps an evidence grade on every number:
@@ -79,7 +79,7 @@ def ai_timeseries() -> pd.DataFrame:
 
 
 def ai_pool(cm: pd.DataFrame) -> pd.DataFrame:
-    """Latest AI revenue run-rate per company (low / mid / high) with evidence grade."""
+    """Latest AI services revenue run-rate per company (low / mid / high) with evidence grade."""
     a = pd.read_csv(RAW / "ai_estimation_assumptions.csv").set_index("company")
     cm = cm.set_index("company")
     rows = []

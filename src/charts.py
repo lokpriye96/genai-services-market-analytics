@@ -43,19 +43,19 @@ def ai_pool(d):
                 va="center", fontsize=8.5, color=INK)
     ax.set_yticks(range(len(rows)), [r["company"] for r in rows])
     ax.set_xlim(0, 9.5); ax.xaxis.grid(True, color=GRID); ax.set_axisbelow(True)
-    ax.set_xlabel("AI revenue run-rate, USD bn (mid case; whisker = low-high)")
+    ax.set_xlabel("AI services revenue run-rate, USD bn (mid case; whisker = low-high)")
     p = d["ai_pool"][0]
-    _finish(fig, ax, "ai_pool.png", f"AI revenue pool: ${p['pool_mid_usd_bn']:.1f} bn across eight firms",
+    _finish(fig, ax, "ai_pool.png", f"AI services revenue pool: ${p['pool_mid_usd_bn']:.1f} bn across eight firms",
             f"Range ${p['pool_low_usd_bn']:.1f}-{p['pool_high_usd_bn']:.1f} bn; {p['pool_pct_company_based']:.0f}% rests on company figures. Light bars = grade C estimates.")
 
 
-def core_vs_ai(d):
-    rows = {r["company"]: r for r in d["core_vs_ai"]}
+def non_ai_vs_ai(d):
+    rows = {r["company"]: r for r in d["non_ai_vs_ai"]}
     cos = ["Infosys", "TCS", "HCLTech", "Accenture"]
     fig, ax = plt.subplots(figsize=(7.2, 3.6))
     w = .36
     for i, c in enumerate(cos):
-        t, k = rows[c]["total_growth_annualised_pct"], rows[c]["core_growth_annualised_pct"]
+        t, k = rows[c]["total_growth_annualised_pct"], rows[c]["non_ai_growth_annualised_pct"]
         ax.bar(i - w / 2 - .02, t, w, color=MUTED)
         ax.bar(i + w / 2 + .02, k, w, color="#e34948" if k < 0 else "#2a78d6")
         for x, v in [(i - w / 2 - .02, t), (i + w / 2 + .02, k)]:
@@ -63,10 +63,10 @@ def core_vs_ai(d):
     ax.axhline(0, color="#c3c2b7", lw=1)
     ax.set_xticks(range(len(cos)), [f"{c}\nAI {rows[c]['ai_growth_annualised_pct']:+.0f}%" for c in cos], fontsize=9)
     ax.set_ylim(-8, 9.5); ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True); ax.set_ylabel("% per year")
-    ax.bar(0, 0, color=MUTED, label="Total revenue growth"); ax.bar(0, 0, color="#e34948", label="Core (non-AI) growth")
+    ax.bar(0, 0, color=MUTED, label="Total revenue growth"); ax.bar(0, 0, color="#e34948", label="Traditional services (non-AI) growth")
     ax.legend(frameon=False, fontsize=8.5, loc="upper left")
-    _finish(fig, ax, "core_vs_ai.png", "AI deflation: core revenue is shrinking at the Indian disclosers",
-            "Annualised growth; core = total revenue minus disclosed AI revenue. Label under firm = AI growth p.a.")
+    _finish(fig, ax, "non_ai_vs_ai.png", "AI deflation: traditional services revenue is shrinking at the Indian disclosers",
+            "Annualised growth; traditional services = total revenue minus disclosed AI services revenue. Label under firm = AI growth p.a.")
 
 
 def positioning(d):
@@ -83,7 +83,7 @@ def positioning(d):
     ax.set_xlim(0, 12.5); ax.set_ylim(-1, 13.5); ax.grid(True, color=GRID); ax.set_axisbelow(True)
     ax.set_xlabel("AI share of revenue (%)"); ax.set_ylabel("Revenue growth YoY, constant currency (%)")
     s = d["stats"]
-    _finish(fig, ax, "positioning.png", "More AI revenue is not (yet) more growth",
+    _finish(fig, ax, "positioning.png", "More AI services revenue is not (yet) more growth",
             f"Spearman rho = {s['spearman_ai_intensity_vs_growth_all8']:+.2f} (all 8), {s['spearman_ai_intensity_vs_growth_disclosers']:+.2f} (4 disclosers). Bubble = revenue; hollow = estimate.")
 
 
@@ -99,14 +99,14 @@ def scenarios(d):
                 va="center", fontsize=8.5, color=INK, fontweight="bold")
     ax.set_xlim(2025.8, 2032.4); ax.set_xticks([2026, 2027, 2028, 2029, 2030], ["2026\n(run-rate)", "2027", "2028", "2029", "2030"])
     ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True); ax.set_ylabel("Total revenue, eight firms, USD bn")
-    _finish(fig, ax, "scenarios.png", "2030 scenarios: AI growth vs core deflation",
-            "Levers: AI growth and core (non-AI) growth per year, calibrated on 2025-26 data")
+    _finish(fig, ax, "scenarios.png", "2030 scenarios: AI growth vs traditional-services deflation",
+            "Levers: AI growth and traditional services (non-AI) growth per year, calibrated on 2025-26 data")
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     d = json.loads((ROOT / "docs" / "data" / "dashboard_data.json").read_text())
-    for fn in (ai_pool, core_vs_ai, positioning, scenarios):
+    for fn in (ai_pool, non_ai_vs_ai, positioning, scenarios):
         fn(d)
     print("charts ->", sorted(p.name for p in OUT.glob("*.png")))
 

@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = (ROOT / "docs" / "index.html").as_uri()
 WIDTHS = [360, 390, 768, 1024, 1440]
-TABS = ["overview", "market", "monetise", "core", "position", "scenarios", "hyp", "method"]
+TABS = ["overview", "market", "monetise", "trad", "position", "scenarios", "hyp", "method"]
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
 
 PROBE = """() => {
@@ -40,6 +40,12 @@ PROBE = """() => {
     if (vis(c) && c.scrollWidth > c.clientWidth + 1 && !c.querySelector('.tableview.on')) out.push((c.id || c.className) + ': scrolls sideways');
   });
   if (document.documentElement.scrollWidth > innerWidth) out.push('page wider than the screen');
+    // text cut short with an ellipsis ("…") is a visible flaw too
+  document.querySelectorAll('body *').forEach(e => {
+    if (e.offsetParent === null || !e.textContent.trim()) return;
+    const cs = getComputedStyle(e);
+    if (cs.textOverflow === 'ellipsis' && e.scrollWidth > e.clientWidth + 1) out.push('text cut off with "…": "' + e.textContent.trim().slice(0, 40) + '"');
+  });
   return out;
 }"""
 

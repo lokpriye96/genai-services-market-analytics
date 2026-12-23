@@ -1,5 +1,5 @@
--- Q3 (Hypothesis H2). Is AI revenue growth coming with a SHRINKING core business?
--- For each firm that discloses AI revenue over time, split revenue into AI and non-AI ("core")
+-- Q3 (Hypothesis H2). Is AI services revenue growth coming with a SHRINKING traditional services business?
+-- For each firm that discloses AI services revenue over time, split revenue into AI services and traditional (non-AI) services
 -- at two points and annualise the growth of each. Quarterly AI = annualised / 4.
 WITH pts AS (
     -- TCS: Q3 FY26 (first disclosure) -> Q2 FY27
@@ -31,12 +31,12 @@ WITH pts AS (
            (SELECT value FROM fact_ai_timeseries WHERE company='Accenture' AND quarter_end='2025-08-31' AND metric='ai_revenue_fy')
 )
 SELECT company, window,
-       ROUND(rev0, 0) AS revenue_start_usd_m, ROUND(ai0, 0) AS ai_start_usd_m, ROUND(rev0 - ai0, 0) AS core_start_usd_m,
-       ROUND(rev1, 0) AS revenue_end_usd_m,   ROUND(ai1, 0) AS ai_end_usd_m,   ROUND(rev1 - ai1, 0) AS core_end_usd_m,
+       ROUND(rev0, 0) AS revenue_start_usd_m, ROUND(ai0, 0) AS ai_start_usd_m, ROUND(rev0 - ai0, 0) AS non_ai_start_usd_m,
+       ROUND(rev1, 0) AS revenue_end_usd_m,   ROUND(ai1, 0) AS ai_end_usd_m,   ROUND(rev1 - ai1, 0) AS non_ai_end_usd_m,
        ROUND(100.0 * ai0 / rev0, 1) AS ai_share_start_pct, ROUND(100.0 * ai1 / rev1, 1) AS ai_share_end_pct,
        ROUND(100.0 * (POWER(rev1 / rev0, 1.0 / years) - 1), 1)                     AS total_growth_annualised_pct,
        ROUND(100.0 * (POWER(ai1 / ai0, 1.0 / years) - 1), 1)                       AS ai_growth_annualised_pct,
-       ROUND(100.0 * (POWER((rev1 - ai1) / (rev0 - ai0), 1.0 / years) - 1), 1)     AS core_growth_annualised_pct,
-       ROUND(100.0 * ((rev1 - ai1) - (rev0 - ai0)) / (rev1 - rev0), 0)            AS core_contribution_to_change_pct
+       ROUND(100.0 * (POWER((rev1 - ai1) / (rev0 - ai0), 1.0 / years) - 1), 1)     AS non_ai_growth_annualised_pct,
+       ROUND(100.0 * ((rev1 - ai1) - (rev0 - ai0)) / (rev1 - rev0), 0)            AS non_ai_contribution_to_change_pct
 FROM pts
-ORDER BY core_growth_annualised_pct;
+ORDER BY non_ai_growth_annualised_pct;

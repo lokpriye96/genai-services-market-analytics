@@ -39,7 +39,7 @@ CREATE TABLE fact_ai_pool (
     revenue_runrate_usd_m REAL, ai_intensity_mid_pct REAL, rationale TEXT
 );
 
-DROP TABLE IF EXISTS fact_revenue_reference;   -- extra revenue points needed for the core-vs-AI test
+DROP TABLE IF EXISTS fact_revenue_reference;   -- extra revenue points needed for the traditional-vs-AI test
 CREATE TABLE fact_revenue_reference (
     company TEXT, period_label TEXT, period_end TEXT, revenue_usd_m REAL, basis TEXT, source_id TEXT, note TEXT
 );

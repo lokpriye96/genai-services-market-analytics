@@ -145,15 +145,11 @@ if __name__ == "__main__":
 
 
 # The LinkedIn/link-preview image (docs/social-card.png) is a picture, so its numbers cannot drift silently:
-# they are listed here as shown on the card and must equal the data. If this fails, remake the card.
-SOCIAL_CARD = {"ai_pool_mid": "$15.8 bn", "infosys_core": "−5.9%", "gartner_ratio": "4.1×", "headline_bn": "$16 bn"}
-
-
+# tools/make_social_card.py records the values it drew; they must equal what the data says now.
 def test_social_card_numbers_match_data():
-    d = json.loads((ROOT / "docs" / "data" / "dashboard_data.json").read_text())
-    pool = sum(r["ai_runrate_mid_usd_bn"] for r in d["ai_pool"])
-    inf = next(r for r in d["core_vs_ai"] if r["company"] == "Infosys")["core_growth_annualised_pct"]
-    now = {"ai_pool_mid": f"${pool:.1f} bn", "infosys_core": f"{inf:+.1f}%".replace("-", "−"),
-           "gartner_ratio": f"{d['sizing_notes']['gartner_to_vendor_labelled_ratio']}×", "headline_bn": f"${round(pool)} bn"}
-    stale = {k: (SOCIAL_CARD[k], now[k]) for k in SOCIAL_CARD if SOCIAL_CARD[k] != now[k]}
-    assert not stale, f"docs/social-card.png shows old numbers (card, data): {stale}: remake the card"
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("card", ROOT / "tools" / "make_social_card.py")
+    card = importlib.util.module_from_spec(spec); spec.loader.exec_module(card)
+    drawn = json.loads((ROOT / "outputs" / "social_card_values.json").read_text(encoding="utf-8"))
+    now = card.card_values()
+    assert drawn == now, f"docs/social-card.png shows {drawn}, data says {now}: run tools/make_social_card.py"

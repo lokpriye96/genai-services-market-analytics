@@ -9,7 +9,7 @@
 - every row has a source;
 - Project 1 joins with 105 verified events across the 8 firms.
 
-**What they cannot catch.** A figure copied wrong *consistently* from its source. This list covers the headline figures: open each source, find the number, and tick the box. **Priority:** the rows marked ★ feed the headline finding (H2, core shrinking).
+**What they cannot catch.** A figure copied wrong *consistently* from its source. This list covers the headline figures: open each source, find the number, and tick the box. **Priority:** the rows marked ★ feed the headline finding (H2, traditional services shrinking).
 
 **Status (12 Nov 2026):** the 7 starred rows were checked against company documents (AI-assisted check; owner spot-check recommended). All matched. Unstarred rows are open.
 
@@ -22,7 +22,7 @@
 | ✅ ★ | HCLTech advanced AI revenue Q2 FY27 (annualised) | $876 m ($219 m quarter; +78% YoY CC) | Matched: [HCLTech Q2 FY27 release](https://www.hcltech.com/press-releases/hcltech-delivers-strong-q2-led-record-deal-bookings-33-billion) |
 | ✅ | HCLTech Q2 FY26 advanced AI revenue | 123 m (derived) | Cross-checked: $219 m ÷ 1.78 (company-reported +78% YoY CC) = $123 m; consistent with Q3 FY26 $146 m being up ~20% QoQ |
 | ✅ ★ | Accenture FY25 advanced AI revenue / bookings | $2.7 bn / $5.9 bn | Matched: [Q4 FY25 call transcript](https://www.investor.accenture.com/~/media/Files/A/Accenture-IR-V3/quarterly-earnings/2025/q4-fy-25/accenture-fourth-quarter-fiscal-2025-conference-call-transcript.pdf) and FY25 annual report |
-| ✅ | Accenture Q1 FY26 AI revenue / bookings | ~$1.1 bn / $2.2 bn | Matched: [Q1 FY26 call transcript](https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/accenture-first-quarter-fiscal-2026-conference-call-transcript.pdf). Accenture said this is the last quarter it discloses these metrics. Cumulative AI revenue to date of $4.8 bn is consistent with the repo's FY24 $0.9 bn + FY25 $2.7 bn + Q1 FY26 $1.1 bn |
+| ✅ | Accenture Q1 FY26 AI services revenue / bookings | ~$1.1 bn / $2.2 bn | Matched: [Q1 FY26 call transcript](https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/accenture-first-quarter-fiscal-2026-conference-call-transcript.pdf). Accenture said this is the last quarter it discloses these metrics. Cumulative AI services revenue to date of $4.8 bn is consistent with the repo's FY24 $0.9 bn + FY25 $2.7 bn + Q1 FY26 $1.1 bn |
 | ☐ | Accenture Q4 FY26 revenue / bookings / CC growth | $18.68 bn / $22.17 bn / +7% | [Q4 FY26 8-K exhibit](https://www.sec.gov/Archives/edgar/data/0001467373/000146737326000037/q4fy26earnings8-kexhibit.htm) |
 | ☐ | Cognizant Q3 2026 revenue / CC growth | $5,664 m / +4.8% | [Cognizant Q3 8-K](https://www.sec.gov/Archives/edgar/data/0001058290/000105829026000039/exhibit9919302026.htm) |
 | ☐ | Wipro Q2 FY27 IT services revenue | $2,611.5 m | [Wipro 6-K](https://www.sec.gov/Archives/edgar/data/0001123799/000119312526426841/d188224dex991.htm) |

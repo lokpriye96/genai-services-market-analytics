@@ -2,7 +2,7 @@
 Step 3 - Analysis layer:
   * market sizing - three lenses (analyst top-down, management view, vendor-disclosed bottom-up)
   * hypothesis tests H1-H5 with an explicit test and verdict each (incl. rank correlations)
-  * 2027-2030 scenarios for the eight firms: AI growth vs core-services deflation
+  * 2027-2030 scenarios for the eight firms: AI growth vs traditional-services deflation
   * bundle for the web dashboard (docs/data/dashboard_data.json)
 
 Run:  python src/analysis.py   (after clean.py and build_db.py)
@@ -26,12 +26,12 @@ WEB.mkdir(parents=True, exist_ok=True)
 YEARS = [2027, 2028, 2029, 2030]
 # Scenario levers (annual growth rates). Stated and justified in the README; editable in Excel.
 SCENARIOS = {
-    "Bear": {"ai_growth": [0.35, 0.22, 0.15, 0.12], "core_growth": [-0.010, -0.030, -0.035, -0.035],
+    "Bear": {"ai_growth": [0.35, 0.22, 0.15, 0.12], "non_ai_growth": [-0.010, -0.030, -0.035, -0.035],
              "story": "Renewal repricing passes the full ~3.5%/yr AI deflation to clients (Kotak base case) with no volume offset; AI growth fades fast as pilots stall."},
-    "Base": {"ai_growth": [0.50, 0.35, 0.25, 0.20], "core_growth": [0.005, -0.010, -0.015, -0.015],
-             "story": "Core drifts from today's ~+1% organic to -1.5%/yr as large contracts renew at AI-adjusted prices; AI growth halves from today's ~70-80% and keeps decelerating."},
-    "Bull": {"ai_growth": [0.65, 0.45, 0.35, 0.28], "core_growth": [0.015, 0.010, 0.005, 0.005],
-             "story": "Clients reinvest about half of AI savings in new work (Kotak's offset), so core stays slightly positive; agentic AI programmes scale quickly."},
+    "Base": {"ai_growth": [0.50, 0.35, 0.25, 0.20], "non_ai_growth": [0.005, -0.010, -0.015, -0.015],
+             "story": "Traditional services drift from today's ~+1% organic to -1.5%/yr as large contracts renew at AI-adjusted prices; AI growth halves from today's ~70-80% and keeps decelerating."},
+    "Bull": {"ai_growth": [0.65, 0.45, 0.35, 0.28], "non_ai_growth": [0.015, 0.010, 0.005, 0.005],
+             "story": "Clients reinvest about half of AI savings in new work (Kotak's offset), so traditional services stay slightly positive; agentic AI programmes scale quickly."},
 }
 
 
@@ -58,7 +58,7 @@ def sizing(con) -> pd.DataFrame:
          "Broadest definition: includes 'indirect' AI services where AI is embedded in ordinary projects.", "GARTNER_AI_SEP26"),
         ("B. Management view", "Infosys management: AI services market", 350, 300, 400,
          "Management view (Infosys Investor AI Day, Feb-2026): stated as $300-400 bn, without a definition.", "INFY_MKT"),
-        ("C. Bottom-up (this project)", "Eight firms' AI revenue run-rate, CY Q3 2026 x 4", pmid, plo, phi,
+        ("C. Bottom-up (this project)", "Eight firms' AI services revenue run-rate, CY Q3 2026 x 4", pmid, plo, phi,
          f"Disclosed (TCS, HCLTech), derived (Infosys, Accenture) and estimated (others) - {pool.pool_pct_company_based.iloc[0]:.0f}% of the mid value rests on company figures.", "02_ai_pool.sql"),
         ("C. Bottom-up (this project)", "Implied vendor-labelled AI services market", pmid / eight_share, plo / eight_share, phi / eight_share,
          f"Eight-firm pool / their {eight_share * 100:.1f}% share of Gartner's ${its26:,.0f} bn IT services market. Assumes the rest of the market has the same AI intensity.", "derived"),
@@ -81,7 +81,7 @@ def sizing(con) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 def hypotheses(con) -> tuple[pd.DataFrame, dict]:
     pool = pd.read_csv(RES / "02_ai_pool.csv").set_index("company")
-    core = pd.read_csv(RES / "03_core_vs_ai.csv").set_index("company")
+    trad = pd.read_csv(RES / "03_non_ai_vs_ai.csv").set_index("company")
     prod = pd.read_csv(RES / "04_productivity.csv").set_index("company")
     mom = pd.read_csv(RES / "05_momentum_vs_money.csv").set_index("company")
     share = pd.read_csv(RES / "01_market_share.csv")
@@ -121,21 +121,21 @@ def hypotheses(con) -> tuple[pd.DataFrame, dict]:
                       f"~{pool_mid / share.revenue_runrate_usd_bn.sum() * 100:.1f}% of their combined revenue. TCS's AI run-rate rose 72% in three quarters ($1.8 bn to $3.1 bn)."),
          "verdict": "Supported",
          "so_what": "AI is now big enough to move the P&L. The open question has shifted from 'is AI real?' to 'is AI net-additive?'."},
-        {"id": "H2", "hypothesis": "AI revenue growth is arriving alongside a shrinking core business (AI deflation).",
+        {"id": "H2", "hypothesis": "AI services revenue growth is arriving alongside a shrinking traditional services business (AI deflation).",
          "test": "Split revenue into AI and non-AI at two points for every firm with an AI time series; annualise each.",
-         "evidence": (f"Core (non-AI) revenue shrank at all three Indian disclosers: Infosys {core.loc['Infosys','core_growth_annualised_pct']:+.1f}%/yr, "
-                      f"TCS {core.loc['TCS','core_growth_annualised_pct']:+.1f}%/yr, HCLTech {core.loc['HCLTech','core_growth_annualised_pct']:+.1f}%/yr, "
-                      f"while total revenue grew only {core.loc['HCLTech','total_growth_annualised_pct']:.1f}-{core.loc['TCS','total_growth_annualised_pct']:.1f}%. "
-                      f"Accenture's core still grew {core.loc['Accenture','core_growth_annualised_pct']:+.1f}% (FY24-FY25)."),
-         "verdict": "Supported for TCS and Infosys: an upper bound, as TCS core rests on two data points; weaker for HCLTech; not seen at Accenture",
-         "so_what": "At TCS and Infosys, AI growth is so far replacing core revenue, not adding to it. That fits the 2-3.5%/yr deflation analysts cite. Part of the shift may be existing work relabelled as AI, which no firm discloses."},
-        {"id": "H3", "hypothesis": "The firms with the most AI revenue are not the ones growing fastest.",
+         "evidence": (f"Traditional services (non-AI) revenue shrank at all three Indian disclosers: Infosys {trad.loc['Infosys','non_ai_growth_annualised_pct']:+.1f}%/yr, "
+                      f"TCS {trad.loc['TCS','non_ai_growth_annualised_pct']:+.1f}%/yr, HCLTech {trad.loc['HCLTech','non_ai_growth_annualised_pct']:+.1f}%/yr, "
+                      f"while total revenue grew only {trad.loc['HCLTech','total_growth_annualised_pct']:.1f}-{trad.loc['TCS','total_growth_annualised_pct']:.1f}%. "
+                      f"Accenture's traditional services still grew {trad.loc['Accenture','non_ai_growth_annualised_pct']:+.1f}% (FY24-FY25)."),
+         "verdict": "Supported for TCS and Infosys: an upper bound, as TCS's traditional-services figure rests on two data points; weaker for HCLTech; not seen at Accenture",
+         "so_what": "At TCS and Infosys, AI growth is so far replacing traditional services revenue, not adding to it. That fits the 2-3.5%/yr deflation analysts cite. Part of the shift may be existing work relabelled as AI, which no firm discloses."},
+        {"id": "H3", "hypothesis": "The firms with the most AI services revenue are not the ones growing fastest.",
          "test": "Spearman rank correlation between AI share of revenue and constant-currency revenue growth (8 firms; and the 4 company-based disclosers).",
          "evidence": (f"Rank correlation {rho_ai_growth:+.2f} across all eight (p={p_ai_growth:.2f}) and {rho_ai_growth_disclosed:+.2f} across the four disclosers (n=4, not testable). "
                       f"Five of the eight AI shares are estimates or peer benchmarks. Infosys (10.5% AI) grew 1.5%; "
                       f"TCS (10.1%) 2.8%; Capgemini (est. 8%) 11.7% incl. WNS; Tech Mahindra (est. 5%) 7.2%."),
          "verdict": "Supported, directionally: AI share shows no positive link to growth (n=8, not statistically significant)",
-         "so_what": "'AI revenue' is not yet a growth KPI. For CI and investor work, track core growth and book-to-bill next to the AI number."},
+         "so_what": "'AI services revenue' is not yet a growth KPI. For CI and investor work, track traditional services growth and book-to-bill next to the AI number."},
         {"id": "H4", "hypothesis": "AI has decoupled revenue from headcount.",
          "test": "Revenue growth minus headcount growth (YoY), and revenue per employee.",
          "evidence": (f"Median gap only {stats['median_decoupling_gap_pp']:+.1f}pp. Six of eight show weak or no decoupling. Revenue per employee rose 0.5-1.7% at most firms; "
@@ -147,9 +147,9 @@ def hypotheses(con) -> tuple[pd.DataFrame, dict]:
          "test": "Spearman rank correlation of verified Project 1 events per firm against AI share of revenue and against growth.",
          "evidence": (f"Rank correlations (n=8): events vs AI share {rho_mom_ai:+.2f} (p={p_mom_ai:.2f}); events vs growth {rho_mom_growth:+.2f} (p={p_mom_growth:.2f}, not significant). "
                       f"{lead_txt} "
-                      f"Wipro's revenue is flat and it discloses no AI revenue; Capgemini, with {cap_ev} events, grew fastest (11.7% incl. WNS)."),
-         "verdict": "Not supported: announcement counts do not predict AI revenue or growth (n=8, not significant)",
-         "so_what": "Partnership press releases are a weak lead indicator. A CI programme should weight disclosed AI revenue, core growth and bookings above announcement counts. That is the main design lesson carried back to Project 1."},
+                      f"Wipro's revenue is flat and it discloses no AI services revenue; Capgemini, with {cap_ev} events, grew fastest (11.7% incl. WNS)."),
+         "verdict": "Not supported: announcement counts do not predict AI services revenue or growth (n=8, not significant)",
+         "so_what": "Partnership press releases are a weak lead indicator. A CI programme should weight disclosed AI services revenue, traditional services growth and bookings above announcement counts. That is the main design lesson carried back to Project 1."},
     ]
     return pd.DataFrame(rows), stats
 
@@ -160,34 +160,34 @@ def scenarios() -> tuple[pd.DataFrame, dict]:
     share = pd.read_csv(RES / "01_market_share.csv")
     ai0 = pool.ai_runrate_mid_usd_bn.sum()
     rev0 = share.revenue_runrate_usd_bn.sum()
-    core0 = rev0 - ai0
+    trad0 = rev0 - ai0
     rows = []
     for name, s in SCENARIOS.items():
-        ai, core = ai0, core0
-        rows.append({"scenario": name, "year": 2026, "ai_usd_bn": ai, "core_usd_bn": core, "total_usd_bn": ai + core})
+        ai, trad = ai0, trad0
+        rows.append({"scenario": name, "year": 2026, "ai_usd_bn": ai, "non_ai_usd_bn": trad, "total_usd_bn": ai + trad})
         for i, y in enumerate(YEARS):
             ai *= 1 + s["ai_growth"][i]
-            core *= 1 + s["core_growth"][i]
-            rows.append({"scenario": name, "year": y, "ai_usd_bn": ai, "core_usd_bn": core, "total_usd_bn": ai + core})
+            trad *= 1 + s["non_ai_growth"][i]
+            rows.append({"scenario": name, "year": y, "ai_usd_bn": ai, "non_ai_usd_bn": trad, "total_usd_bn": ai + trad})
     df = pd.DataFrame(rows)
     df["ai_share_pct"] = df.ai_usd_bn / df.total_usd_bn * 100
     df["total_growth_pct"] = df.groupby("scenario").total_usd_bn.pct_change() * 100
-    # AI growth required to hold total revenue flat, given that year's core growth
+    # AI growth required to hold total revenue flat, given that year's traditional services growth
     req = []
     for _, r in df.iterrows():
         if r.year == 2026:
             req.append(None)
             continue
         prev = df[(df.scenario == r.scenario) & (df.year == r.year - 1)].iloc[0]
-        cg = SCENARIOS[r.scenario]["core_growth"][YEARS.index(r.year)]
-        req.append(max(0.0, -cg * prev.core_usd_bn / prev.ai_usd_bn) * 100)
+        cg = SCENARIOS[r.scenario]["non_ai_growth"][YEARS.index(r.year)]
+        req.append(max(0.0, -cg * prev.non_ai_usd_bn / prev.ai_usd_bn) * 100)
     df["ai_growth_needed_for_flat_total_pct"] = req
     cagr = {n: ((g.total_usd_bn.iloc[-1] / g.total_usd_bn.iloc[0]) ** (1 / 4) - 1) * 100 for n, g in df.groupby("scenario")}
     df["cagr_2026_2030_pct"] = df.scenario.map(cagr)
     calib = {
-        "start_ai_usd_bn": round(ai0, 2), "start_total_usd_bn": round(rev0, 1), "start_core_usd_bn": round(core0, 1),
+        "start_ai_usd_bn": round(ai0, 2), "start_total_usd_bn": round(rev0, 1), "start_non_ai_usd_bn": round(trad0, 1),
         "observed_ai_growth": "TCS +72% in three quarters; HCLTech +78% YoY CC; Accenture tripled in FY25",
-        "observed_core_growth": "Infosys -5.9%/yr, TCS -3.6%/yr, HCLTech -0.5%/yr (2025-26); Accenture +4.7% (FY25)",
+        "observed_non_ai_growth": "Infosys -5.9%/yr, TCS -3.6%/yr, HCLTech -0.5%/yr (2025-26); Accenture +4.7% (FY25)",
         "deflation_benchmarks": "Kotak 3-3.5%/yr through FY29; HCLTech 2-3%; analysts 10-15% cumulative over 3-5 years",
         "gartner_it_services_growth_2026_pct": share.gartner_it_services_growth_2026_pct.iloc[0],
     }
@@ -251,7 +251,7 @@ def main() -> None:
         "as_of": "2026-11-12",
         "market_share": sql["01_market_share"].to_dict("records"),
         "ai_pool": sql["02_ai_pool"].to_dict("records"),
-        "core_vs_ai": sql["03_core_vs_ai"].to_dict("records"),
+        "non_ai_vs_ai": sql["03_non_ai_vs_ai"].to_dict("records"),
         "productivity": sql["04_productivity"].to_dict("records"),
         "momentum": sql["05_momentum_vs_money"].to_dict("records"),
         "scorecard": sql["06_scorecard"].to_dict("records"),
@@ -272,7 +272,7 @@ def main() -> None:
     pd.set_option("display.width", 220)
     print(size_df[["measure", "value_usd_bn", "low_usd_bn", "high_usd_bn"]].to_string(index=False))
     print(json.dumps({**stats, **size_notes}, indent=1))
-    print(scen[scen.year == 2030][["scenario", "ai_usd_bn", "core_usd_bn", "total_usd_bn", "ai_share_pct", "cagr_2026_2030_pct"]].to_string(index=False))
+    print(scen[scen.year == 2030][["scenario", "ai_usd_bn", "non_ai_usd_bn", "total_usd_bn", "ai_share_pct", "cagr_2026_2030_pct"]].to_string(index=False))
     print(scen[scen.scenario == "Base"][["year", "total_growth_pct", "ai_growth_needed_for_flat_total_pct"]].to_string(index=False))
 
 

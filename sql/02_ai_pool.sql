@@ -1,4 +1,4 @@
--- Q2. How big is the AI revenue pool across the eight, and who is capturing it?
+-- Q2. How big is the AI services revenue pool across the eight, and who is capturing it?
 -- AI run-rate (annualised USD) per company with evidence grade and low / mid / high range.
 -- "AI share index" > 1 means a firm captures more of the AI pool than its share of total revenue.
 SELECT p.company,

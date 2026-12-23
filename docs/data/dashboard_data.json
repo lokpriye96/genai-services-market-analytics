@@ -1,7 +1,7 @@
 {
  "p1_snapshot": {
-  "as_of": "2026-12-14",
-  "p1_commit": "8d73cb5",
+  "as_of": "2026-12-23",
+  "p1_commit": "b5c6ef4",
   "events_verified": 105,
   "events_in_file": 105
  },
@@ -226,70 +226,70 @@
    "pool_pct_company_based": 73.7
   }
  ],
- "core_vs_ai": [
+ "non_ai_vs_ai": [
   {
    "company": "Infosys",
    "window": "Q3 FY26 -> Q2 FY27",
    "revenue_start_usd_m": 5099.0,
    "ai_start_usd_m": 280.0,
-   "core_start_usd_m": 4819.0,
+   "non_ai_start_usd_m": 4819.0,
    "revenue_end_usd_m": 5145.0,
    "ai_end_usd_m": 540.0,
-   "core_end_usd_m": 4605.0,
+   "non_ai_end_usd_m": 4605.0,
    "ai_share_start_pct": 5.5,
    "ai_share_end_pct": 10.5,
    "total_growth_annualised_pct": 1.2,
    "ai_growth_annualised_pct": 139.7,
-   "core_growth_annualised_pct": -5.9,
-   "core_contribution_to_change_pct": -465.0
+   "non_ai_growth_annualised_pct": -5.9,
+   "non_ai_contribution_to_change_pct": -465.0
   },
   {
    "company": "TCS",
    "window": "Q3 FY26 -> Q2 FY27",
    "revenue_start_usd_m": 7509.0,
    "ai_start_usd_m": 450.0,
-   "core_start_usd_m": 7059.0,
+   "non_ai_start_usd_m": 7059.0,
    "revenue_end_usd_m": 7642.0,
    "ai_end_usd_m": 775.0,
-   "core_end_usd_m": 6867.0,
+   "non_ai_end_usd_m": 6867.0,
    "ai_share_start_pct": 6.0,
    "ai_share_end_pct": 10.1,
    "total_growth_annualised_pct": 2.4,
    "ai_growth_annualised_pct": 106.4,
-   "core_growth_annualised_pct": -3.6,
-   "core_contribution_to_change_pct": -144.0
+   "non_ai_growth_annualised_pct": -3.6,
+   "non_ai_contribution_to_change_pct": -144.0
   },
   {
    "company": "HCLTech",
    "window": "Q2 FY26 -> Q2 FY27",
    "revenue_start_usd_m": 3644.0,
    "ai_start_usd_m": 123.0,
-   "core_start_usd_m": 3521.0,
+   "non_ai_start_usd_m": 3521.0,
    "revenue_end_usd_m": 3724.0,
    "ai_end_usd_m": 219.0,
-   "core_end_usd_m": 3505.0,
+   "non_ai_end_usd_m": 3505.0,
    "ai_share_start_pct": 3.4,
    "ai_share_end_pct": 5.9,
    "total_growth_annualised_pct": 2.2,
    "ai_growth_annualised_pct": 78.0,
-   "core_growth_annualised_pct": -0.5,
-   "core_contribution_to_change_pct": -20.0
+   "non_ai_growth_annualised_pct": -0.5,
+   "non_ai_contribution_to_change_pct": -20.0
   },
   {
    "company": "Accenture",
    "window": "FY24 -> FY25",
    "revenue_start_usd_m": 64900.0,
    "ai_start_usd_m": 900.0,
-   "core_start_usd_m": 64000.0,
+   "non_ai_start_usd_m": 64000.0,
    "revenue_end_usd_m": 69700.0,
    "ai_end_usd_m": 2700.0,
-   "core_end_usd_m": 67000.0,
+   "non_ai_end_usd_m": 67000.0,
    "ai_share_start_pct": 1.4,
    "ai_share_end_pct": 3.9,
    "total_growth_annualised_pct": 7.4,
    "ai_growth_annualised_pct": 200.0,
-   "core_growth_annualised_pct": 4.7,
-   "core_contribution_to_change_pct": 63.0
+   "non_ai_growth_annualised_pct": 4.7,
+   "non_ai_contribution_to_change_pct": 63.0
   }
  ],
  "productivity": [
@@ -964,13 +964,13 @@
  "ai_assumptions": [
   {
    "company": "Accenture",
-   "method": "last disclosed quarterly AI revenue x 4 x uplift",
+   "method": "last disclosed quarterly AI services revenue x 4 x uplift",
    "evidence_grade": "B",
-   "rationale": "Last figure found: ~$1.1 bn in Q1 FY26 (Nov-25). Low = no growth since; mid = +25%; high = +50%. Q1 FY26 AI bookings of $2.2 bn were 2x AI revenue, so revenue was still rising"
+   "rationale": "Last figure found: ~$1.1 bn in Q1 FY26 (Nov-25). Low = no growth since; mid = +25%; high = +50%. Q1 FY26 AI bookings of $2.2 bn were 2x AI services revenue, so revenue was still rising"
   },
   {
    "company": "TCS",
-   "method": "disclosed annualised AI revenue",
+   "method": "disclosed annualised AI services revenue",
    "evidence_grade": "A",
    "rationale": "Company-reported annualised AI services revenue (Q2 FY27)"
   },
@@ -982,13 +982,13 @@
   },
   {
    "company": "HCLTech",
-   "method": "disclosed annualised AI revenue",
+   "method": "disclosed annualised AI services revenue",
    "evidence_grade": "A",
    "rationale": "Company-reported annualised advanced AI revenue (Q2 FY27)"
   },
   {
    "company": "Cognizant",
-   "method": "peer benchmark (no AI revenue disclosed)",
+   "method": "peer benchmark (no AI services revenue disclosed)",
    "evidence_grade": "C",
    "rationale": "Benchmark = AI share at first disclosure by peers: TCS 5.8% (Dec-25), Infosys 5.5% (Dec-25), HCLTech ~3.4% (Sep-25)"
   },
@@ -1000,13 +1000,13 @@
   },
   {
    "company": "Wipro",
-   "method": "peer benchmark (no AI revenue disclosed)",
+   "method": "peer benchmark (no AI services revenue disclosed)",
    "evidence_grade": "C",
    "rationale": "Same benchmark as Cognizant"
   },
   {
    "company": "Tech Mahindra",
-   "method": "peer benchmark (no AI revenue disclosed)",
+   "method": "peer benchmark (no AI services revenue disclosed)",
    "evidence_grade": "C",
    "rationale": "Same benchmark as Cognizant"
   }
@@ -1032,7 +1032,7 @@
   },
   {
    "lens": "C. Bottom-up (this project)",
-   "measure": "Eight firms' AI revenue run-rate, CY Q3 2026 x 4",
+   "measure": "Eight firms' AI services revenue run-rate, CY Q3 2026 x 4",
    "value_usd_bn": 15.8,
    "low_usd_bn": 13.2,
    "high_usd_bn": 18.9,
@@ -1069,19 +1069,19 @@
   },
   {
    "id": "H2",
-   "hypothesis": "AI revenue growth is arriving alongside a shrinking core business (AI deflation).",
+   "hypothesis": "AI services revenue growth is arriving alongside a shrinking traditional services business (AI deflation).",
    "test": "Split revenue into AI and non-AI at two points for every firm with an AI time series; annualise each.",
-   "evidence": "Core (non-AI) revenue shrank at all three Indian disclosers: Infosys -5.9%/yr, TCS -3.6%/yr, HCLTech -0.5%/yr, while total revenue grew only 2.2-2.4%. Accenture's core still grew +4.7% (FY24-FY25).",
-   "verdict": "Supported for TCS and Infosys: an upper bound, as TCS core rests on two data points; weaker for HCLTech; not seen at Accenture",
-   "so_what": "At TCS and Infosys, AI growth is so far replacing core revenue, not adding to it. That fits the 2-3.5%/yr deflation analysts cite. Part of the shift may be existing work relabelled as AI, which no firm discloses."
+   "evidence": "Traditional services (non-AI) revenue shrank at all three Indian disclosers: Infosys -5.9%/yr, TCS -3.6%/yr, HCLTech -0.5%/yr, while total revenue grew only 2.2-2.4%. Accenture's traditional services still grew +4.7% (FY24-FY25).",
+   "verdict": "Supported for TCS and Infosys: an upper bound, as TCS's traditional-services figure rests on two data points; weaker for HCLTech; not seen at Accenture",
+   "so_what": "At TCS and Infosys, AI growth is so far replacing traditional services revenue, not adding to it. That fits the 2-3.5%/yr deflation analysts cite. Part of the shift may be existing work relabelled as AI, which no firm discloses."
   },
   {
    "id": "H3",
-   "hypothesis": "The firms with the most AI revenue are not the ones growing fastest.",
+   "hypothesis": "The firms with the most AI services revenue are not the ones growing fastest.",
    "test": "Spearman rank correlation between AI share of revenue and constant-currency revenue growth (8 firms; and the 4 company-based disclosers).",
    "evidence": "Rank correlation -0.05 across all eight (p=0.91) and -0.40 across the four disclosers (n=4, not testable). Five of the eight AI shares are estimates or peer benchmarks. Infosys (10.5% AI) grew 1.5%; TCS (10.1%) 2.8%; Capgemini (est. 8%) 11.7% incl. WNS; Tech Mahindra (est. 5%) 7.2%.",
    "verdict": "Supported, directionally: AI share shows no positive link to growth (n=8, not statistically significant)",
-   "so_what": "'AI revenue' is not yet a growth KPI. For CI and investor work, track core growth and book-to-bill next to the AI number."
+   "so_what": "'AI services revenue' is not yet a growth KPI. For CI and investor work, track traditional services growth and book-to-bill next to the AI number."
   },
   {
    "id": "H4",
@@ -1095,9 +1095,9 @@
    "id": "H5",
    "hypothesis": "Announcement momentum (Project 1's CI events) predicts AI monetisation.",
    "test": "Spearman rank correlation of verified Project 1 events per firm against AI share of revenue and against growth.",
-   "evidence": "Rank correlations (n=8): events vs AI share -0.20 (p=0.64); events vs growth -0.45 (p=0.27, not significant). Most active announcers: TCS (18), Cognizant (17), HCLTech (13), Wipro (13); they grew 0.6\u20134.8% in constant currency. Wipro's revenue is flat and it discloses no AI revenue; Capgemini, with 10 events, grew fastest (11.7% incl. WNS).",
-   "verdict": "Not supported: announcement counts do not predict AI revenue or growth (n=8, not significant)",
-   "so_what": "Partnership press releases are a weak lead indicator. A CI programme should weight disclosed AI revenue, core growth and bookings above announcement counts. That is the main design lesson carried back to Project 1."
+   "evidence": "Rank correlations (n=8): events vs AI share -0.20 (p=0.64); events vs growth -0.45 (p=0.27, not significant). Most active announcers: TCS (18), Cognizant (17), HCLTech (13), Wipro (13); they grew 0.6\u20134.8% in constant currency. Wipro's revenue is flat and it discloses no AI services revenue; Capgemini, with 10 events, grew fastest (11.7% incl. WNS).",
+   "verdict": "Not supported: announcement counts do not predict AI services revenue or growth (n=8, not significant)",
+   "so_what": "Partnership press releases are a weak lead indicator. A CI programme should weight disclosed AI services revenue, traditional services growth and bookings above announcement counts. That is the main design lesson carried back to Project 1."
   }
  ],
  "stats": {
@@ -1117,7 +1117,7 @@
    "scenario": "Bear",
    "year": 2026,
    "ai_usd_bn": 15.8,
-   "core_usd_bn": 191.97,
+   "non_ai_usd_bn": 191.97,
    "total_usd_bn": 207.77,
    "ai_share_pct": 7.6,
    "total_growth_pct": null,
@@ -1128,7 +1128,7 @@
    "scenario": "Bear",
    "year": 2027,
    "ai_usd_bn": 21.33,
-   "core_usd_bn": 190.05,
+   "non_ai_usd_bn": 190.05,
    "total_usd_bn": 211.38,
    "ai_share_pct": 10.09,
    "total_growth_pct": 1.74,
@@ -1139,7 +1139,7 @@
    "scenario": "Bear",
    "year": 2028,
    "ai_usd_bn": 26.02,
-   "core_usd_bn": 184.35,
+   "non_ai_usd_bn": 184.35,
    "total_usd_bn": 210.37,
    "ai_share_pct": 12.37,
    "total_growth_pct": -0.48,
@@ -1150,7 +1150,7 @@
    "scenario": "Bear",
    "year": 2029,
    "ai_usd_bn": 29.93,
-   "core_usd_bn": 177.9,
+   "non_ai_usd_bn": 177.9,
    "total_usd_bn": 207.82,
    "ai_share_pct": 14.4,
    "total_growth_pct": -1.21,
@@ -1161,7 +1161,7 @@
    "scenario": "Bear",
    "year": 2030,
    "ai_usd_bn": 33.52,
-   "core_usd_bn": 171.67,
+   "non_ai_usd_bn": 171.67,
    "total_usd_bn": 205.19,
    "ai_share_pct": 16.33,
    "total_growth_pct": -1.27,
@@ -1172,7 +1172,7 @@
    "scenario": "Base",
    "year": 2026,
    "ai_usd_bn": 15.8,
-   "core_usd_bn": 191.97,
+   "non_ai_usd_bn": 191.97,
    "total_usd_bn": 207.77,
    "ai_share_pct": 7.6,
    "total_growth_pct": null,
@@ -1183,7 +1183,7 @@
    "scenario": "Base",
    "year": 2027,
    "ai_usd_bn": 23.7,
-   "core_usd_bn": 192.93,
+   "non_ai_usd_bn": 192.93,
    "total_usd_bn": 216.63,
    "ai_share_pct": 10.94,
    "total_growth_pct": 4.26,
@@ -1194,7 +1194,7 @@
    "scenario": "Base",
    "year": 2028,
    "ai_usd_bn": 32.0,
-   "core_usd_bn": 191.0,
+   "non_ai_usd_bn": 191.0,
    "total_usd_bn": 223.0,
    "ai_share_pct": 14.35,
    "total_growth_pct": 2.94,
@@ -1205,7 +1205,7 @@
    "scenario": "Base",
    "year": 2029,
    "ai_usd_bn": 39.99,
-   "core_usd_bn": 188.14,
+   "non_ai_usd_bn": 188.14,
    "total_usd_bn": 228.13,
    "ai_share_pct": 17.53,
    "total_growth_pct": 2.3,
@@ -1216,7 +1216,7 @@
    "scenario": "Base",
    "year": 2030,
    "ai_usd_bn": 47.99,
-   "core_usd_bn": 185.31,
+   "non_ai_usd_bn": 185.31,
    "total_usd_bn": 233.31,
    "ai_share_pct": 20.57,
    "total_growth_pct": 2.27,
@@ -1227,7 +1227,7 @@
    "scenario": "Bull",
    "year": 2026,
    "ai_usd_bn": 15.8,
-   "core_usd_bn": 191.97,
+   "non_ai_usd_bn": 191.97,
    "total_usd_bn": 207.77,
    "ai_share_pct": 7.6,
    "total_growth_pct": null,
@@ -1238,7 +1238,7 @@
    "scenario": "Bull",
    "year": 2027,
    "ai_usd_bn": 26.07,
-   "core_usd_bn": 194.85,
+   "non_ai_usd_bn": 194.85,
    "total_usd_bn": 220.92,
    "ai_share_pct": 11.8,
    "total_growth_pct": 6.33,
@@ -1249,7 +1249,7 @@
    "scenario": "Bull",
    "year": 2028,
    "ai_usd_bn": 37.8,
-   "core_usd_bn": 196.8,
+   "non_ai_usd_bn": 196.8,
    "total_usd_bn": 234.6,
    "ai_share_pct": 16.11,
    "total_growth_pct": 6.19,
@@ -1260,7 +1260,7 @@
    "scenario": "Bull",
    "year": 2029,
    "ai_usd_bn": 51.03,
-   "core_usd_bn": 197.78,
+   "non_ai_usd_bn": 197.78,
    "total_usd_bn": 248.81,
    "ai_share_pct": 20.51,
    "total_growth_pct": 6.06,
@@ -1271,7 +1271,7 @@
    "scenario": "Bull",
    "year": 2030,
    "ai_usd_bn": 65.32,
-   "core_usd_bn": 198.77,
+   "non_ai_usd_bn": 198.77,
    "total_usd_bn": 264.09,
    "ai_share_pct": 24.73,
    "total_growth_pct": 6.14,
@@ -1287,7 +1287,7 @@
     0.15,
     0.12
    ],
-   "core_growth": [
+   "non_ai_growth": [
     -0.01,
     -0.03,
     -0.035,
@@ -1302,13 +1302,13 @@
     0.25,
     0.2
    ],
-   "core_growth": [
+   "non_ai_growth": [
     0.005,
     -0.01,
     -0.015,
     -0.015
    ],
-   "story": "Core drifts from today's ~+1% organic to -1.5%/yr as large contracts renew at AI-adjusted prices; AI growth halves from today's ~70-80% and keeps decelerating."
+   "story": "Traditional services drift from today's ~+1% organic to -1.5%/yr as large contracts renew at AI-adjusted prices; AI growth halves from today's ~70-80% and keeps decelerating."
   },
   "Bull": {
    "ai_growth": [
@@ -1317,21 +1317,21 @@
     0.35,
     0.28
    ],
-   "core_growth": [
+   "non_ai_growth": [
     0.015,
     0.01,
     0.005,
     0.005
    ],
-   "story": "Clients reinvest about half of AI savings in new work (Kotak's offset), so core stays slightly positive; agentic AI programmes scale quickly."
+   "story": "Clients reinvest about half of AI savings in new work (Kotak's offset), so traditional services stay slightly positive; agentic AI programmes scale quickly."
   }
  },
  "scenario_calibration": {
   "start_ai_usd_bn": 15.8,
   "start_total_usd_bn": 207.8,
-  "start_core_usd_bn": 192.0,
+  "start_non_ai_usd_bn": 192.0,
   "observed_ai_growth": "TCS +72% in three quarters; HCLTech +78% YoY CC; Accenture tripled in FY25",
-  "observed_core_growth": "Infosys -5.9%/yr, TCS -3.6%/yr, HCLTech -0.5%/yr (2025-26); Accenture +4.7% (FY25)",
+  "observed_non_ai_growth": "Infosys -5.9%/yr, TCS -3.6%/yr, HCLTech -0.5%/yr (2025-26); Accenture +4.7% (FY25)",
   "deflation_benchmarks": "Kotak 3-3.5%/yr through FY29; HCLTech 2-3%; analysts 10-15% cumulative over 3-5 years",
   "gartner_it_services_growth_2026_pct": 8.69
  },
@@ -1573,7 +1573,7 @@
    "event_type": "Financial disclosure",
    "counterparty": null,
    "counterparty_type": null,
-   "headline": "Infosys AI revenue reaches 10.5% of quarterly revenue",
+   "headline": "Infosys AI services revenue reaches 10.5% of quarterly revenue",
    "source_url": "https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000044/exv99w02.htm"
   },
   {
@@ -1663,7 +1663,7 @@
    "event_type": "Financial disclosure",
    "counterparty": null,
    "counterparty_type": null,
-   "headline": "TCS annualised AI revenue reaches $3.1B (>10% of revenue)",
+   "headline": "TCS annualised AI services revenue reaches $3.1B (>10% of revenue)",
    "source_url": "https://pulse2.com/tcs-q2-revenue-rises-11-2-to-7-56-billion-%e2%82%b973188-crore-as-annualized-ai-revenue-reaches-3-1-billion/"
   },
   {
@@ -1933,7 +1933,7 @@
    "event_type": "Financial disclosure",
    "counterparty": null,
    "counterparty_type": null,
-   "headline": "TCS chairman cites $2.4B annualised AI revenue for Q4 FY26",
+   "headline": "TCS chairman cites $2.4B annualised AI services revenue for Q4 FY26",
    "source_url": "https://www.businesstoday.in/technology/news/story/tcs-could-soon-have-as-many-ai-agents-as-employees-says-n-chandrasekaran-535748-2026-06-09"
   },
   {

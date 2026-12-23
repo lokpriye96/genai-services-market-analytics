@@ -13,6 +13,7 @@ python src/sync_text.py        # README figures <- outputs/analysis/facts.json (
 python src/build_excel.py      # Excel model with live formulas
 python src/charts.py           # static PNG charts
 python src/build_dashboard.py  # docs/index.html (GitHub Pages)
+python tools/make_social_card.py  # docs/social-card.png, the link-preview picture, from the same data
 python src/export_powerbi.py   # powerbi/*.csv star schema
 node src/exec_slide.js         # outputs/Executive_Summary.pptx (needs: npm i pptxgenjs)
 # Recalculate the workbook (cached values for viewers and for the Excel checks) and

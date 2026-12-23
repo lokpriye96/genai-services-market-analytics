@@ -60,15 +60,15 @@ def test_ai_pool_range_and_order():
     assert set(a[a.evidence_grade == "C"].company) == {"Capgemini", "Cognizant", "Wipro", "Tech Mahindra"}
 
 
-def test_core_shrinks_at_indian_disclosers():
-    c = {r["company"]: r for r in _d()["core_vs_ai"]}
-    assert c["Infosys"]["core_growth_annualised_pct"] == -5.9
-    assert c["TCS"]["core_growth_annualised_pct"] == -3.6
-    assert c["HCLTech"]["core_growth_annualised_pct"] < 0
-    assert c["Accenture"]["core_growth_annualised_pct"] > 0
-    for r in c.values():  # core = revenue - AI at both ends
-        assert abs(r["revenue_start_usd_m"] - r["ai_start_usd_m"] - r["core_start_usd_m"]) < 1
-        assert abs(r["revenue_end_usd_m"] - r["ai_end_usd_m"] - r["core_end_usd_m"]) < 1
+def test_non_ai_shrinks_at_indian_disclosers():
+    c = {r["company"]: r for r in _d()["non_ai_vs_ai"]}
+    assert c["Infosys"]["non_ai_growth_annualised_pct"] == -5.9
+    assert c["TCS"]["non_ai_growth_annualised_pct"] == -3.6
+    assert c["HCLTech"]["non_ai_growth_annualised_pct"] < 0
+    assert c["Accenture"]["non_ai_growth_annualised_pct"] > 0
+    for r in c.values():  # traditional services = revenue - AI services at both ends
+        assert abs(r["revenue_start_usd_m"] - r["ai_start_usd_m"] - r["non_ai_start_usd_m"]) < 1
+        assert abs(r["revenue_end_usd_m"] - r["ai_end_usd_m"] - r["non_ai_end_usd_m"]) < 1
 
 
 def test_project1_join():
@@ -83,7 +83,7 @@ def test_scenarios():
     assert start.total_usd_bn.nunique() == 1  # all scenarios start from the same run-rate
     t30 = s[s.year == 2030].set_index("scenario").total_usd_bn.round(1).to_dict()
     assert t30 == {"Bear": 205.2, "Base": 233.3, "Bull": 264.1}
-    assert (abs(s.ai_usd_bn + s.core_usd_bn - s.total_usd_bn) < 0.05).all()
+    assert (abs(s.ai_usd_bn + s.non_ai_usd_bn - s.total_usd_bn) < 0.05).all()
 
 
 def test_sql_quality_checks_all_pass():

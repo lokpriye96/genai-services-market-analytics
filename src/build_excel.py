@@ -83,16 +83,16 @@ def main() -> None:
     ws.title = "README"
     lines = [
         ("GenAI Services Market Model: eight IT services firms, data to CY Q3 2026", TITLE),
-        ("Companion to Project 1 (AI-Powered CI Tracker). Sizes the AI revenue pool, shares, growth, the AI-vs-core split and 2027-2030 scenarios.", None),
+        ("Companion to Project 1 (AI-Powered CI Tracker). Sizes the AI services revenue pool, shares, growth, the AI-vs-traditional split and 2027-2030 scenarios.", None),
         ("", None),
         ("Legend: blue = reported or assumed input | black = formula | green = link to another sheet | yellow = key lever you can change", BOLD),
         ("", None),
         ("Inputs        - latest and year-ago quarter per firm (revenue USD m, growth, bookings, headcount) with source IDs.", None),
         ("Metrics       - run-rate, share, YoY growth, headcount growth, revenue per employee, book-to-bill (formulas).", None),
-        ("AI_Pool       - AI revenue run-rate per firm. Choose Low / Mid / High in cell C2; evidence grade A/B/C per firm.", None),
-        ("Core_vs_AI    - AI vs non-AI ('core') revenue growth for firms with an AI time series (hypothesis H2).", None),
+        ("AI_Pool       - AI services revenue run-rate per firm. Choose Low / Mid / High in cell C2; evidence grade A/B/C per firm.", None),
+        ("Traditional_vs_AI    - AI services vs traditional (non-AI) services revenue growth for firms with an AI time series (hypothesis H2).", None),
         ("Sizing        - three market-sizing lenses and the definitional gap to Gartner.", None),
-        ("Scenarios     - 2027-2030 projection: AI growth vs core deflation; pick a scenario in C2.", None),
+        ("Scenarios     - 2027-2030 projection: AI growth vs traditional-services deflation; pick a scenario in C2.", None),
         ("P1_Momentum   - Project 1 event counts per firm, computed live with COUNTIFS from the P1_Events sheet.", None),
         ("Checks        - every check should read TRUE.", None),
         ("", None),
@@ -161,7 +161,7 @@ def main() -> None:
 
     # ------------------------------------------------------------- AI_Pool
     p = wb.create_sheet("AI_Pool")
-    p["A1"] = "AI revenue run-rate by firm (USD m, annualised)"
+    p["A1"] = "AI services revenue run-rate by firm (USD m, annualised)"
     p["A1"].font = TITLE
     p["A2"] = "Estimate case:"
     p["A2"].font = BOLD
@@ -198,12 +198,12 @@ def main() -> None:
     setf(p.cell(PT + 1, 9), f"=H{PT + 1}/H{PT}", None, PCT)
     widths(p, [14, 7, 11, 10, 10, 10, 12, 14, 11, 11, 10, 110])
 
-    # ------------------------------------------------------------- Core_vs_AI
-    c = wb.create_sheet("Core_vs_AI")
-    c["A1"] = "Is AI growth replacing core revenue? (USD m per quarter or fiscal year)"
+    # ------------------------------------------------------------- Traditional_vs_AI
+    c = wb.create_sheet("Traditional_vs_AI")
+    c["A1"] = "Is AI growth replacing traditional services revenue? (USD m per quarter or fiscal year)"
     c["A1"].font = TITLE
     header(c, 3, ["Company", "Window", "Years", "Revenue start", "AI start", "Revenue end", "AI end",
-                  "Core start", "Core end", "Total growth p.a.", "AI growth p.a.", "Core growth p.a.", "Note"])
+                  "Traditional start", "Traditional end", "Total growth p.a.", "AI growth p.a.", "Traditional services growth p.a.", "Note"])
     tcs_ai0 = ai[(ai.company == "TCS") & (ai.quarter_end == "2025-12-31")].value.iloc[0] / 4
     tcs_ai1 = ai[(ai.company == "TCS") & (ai.quarter_end == "2026-09-30")].value.iloc[0] / 4
     inf0 = ai[(ai.company == "Infosys") & (ai.quarter_end == "2025-12-31")].value.iloc[0] / 100
@@ -259,7 +259,7 @@ def main() -> None:
 
     # ------------------------------------------------------------- Scenarios
     s = wb.create_sheet("Scenarios")
-    s["A1"] = "2027-2030 scenarios for the eight firms (USD m): AI growth vs core-services deflation"
+    s["A1"] = "2027-2030 scenarios for the eight firms (USD m): AI growth vs traditional-services deflation"
     s["A1"].font = TITLE
     s["A2"] = "Selected scenario:"
     s["A2"].font = BOLD
@@ -270,20 +270,20 @@ def main() -> None:
     header(s, 4, ["Lever", "Scenario"] + [str(y) for y in YEARS])
     r = 5
     lever_rows = {}
-    for lever in ["ai_growth", "core_growth"]:
+    for lever in ["ai_growth", "non_ai_growth"]:
         for sc in ["Bear", "Base", "Bull"]:
-            s.cell(r, 1, "AI revenue growth" if lever == "ai_growth" else "Core (non-AI) growth")
+            s.cell(r, 1, "AI services revenue growth" if lever == "ai_growth" else "Traditional services (non-AI) growth")
             s.cell(r, 2, sc)
             for j, v in enumerate(SCENARIOS[sc][lever]):
                 setf(s.cell(r, 3 + j), v, BLUE, PCT, KEY)
             lever_rows[(lever, sc)] = r
             r += 1
     s.cell(r + 1, 1, "Starting point (CY Q3 2026 run-rate)").font = BOLD
-    s.cell(r + 2, 1, "AI revenue")
+    s.cell(r + 2, 1, "AI services revenue")
     setf(s.cell(r + 2, 3), f"=AI_Pool!H{PT}", GREEN, USD)
     s.cell(r + 3, 1, "Total revenue")
     setf(s.cell(r + 3, 3), f"=Metrics!B{MT}", GREEN, USD)
-    s.cell(r + 4, 1, "Core revenue")
+    s.cell(r + 4, 1, "Traditional services revenue")
     setf(s.cell(r + 4, 3), f"=C{r + 3}-C{r + 2}", None, USD)
     AI0, CORE0 = r + 2, r + 4
     base = r + 6
@@ -292,7 +292,7 @@ def main() -> None:
     out_rows = {}
     for sc in ["Bear", "Base", "Bull"]:
         ra, rc, rt, rs, rn = rr_, rr_ + 1, rr_ + 2, rr_ + 3, rr_ + 4
-        for row, lab in [(ra, "AI revenue"), (rc, "Core revenue"), (rt, "Total revenue"), (rs, "AI share of total"), (rn, "AI growth needed to hold total flat")]:
+        for row, lab in [(ra, "AI services revenue"), (rc, "Traditional services revenue"), (rt, "Total revenue"), (rs, "AI share of total"), (rn, "AI growth needed to hold total flat")]:
             s.cell(row, 1, sc)
             s.cell(row, 2, lab)
         setf(s.cell(ra, 3), f"=$C${AI0}", None, USD)
@@ -303,8 +303,8 @@ def main() -> None:
                 prev = get_column_letter(2 + j)
                 lv = get_column_letter(2 + j)  # lever column for this year (C..F)
                 setf(s.cell(ra, 3 + j), f"={prev}{ra}*(1+{lv}{lever_rows[('ai_growth', sc)]})", None, USD)
-                setf(s.cell(rc, 3 + j), f"={prev}{rc}*(1+{lv}{lever_rows[('core_growth', sc)]})", None, USD)
-                setf(s.cell(rn, 3 + j), f"=MAX(0,-{lv}{lever_rows[('core_growth', sc)]}*{prev}{rc}/{prev}{ra})", None, PCT)
+                setf(s.cell(rc, 3 + j), f"={prev}{rc}*(1+{lv}{lever_rows[('non_ai_growth', sc)]})", None, USD)
+                setf(s.cell(rn, 3 + j), f"=MAX(0,-{lv}{lever_rows[('non_ai_growth', sc)]}*{prev}{rc}/{prev}{ra})", None, PCT)
             setf(s.cell(rt, 3 + j), f"={col}{ra}+{col}{rc}", BOLD, USD)
             setf(s.cell(rs, 3 + j), f"={col}{ra}/{col}{rt}", None, PCT)
         setf(s.cell(rt, 8), f"=(G{rt}/C{rt})^(1/4)-1", BOLD, PCT)
@@ -373,7 +373,7 @@ def main() -> None:
         ("TCS AI share > 10% (company says '>10% of revenue')", "=AI_Pool!I6>0.1"),
         (f"Project 1 verified events = {N_EV}", f"=SUM(P1_Momentum!B4:B{3 + len(COS)})={N_EV}"),
         ("Bear <= Base <= Bull total revenue in 2030", f"=AND(Scenarios!G{SC_OUT['Bear']}<=Scenarios!G{SC_OUT['Base']},Scenarios!G{SC_OUT['Base']}<=Scenarios!G{SC_OUT['Bull']})"),
-        ("Core shrinks at Infosys and TCS (H2)", "=AND(Core_vs_AI!L4<0,Core_vs_AI!L5<0)"),
+        ("Traditional services shrink at Infosys and TCS (H2)", "=AND(Traditional_vs_AI!L4<0,Traditional_vs_AI!L5<0)"),
     ]
     for i, (lab, f) in enumerate(checks):
         k.cell(4 + i, 1, lab)

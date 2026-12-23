@@ -31,7 +31,7 @@ def main() -> None:
         "sources": q("SELECT * FROM sources"),
     }
     sr, ana = ROOT / "outputs" / "sql_results", ROOT / "outputs" / "analysis"
-    tables["fact_core_vs_ai"] = pd.read_csv(sr / "03_core_vs_ai.csv")
+    tables["fact_non_ai_vs_ai"] = pd.read_csv(sr / "03_non_ai_vs_ai.csv")
     tables["fact_scenarios"] = pd.read_csv(ana / "scenarios.csv")
     tables["market_sizing"] = pd.read_csv(ana / "market_sizing.csv")
     tables["hypotheses"] = pd.read_csv(ana / "hypotheses.csv")

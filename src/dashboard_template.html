@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GenAI Services Market Analytics & Competitive Dashboard</title>
-<meta name="description" content="How big is the GenAI services revenue pool in IT services, who is monetising it, and is AI adding to or eating into core revenue? Eight firms, public filings, graded evidence, 2030 scenarios.">
+<meta name="description" content="How big is the GenAI services revenue pool in IT services, who is monetising it, and is AI adding to or eating into traditional services revenue? Eight firms, public filings, graded evidence, 2030 scenarios.">
 <meta name="author" content="Utkarsh Saxena">
 <meta name="theme-color" content="#1f3a68">
 <link rel="canonical" href="https://lokpriye96.github.io/genai-services-market-analytics/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Utkarsh Saxena · Portfolio">
-<meta property="og:title" content="GenAI in IT services: a $16 bn business that is replacing core revenue">
-<meta property="og:description" content="Market analytics & competitive dashboard: AI revenue pool, AI vs core revenue, share, growth, positioning and 2030 scenarios for 8 IT services leaders. Public data, graded evidence.">
+<meta property="og:title" content="AI services in IT: a $16 bn business, replacing traditional services revenue at TCS and Infosys">
+<meta property="og:description" content="Market analytics & competitive dashboard: AI services revenue pool, AI vs traditional services revenue, share, growth, positioning and 2030 scenarios for 8 IT services leaders. Public data, graded evidence.">
 <meta property="og:url" content="https://lokpriye96.github.io/genai-services-market-analytics/">
 <meta property="og:image" content="https://lokpriye96.github.io/genai-services-market-analytics/social-card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI is a $16 bn business for eight IT services leaders, but at TCS and Infosys it is replacing core revenue">
+<meta property="og:image:alt" content="AI services are a $16 bn business for eight IT services leaders. At TCS and Infosys they are replacing traditional services revenue.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GenAI in IT services: a $16 bn business that is replacing core revenue">
+<meta name="twitter:title" content="AI services in IT: a $16 bn business, replacing traditional services revenue at TCS and Infosys">
 <meta name="twitter:image" content="https://lokpriye96.github.io/genai-services-market-analytics/social-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a68'/%3E%3Crect x='14' y='34' width='8' height='16' rx='2' fill='%23ffffff'/%3E%3Crect x='28' y='24' width='8' height='26' rx='2' fill='%23ffffff'/%3E%3Crect x='42' y='14' width='8' height='36' rx='2' fill='%236fb1ff'/%3E%3C/svg%3E">
 <style>
@@ -33,11 +33,12 @@
 header h1{font-size:clamp(22px,2.6vw,30px);margin:0 0 6px;letter-spacing:-.01em}
 .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);margin-bottom:8px}
 .question{font-size:16px;color:var(--text-secondary);margin:0 0 4px;text-wrap:pretty}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:12px 0 4px}.terms div{border:1px solid var(--border);border-top:3px solid var(--tc);border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.5;color:var(--text-secondary);background:var(--surface-1)}.terms b{display:block;color:var(--text-primary);font-size:13px;margin-bottom:2px}
 .meta{font-size:12px;color:var(--muted);margin-top:8px}.meta a{color:inherit}
 .theme-btn{float:right;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:22px 0 18px}@media (max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
-.tile .lab{font-size:12px;color:var(--text-secondary);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile .val{font-size:25px;font-weight:650;margin:4px 0 2px;letter-spacing:-.01em}.tile .sub{font-size:12px;color:var(--muted);line-height:1.45}
+.tile .lab{font-size:12px;color:var(--text-secondary);line-height:1.4;min-height:2.8em}  /* titles wrap to two lines rather than being cut; every tile reserves two lines so the numbers line up */.tile .val{font-size:25px;font-weight:650;margin:4px 0 2px;letter-spacing:-.01em}.tile .sub{font-size:12px;color:var(--muted);line-height:1.45}
 .filters{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:18px;position:sticky;top:0;z-index:5}
 .filters .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.filters .gl{font-size:12px;color:var(--text-secondary);margin-right:4px}
 .pill{border:1px solid var(--border);background:transparent;color:var(--text-primary);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
@@ -213,16 +214,21 @@ svg text.halo{paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke
     <div class="eyebrow">Portfolio project 2 of 2 · Market analytics &amp; competitive dashboard · GenAI in IT services</div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark / light</button>
   </div>
-  <h1>AI is now a $16 bn business for eight IT services leaders, but at TCS and Infosys it is replacing core revenue, not adding to it</h1>
-  <p class="question"><b>Business question:</b> How big is the GenAI services revenue pool, who is actually monetising it, and is AI growing IT services firms or eating into their core business?</p>
+  <h1>AI services are now a $16 bn business for eight IT services leaders, but at TCS and Infosys they are replacing traditional services revenue, not adding to it</h1>
+  <p class="question"><b>Business question:</b> How big is the GenAI services revenue pool, who is actually monetising it, and is AI growing IT services firms or eating into their traditional services business?</p>
   <p class="badges"><span>8 firms</span><span>Calendar Q3 2026</span><span>Public filings</span><span>Every AI figure graded A / B / C</span><span>Hover for detail · click to drill down</span></p>
+  <div class="terms" aria-label="Key terms">
+    <div style="--tc:var(--c2)"><b>AI services revenue</b>Revenue from AI work clients pay for: AI strategy, building and integrating AI solutions, AI-led managed services. It excludes productivity gains from firms using AI internally.</div>
+    <div style="--tc:var(--muted)"><b>Traditional services revenue</b>Everything else a firm earns: total revenue minus AI services revenue. Productivity gains from AI show up here, mostly as lower prices or better margins.</div>
+    <div style="--tc:var(--c1)"><b>Run-rate and grades</b>Run-rate = latest quarter × 4, in USD. Firms define AI differently, so every AI figure is graded A (reported), B (derived from a company figure) or C (estimated, with a range).</div>
+  </div>
 </header>
 
 <nav class="tabs" role="tablist" aria-label="Dashboard sections">
   <button role="tab" data-tab="overview">Overview</button>
   <button role="tab" data-tab="market">Market &amp; share</button>
   <button role="tab" data-tab="monetise">Who monetises AI</button>
-  <button role="tab" data-tab="core">AI vs core</button>
+  <button role="tab" data-tab="trad">AI vs traditional</button>
   <button role="tab" data-tab="position">Positioning</button>
   <button role="tab" data-tab="scenarios">2030 scenarios</button>
   <button role="tab" data-tab="hyp">Hypotheses</button>
@@ -250,16 +256,16 @@ svg text.halo{paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke
       <p class="takeaway" id="tkMix8"></p>
       <div class="legend" id="lgMix8"></div>
       <div id="cMix8"></div>
-      <div class="foot">Top bar: share of the eight firms' revenue. Bottom bar: share of their AI revenue (selected estimate). Hover any segment.</div>
+      <div class="foot">Top bar: share of the eight firms' revenue. Bottom bar: share of their AI services revenue (selected estimate). Hover any segment.</div>
     </div>
     <div class="card" style="--acc:var(--c2)">
-      <div class="tools"><button class="linkbtn" data-goto="core">Details →</button></div>
+      <div class="tools"><button class="linkbtn" data-goto="trad">Details →</button></div>
       <h2>Where the revenue went: <span class="bname"></span></h2>
       <p class="takeaway tk-bridge"></p>
       <div class="pills bpills"></div>
       <div class="legend" id="lgBridgeO"></div>
       <div id="cBridgeO"></div>
-      <div class="foot">Quarterly revenue, USD m. Start → change in core (non-AI) → change in AI → end. Axis starts above zero to show the changes.</div>
+      <div class="foot">Quarterly revenue, USD m. Start → change in traditional services (non-AI) → change in AI → end. Axis starts above zero to show the changes.</div>
     </div>
     <div class="card wide" style="--acc:var(--c3)">
       <h2>What it means</h2>
@@ -300,7 +306,7 @@ svg text.halo{paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke
   <div class="grid">
     <div class="card">
       <div class="tools"><button class="linkbtn" data-table="tPool">Table</button></div>
-      <h2>AI revenue run-rate by firm</h2>
+      <h2>AI services revenue run-rate by firm</h2>
       <p class="takeaway" id="tkPool"></p>
       <div class="legend" id="lgPool"></div>
       <div id="cPool"></div>
@@ -316,7 +322,7 @@ svg text.halo{paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke
     </div>
     <div class="card">
       <div class="tools"><button class="linkbtn" data-table="tTs">Table</button></div>
-      <h2>Disclosed AI revenue over time</h2>
+      <h2>Disclosed AI services revenue over time</h2>
       <p class="takeaway" id="tkTs"></p>
       <div class="legend" id="lgTs"></div>
       <div id="cTs"></div>
@@ -333,8 +339,8 @@ svg text.halo{paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke
   </div>
 </section>
 
-<!-- ============ CORE ============ -->
-<section class="panel" id="p-core" style="--acc:var(--c2)" role="tabpanel" hidden>
+<!-- ============ NONAI ============ -->
+<section class="panel" id="p-trad" style="--acc:var(--c2)" role="tabpanel" hidden>
   <div class="grid">
     <div class="card">
       <h2>Where the revenue went: <span class="bname"></span></h2>
@@ -352,13 +358,13 @@ svg text.halo{paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke
       <div class="foot">Start and end of each firm's measurement window. Only firms with company-based AI figures.</div>
     </div>
     <div class="card wide">
-      <div class="tools"><button class="linkbtn" data-table="tCore">Table</button></div>
-      <h2>Core (non-AI) revenue growth, annualised</h2>
-      <p class="takeaway" id="tkCore"></p>
-      <div class="legend" id="lgCore"></div>
+      <div class="tools"><button class="linkbtn" data-table="tTrad">Table</button></div>
+      <h2>Traditional services (non-AI) revenue growth, annualised</h2>
+      <p class="takeaway" id="tkTrad"></p>
+      <div class="legend" id="lgTrad"></div>
       <div id="cCore"></div>
-      <div class="tableview" id="tCore"></div>
-      <div class="foot">Core = total revenue − AI revenue, two points per firm (TCS, Infosys: Q3 FY26 → Q2 FY27; HCLTech: YoY; Accenture: FY24 → FY25). Some "AI revenue" may be relabelled existing work, so this is an upper bound on cannibalisation.</div>
+      <div class="tableview" id="tTrad"></div>
+      <div class="foot">Traditional services = total revenue − AI services revenue, two points per firm (TCS, Infosys: Q3 FY26 → Q2 FY27; HCLTech: YoY; Accenture: FY24 → FY25). Some "AI services revenue" may be relabelled existing work, so this is an upper bound on cannibalisation.</div>
     </div>
   </div>
 </section>
@@ -367,7 +373,7 @@ svg text.halo{paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke
 <section class="panel" id="p-position" style="--acc:var(--c3)" role="tabpanel" hidden>
   <div class="grid">
     <div class="card">
-      <h2>More AI revenue ≠ more growth (H3)</h2>
+      <h2>More AI services revenue ≠ more growth (H3)</h2>
       <p class="takeaway" id="tkPos"></p>
       <div id="cPos"></div>
       <div class="foot">x: AI share of revenue (selected estimate). y: revenue growth YoY, constant currency. Bubble area: revenue. Hollow = estimate.</div>
@@ -404,9 +410,9 @@ svg text.halo{paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke
     <div class="simgrid">
       <div class="simctl">
         <div class="grp" id="scFilter"><span class="gl">Start from</span></div>
-        <label class="sl"><span>AI revenue growth a year <b id="vAi"></b></span><input type="range" id="sAi" min="0" max="80" step="1"></label>
-        <label class="sl"><span>Core (non-AI) growth a year <b id="vCore"></b></span><input type="range" id="sCore" min="-6" max="4" step="0.5"></label>
-        <p class="small">Constant rates for 2027–2030, applied to today's $15.8 bn AI and $192 bn core.</p>
+        <label class="sl"><span>AI services revenue growth a year <b id="vAi"></b></span><input type="range" id="sAi" min="0" max="80" step="1"></label>
+        <label class="sl"><span>Traditional services (non-AI) growth a year <b id="vTrad"></b></span><input type="range" id="sTrad" min="-6" max="4" step="0.5"></label>
+        <p class="small">Constant rates for 2027–2030, applied to today's $15.8 bn AI services and $192 bn traditional services.</p>
       </div>
       <div class="simout" id="simOut"></div>
     </div>
@@ -422,11 +428,11 @@ svg text.halo{paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke
       <div class="foot" id="ftScen"></div>
     </div>
     <div class="card">
-      <h2>AI vs core revenue: <span id="scName"></span> (USD bn)</h2>
+      <h2>AI vs traditional services revenue: <span id="scName"></span> (USD bn)</h2>
       <p class="takeaway" id="tkMix"></p>
       <div class="legend" id="lgMix"></div>
       <div id="cMix"></div>
-      <div class="foot">Stacked: AI + core = total. Label = AI growth needed that year just to hold total revenue flat.</div>
+      <div class="foot">Stacked: AI services + traditional services = total. Label = AI growth needed that year just to hold total revenue flat.</div>
     </div>
   </div>
 </section>
@@ -458,9 +464,9 @@ svg text.halo{paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke
     <div class="card">
       <h2>Limitations</h2>
       <ul class="facts">
-        <li><b>No common definition of "AI revenue".</b> TCS reports "AI services", Infosys an "AI-first" share, HCLTech "advanced AI" (incl. data work), Accenture "advanced AI" (excl. data and classical AI).</li>
-        <li><b>Relabelling risk.</b> Some AI growth may be existing work reclassified, so the core-shrinking result is an upper bound.</li>
-        <li><b>Estimates.</b> Cognizant, Wipro and Tech Mahindra disclose no AI revenue; Capgemini gives only a share of bookings; Accenture's last quarterly AI figure is Q1 FY26.</li>
+        <li><b>No common definition of "AI services revenue".</b> TCS reports "AI services", Infosys an "AI-first" share, HCLTech "advanced AI" (incl. data work), Accenture "advanced AI" (excl. data and classical AI).</li>
+        <li><b>Relabelling risk.</b> Some AI growth may be existing work reclassified, so the traditional-services decline is an upper bound.</li>
+        <li><b>Estimates.</b> Cognizant, Wipro and Tech Mahindra disclose no AI services revenue; Capgemini gives only a share of bookings; Accenture's last quarterly AI figure is Q1 FY26.</li>
         <li><b>Run-rate basis.</b> Quarter × 4 ignores seasonality.</li>
         <li><b>Currency and M&amp;A.</b> Capgemini at one EUR/USD rate; its growth and headcount include WNS.</li>
         <li><b>Small sample.</b> Correlations use 8 firms (4 disclosers): directional, not proof.</li>
@@ -477,7 +483,7 @@ svg text.halo{paint-order:stroke;stroke:var(--surface-1);stroke-width:4px;stroke
   <p class="lead">One question followed from what firms announce to what shows up as revenue.</p>
   <div class="steps">
     <a class="step" href="https://lokpriye96.github.io/ai-ci-tracker/" target="_blank" rel="noopener"><span class="k">Project 1 · CI Tracker</span><b>What firms announce</b><span>Verified GenAI moves by the same eight firms, each linked to its source.</span><span class="go">Open dashboard ↗</span></a>
-    <div class="step here"><span class="k">Project 2 · Market Analytics</span><b>What shows up as revenue</b><span>Sizing, AI revenue pool, AI vs core split, positioning and 2030 scenarios.</span><span class="go" style="color:var(--text-secondary)">You are here</span></div>
+    <div class="step here"><span class="k">Project 2 · Market Analytics</span><b>What shows up as revenue</b><span>Sizing, AI services revenue pool, AI vs traditional services split, positioning and 2030 scenarios.</span><span class="go" style="color:var(--text-secondary)">You are here</span></div>
   </div>
 </div>
 <div class="foot-meta">
@@ -518,7 +524,7 @@ function rbar(svg,x,y,w,hgt,fill,attrs={}){ // horizontal bar rounded at the dat
 
 const MS = Object.fromEntries(D.market_share.map(r=>[r.company,r]));
 const POOL = Object.fromEntries(D.ai_pool.map(r=>[r.company,r]));
-const CORE = Object.fromEntries(D.core_vs_ai.map(r=>[r.company,r]));
+const NONAI = Object.fromEntries(D.non_ai_vs_ai.map(r=>[r.company,r]));
 const PROD = Object.fromEntries(D.productivity.map(r=>[r.company,r]));
 const MOM = Object.fromEntries(D.momentum.map(r=>[r.company,r]));
 const ST = D.stats, SN = D.sizing_notes;
@@ -572,18 +578,18 @@ function renderTs(){
   cos.forEach(c=>{const pts=T.filter(r=>r.company===c).sort((a,b)=>a.quarter_end<b.quarter_end?-1:1);let d="";
     pts.forEach((p,i)=>{d+=(i?"L":"M")+x(new Date(p.quarter_end).getTime()).toFixed(1)+","+y(p.ai_annualised_usd_m/1000).toFixed(1);});
     el("path",{d,fill:"none",stroke:COL[c],"stroke-width":2,"stroke-linejoin":"round","data-co":c},f.svg);
-    pts.forEach(p=>{const cx=x(new Date(p.quarter_end).getTime()),cy=y(p.ai_annualised_usd_m/1000);el("circle",{"data-co":c,cx,cy,r:4,fill:COL[c],stroke:"var(--surface-1)","stroke-width":2},f.svg);const hit=el("circle",{cx,cy,r:12,class:"hit"},f.svg);bindTip(hit,c+" · "+p.period_label,[{k:"Annualised AI revenue",v:"$"+f2(p.ai_annualised_usd_m/1000)+" bn",c:COL[c]},{k:"As reported",v:p.value+" "+p.unit},{k:"Grade",v:p.evidence_grade}]);});
+    pts.forEach(p=>{const cx=x(new Date(p.quarter_end).getTime()),cy=y(p.ai_annualised_usd_m/1000);el("circle",{"data-co":c,cx,cy,r:4,fill:COL[c],stroke:"var(--surface-1)","stroke-width":2},f.svg);const hit=el("circle",{cx,cy,r:12,class:"hit"},f.svg);bindTip(hit,c+" · "+p.period_label,[{k:"Annualised AI services revenue",v:"$"+f2(p.ai_annualised_usd_m/1000)+" bn",c:COL[c]},{k:"As reported",v:p.value+" "+p.unit},{k:"Grade",v:p.evidence_grade}]);});
     const l=pts[pts.length-1];labs.push({y:y(l.ai_annualised_usd_m/1000),x:x(new Date(l.quarter_end).getTime()),t:c+" $"+f1(l.ai_annualised_usd_m/1000)});});
   labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<13)labs[i].y=labs[i-1].y+13;
   labs.forEach(l=>{const t=el("text",{x:l.x+8,y:l.y+4,class:"lbl"},f.svg);t.textContent=l.t;});
   legend("lgTs",cos.map(c=>({k:c,c:COL[c]})));
-  document.getElementById("tkTs").textContent="TCS went from $1.8 bn to $3.1 bn annualised in three quarters (+72%); Infosys's AI share nearly doubled (5.5% → 10.5%); HCLTech +78% YoY. Accenture tripled AI revenue in FY25 but stopped quarterly disclosure after Q1 FY26.";
+  document.getElementById("tkTs").textContent="TCS went from $1.8 bn to $3.1 bn annualised in three quarters (+72%); Infosys's AI share nearly doubled (5.5% → 10.5%); HCLTech +78% YoY. Accenture tripled AI services revenue in FY25 but stopped quarterly disclosure after Q1 FY26.";
   table("tTs",["Company","Period","Metric","As reported","Annualised $bn","Grade"],D.ai_timeseries.map(r=>[r.company,r.period_label,r.metric,r.value+" "+r.unit,r.ai_annualised_usd_m==null?"–":f2(r.ai_annualised_usd_m/1000),r.evidence_grade]),[3,4]);
 }
-function renderCore(){
-  const rows=["Infosys","TCS","HCLTech","Accenture"].map(c=>CORE[c]);
-  const ser=[{k:"Total revenue growth",f:"total_growth_annualised_pct",c:"var(--muted)"},{k:"Core (non-AI) growth",f:"core_growth_annualised_pct",c:"var(--neg)"}];
-  legend("lgCore",[{k:"Total revenue growth",c:"var(--muted)"},{k:"Core (non-AI) growth: shrinking",c:"var(--neg)"},{k:"Core (non-AI) growth: growing",c:"var(--pos)"}],true);
+function renderTrad(){
+  const rows=["Infosys","TCS","HCLTech","Accenture"].map(c=>NONAI[c]);
+  const ser=[{k:"Total revenue growth",f:"total_growth_annualised_pct",c:"var(--muted)"},{k:"Traditional services (non-AI) growth",f:"non_ai_growth_annualised_pct",c:"var(--neg)"}];
+  legend("lgTrad",[{k:"Total revenue growth",c:"var(--muted)"},{k:"Traditional services (non-AI) growth: shrinking",c:"var(--neg)"},{k:"Traditional services (non-AI) growth: growing",c:"var(--pos)"}],true);
   const f=frame("cCore",1180,isMob()?262:250,{t:22,r:20,b:(document.querySelector(".wrap").clientWidth<1000)?42:30,l:40});const yt=niceTicks(-7,8,5),y0=yt[0],y1=yt[yt.length-1];const y=v=>f.m.t+f.ih-(v-y0)/(y1-y0)*f.ih;
   yt.forEach(t=>{el("line",{x1:f.m.l,x2:f.W-f.m.r,y1:y(t),y2:y(t),stroke:"var(--grid)"},f.svg);const tx=el("text",{x:f.m.l-6,y:y(t)+3.5,"text-anchor":"end"},f.svg);tx.textContent=t+"%";});
   const gw=f.iw/rows.length,bw=Math.min(48,gw/2.8),MOB=f.W<600;
@@ -591,12 +597,12 @@ function renderCore(){
     ser.forEach((s,j)=>{const v=r[s.f],x0=cx+(j-1)*(bw+6)+3,top=Math.min(y(v),y(0)),hg=Math.max(1,Math.abs(y(v)-y(0)));
       const col=j===1?(v<0?"var(--neg)":"var(--pos)"):s.c;el("rect",{x:x0,y:top,width:bw,height:hg,rx:3,fill:col,class:"mark","data-co":r.company},f.svg);
       const t=el("text",{x:x0+bw/2,y:v>=0?y(v)-5:y(v)+13,"text-anchor":"middle",class:"lbl"},f.svg);t.textContent=pct(v);
-      const hit=el("rect",{x:x0-2,y:f.m.t,width:bw+4,height:f.ih,class:"hit"},f.svg);bindTip(hit,r.company+" · "+r.window,[{k:s.k,v:pct(v),c:col},{k:"AI growth p.a.",v:pct(r.ai_growth_annualised_pct)},{k:"AI share",v:f1(r.ai_share_start_pct)+"% → "+f1(r.ai_share_end_pct)+"%"},{k:"Core revenue",v:"$"+f0(r.core_start_usd_m)+" → $"+f0(r.core_end_usd_m)+" m"}]);});
+      const hit=el("rect",{x:x0-2,y:f.m.t,width:bw+4,height:f.ih,class:"hit"},f.svg);bindTip(hit,r.company+" · "+r.window,[{k:s.k,v:pct(v),c:col},{k:"AI growth p.a.",v:pct(r.ai_growth_annualised_pct)},{k:"AI share",v:f1(r.ai_share_start_pct)+"% → "+f1(r.ai_share_end_pct)+"%"},{k:"Traditional services revenue",v:"$"+f0(r.non_ai_start_usd_m)+" → $"+f0(r.non_ai_end_usd_m)+" m"}]);});
     const lt=el("text",{x:cx,y:f.H-f.m.b+15,"text-anchor":"middle",class:"lbl"},f.svg);lt.textContent=r.company;
     const st=el("text",{x:cx,y:f.H-((f.W<1000)?6:2),"text-anchor":"middle"},f.svg);st.textContent=(f.W<1000)?("AI "+(r.ai_growth_annualised_pct>0?"+":"")+Math.round(r.ai_growth_annualised_pct)+"%/yr"):(r.window+" · AI "+pct(r.ai_growth_annualised_pct)+" p.a.");});
   el("line",{x1:f.m.l,x2:f.W-f.m.r,y1:y(0),y2:y(0),stroke:"var(--axis)"},f.svg);
-  document.getElementById("tkCore").textContent=`Strip AI out and the core business is shrinking at Infosys (${pct(CORE.Infosys.core_growth_annualised_pct)}/yr), TCS (${pct(CORE.TCS.core_growth_annualised_pct)}/yr) and HCLTech (${pct(CORE.HCLTech.core_growth_annualised_pct)}/yr), even as AI grows 78–140% a year. At TCS and Infosys AI is replacing revenue, not adding to it — the "AI deflation" analysts describe (Kotak: 3–3.5%/yr). Accenture's core still grew ${pct(CORE.Accenture.core_growth_annualised_pct)} in FY25.`;
-  table("tCore",["Company","Window","Revenue start→end $m","AI start→end $m","Core start→end $m","Total p.a.","AI p.a.","Core p.a."],rows.map(r=>[r.company,r.window,f0(r.revenue_start_usd_m)+" → "+f0(r.revenue_end_usd_m),f0(r.ai_start_usd_m)+" → "+f0(r.ai_end_usd_m),f0(r.core_start_usd_m)+" → "+f0(r.core_end_usd_m),pct(r.total_growth_annualised_pct),pct(r.ai_growth_annualised_pct),pct(r.core_growth_annualised_pct)]),[5,6,7]);
+  document.getElementById("tkTrad").textContent=`Strip AI out and the traditional services business is shrinking at Infosys (${pct(NONAI.Infosys.non_ai_growth_annualised_pct)}/yr), TCS (${pct(NONAI.TCS.non_ai_growth_annualised_pct)}/yr) and HCLTech (${pct(NONAI.HCLTech.non_ai_growth_annualised_pct)}/yr), even as AI grows 78–140% a year. At TCS and Infosys AI is replacing revenue, not adding to it — the "AI deflation" analysts describe (Kotak: 3–3.5%/yr). Accenture's traditional services still grew ${pct(NONAI.Accenture.non_ai_growth_annualised_pct)} in FY25.`;
+  table("tTrad",["Company","Window","Revenue start→end $m","AI start→end $m","Traditional start→end $m","Total p.a.","AI p.a.","Traditional p.a."],rows.map(r=>[r.company,r.window,f0(r.revenue_start_usd_m)+" → "+f0(r.revenue_end_usd_m),f0(r.ai_start_usd_m)+" → "+f0(r.ai_end_usd_m),f0(r.non_ai_start_usd_m)+" → "+f0(r.non_ai_end_usd_m),pct(r.total_growth_annualised_pct),pct(r.ai_growth_annualised_pct),pct(r.non_ai_growth_annualised_pct)]),[5,6,7]);
 }
 function scatter(id,pts,xopt,yopt){
   const f=frame(id,560,300,{t:16,r:24,b:36,l:44});const xt=niceTicks(xopt.min,xopt.max,xopt.n||6),yt=niceTicks(yopt.min,yopt.max,5);
@@ -632,18 +638,18 @@ function renderProd(){
 function renderMix(){
   document.getElementById("scName").textContent=state.scen;
   const pts=D.scenarios.filter(r=>r.scenario===state.scen);
-  legend("lgMix",[{k:"Core (non-AI)",c:"var(--muted)"},{k:"AI",c:SCOL[state.scen]}],true);
+  legend("lgMix",[{k:"Traditional services (non-AI)",c:"var(--muted)"},{k:"AI",c:SCOL[state.scen]}],true);
   const f=frame("cMix",560,270,{t:26,r:10,b:26,l:46});const yt=niceTicks(0,280,4),y=v=>f.m.t+f.ih-v/yt[yt.length-1]*f.ih;
   yt.forEach(t=>{el("line",{x1:f.m.l,x2:f.W-f.m.r,y1:y(t),y2:y(t),stroke:"var(--grid)"},f.svg);const tx=el("text",{x:f.m.l-6,y:y(t)+3.5,"text-anchor":"end"},f.svg);tx.textContent="$"+t;});
   const bw=f.iw/pts.length;
   pts.forEach((p,i)=>{const x0=f.m.l+i*bw+bw*0.2,w=bw*0.6;
-    el("rect",{x:x0,y:y(p.core_usd_bn),width:w,height:y(0)-y(p.core_usd_bn),fill:"var(--muted)",class:"mark"},f.svg);
-    el("rect",{x:x0,y:y(p.total_usd_bn),width:w,height:Math.max(0,y(p.core_usd_bn)-y(p.total_usd_bn)-2),rx:3,fill:SCOL[state.scen],class:"mark"},f.svg);
-    const t=el("text",{x:x0+w/2,y:y(p.total_usd_bn)-6,"text-anchor":"middle",class:"lbl"},f.svg);const g=p.ai_growth_needed_for_flat_total_pct;t.textContent=g==null?"start":(g<=0.05?(isMob()?"core ↑":"core growing"):((isMob()?"+":"AI +")+f1(g)+"%"));
+    el("rect",{x:x0,y:y(p.non_ai_usd_bn),width:w,height:y(0)-y(p.non_ai_usd_bn),fill:"var(--muted)",class:"mark"},f.svg);
+    el("rect",{x:x0,y:y(p.total_usd_bn),width:w,height:Math.max(0,y(p.non_ai_usd_bn)-y(p.total_usd_bn)-2),rx:3,fill:SCOL[state.scen],class:"mark"},f.svg);
+    const t=el("text",{x:x0+w/2,y:y(p.total_usd_bn)-6,"text-anchor":"middle",class:"lbl"},f.svg);const g=p.ai_growth_needed_for_flat_total_pct;t.textContent=g==null?"start":(g<=0.05?(isMob()?"none":"none needed"):((isMob()?"+":"AI +")+f1(g)+"%"));
     const tx=el("text",{x:x0+w/2,y:f.H-f.m.b+15,"text-anchor":"middle"},f.svg);tx.textContent=p.year;
-    const hit=el("rect",{x:x0,y:f.m.t,width:w,height:f.ih,class:"hit"},f.svg);bindTip(hit,state.scen+" · "+p.year,[{k:"AI",v:"$"+f1(p.ai_usd_bn)+" bn",c:SCOL[state.scen]},{k:"Core",v:"$"+f1(p.core_usd_bn)+" bn",c:"var(--muted)"},{k:"AI share",v:f1(p.ai_share_pct)+"%"}]);});
+    const hit=el("rect",{x:x0,y:f.m.t,width:w,height:f.ih,class:"hit"},f.svg);bindTip(hit,state.scen+" · "+p.year,[{k:"AI",v:"$"+f1(p.ai_usd_bn)+" bn",c:SCOL[state.scen]},{k:"Traditional services",v:"$"+f1(p.non_ai_usd_bn)+" bn",c:"var(--muted)"},{k:"AI share",v:f1(p.ai_share_pct)+"%"}]);});
   const p30=pts[pts.length-1];
-  document.getElementById("tkMix").textContent=`AI grows from $${f1(pts[0].ai_usd_bn)} bn to $${f1(p30.ai_usd_bn)} bn by 2030 while core moves from $${f0(pts[0].core_usd_bn)} bn to $${f0(p30.core_usd_bn)} bn. With a large shrinking core, AI must grow ~${f1(p30.ai_growth_needed_for_flat_total_pct||0)}% a year just to stand still.`;
+  document.getElementById("tkMix").textContent=`AI grows from $${f1(pts[0].ai_usd_bn)} bn to $${f1(p30.ai_usd_bn)} bn by 2030 while traditional services move from $${f0(pts[0].non_ai_usd_bn)} bn to $${f0(p30.non_ai_usd_bn)} bn. With large, shrinking traditional services, AI must grow ~${f1(p30.ai_growth_needed_for_flat_total_pct||0)}% a year just to stand still.`;
 }
 function renderAssum(){table("tAssum",["Company","Grade","Method","Rationale"],D.ai_assumptions.map(r=>[r.company,r.evidence_grade,r.method,r.rationale]));}
 function renderSources(){const T=document.getElementById("tSources");T.replaceChildren();const ul=h("ul");D.sources.forEach(s=>{const li=h("li");li.appendChild(document.createTextNode(`[${s.source_id}] ${s.publisher} — ${s.title} (${s.release_date}, ${s.source_type}). `));li.appendChild(h("a",{href:s.url,target:"_blank",rel:"noopener"},"Link"));ul.appendChild(li);});T.appendChild(ul);}
@@ -659,7 +665,7 @@ function alignRows(){document.querySelectorAll(".grid").forEach(g=>{const cs=[..
 state.bfirm="TCS";state.tab="overview";state.sim=null;
 const LEV=D.scenario_levers, CAL=D.scenario_calibration;
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-const simDefault=s=>({ai:Math.round(avg(LEV[s].ai_growth)*100),core:Math.round(avg(LEV[s].core_growth)*200)/2});
+const simDefault=s=>({ai:Math.round(avg(LEV[s].ai_growth)*100),trad:Math.round(avg(LEV[s].non_ai_growth)*200)/2});
 const shareOf=c=>MS[c].revenue_runrate_usd_bn/revTot;
 const idxOf=c=>(aiOf(c)/poolTot())/shareOf(c);
 const wrapW=()=>document.querySelector(".wrap").clientWidth;
@@ -689,9 +695,9 @@ function renderFilters(){
 function renderKpis(){
   const pt=poolTot(), s30=D.scenarios.find(r=>r.scenario===state.scen&&r.year===2030);
   const tiles=[
-    {lab:"AI revenue run-rate ("+state.case+")",val:"$"+pt.toFixed(1)+" bn",sub:"Range $"+f1(POOL.TCS.pool_low_usd_bn)+"–"+f1(POOL.TCS.pool_high_usd_bn)+" bn · "+f0(POOL.TCS.pool_pct_company_based)+"% company-based",go:"monetise",ac:"--c1",ic:"$"},
+    {lab:"AI services revenue run\u2011rate ("+state.case+")",val:"$"+pt.toFixed(1)+" bn",sub:"Range $"+f1(POOL.TCS.pool_low_usd_bn)+"–"+f1(POOL.TCS.pool_high_usd_bn)+" bn · "+f0(POOL.TCS.pool_pct_company_based)+"% company-based",go:"monetise",ac:"--c1",ic:"$"},
     {lab:"AI share of revenue",val:(pt/revTot*100).toFixed(1)+"%",sub:"TCS 10.1% · Infosys 10.5% (disclosed)",go:"monetise",ac:"--c7",ic:"%"},
-    {lab:"Infosys core growth p.a.",val:pct(CORE.Infosys.core_growth_annualised_pct),sub:"TCS "+pct(CORE.TCS.core_growth_annualised_pct)+" · Accenture "+pct(CORE.Accenture.core_growth_annualised_pct),go:"core",neg:1,ac:"--c2",ic:"↓"},
+    {lab:"Infosys traditional services growth",val:pct(NONAI.Infosys.non_ai_growth_annualised_pct),sub:"TCS "+pct(NONAI.TCS.non_ai_growth_annualised_pct)+" · Accenture "+pct(NONAI.Accenture.non_ai_growth_annualised_pct),go:"trad",neg:1,ac:"--c2",ic:"↓"},
     {lab:"Eight-firm growth (YoY)",val:pct(ST.eight_firm_yoy_usd_pct),sub:"Market "+pct(ST.gartner_it_services_growth_2026_pct)+": losing share",go:"market",ac:"--c3",ic:"↗"},
     {lab:"Gartner AI services 2026",val:"$"+f0(D.sizing[0].value_usd_bn)+" bn",sub:SN.gartner_to_vendor_labelled_ratio+"× what vendors label AI",go:"market",ac:"--c5",ic:"◎"},
     {lab:"2030 revenue ("+state.scen+")",val:"$"+f0(s30.total_usd_bn)+" bn",sub:"CAGR "+pct(s30.cagr_2026_2030_pct)+" · AI "+f0(s30.ai_share_pct)+"% of total",go:"scenarios",ac:"--c4",ic:"→"},
@@ -707,7 +713,7 @@ function renderFlow(){
     {v:"$"+(IT/1000).toFixed(2)+" tn",l:"IT services spend 2026",s:"Gartner, all vendors",w:1,c:"var(--muted)"},
     {v:"$"+f0(G)+" bn",l:"\"AI services\" (Gartner)",s:"Includes AI inside ordinary projects",w:G/IT,c:"var(--c7)",r:Math.round(G/IT*100)+"%"},
     {v:"$"+f0(V)+" bn",l:"Labelled AI by vendors",s:"Scaled up from the eight firms",w:V/IT,c:"var(--c1)",r:Math.round(V/G*100)+"%"},
-    {v:"$"+f1(E)+" bn",l:"Eight firms' AI revenue",s:f1(E/revTot*100)+"% of their $"+f0(revTot)+" bn revenue",w:E/IT,c:"var(--c2)",r:Math.round(E/V*100)+"%"},
+    {v:"$"+f1(E)+" bn",l:"Eight firms' AI services revenue",s:f1(E/revTot*100)+"% of their $"+f0(revTot)+" bn revenue",w:E/IT,c:"var(--c2)",r:Math.round(E/V*100)+"%"},
   ];
   const F=document.getElementById("flow");F.replaceChildren();
   steps.forEach((st,i)=>{const d=h("div",{class:"fstep"});if(st.r){const r=h("span",{class:"fratio",title:"Share of the previous step"},st.r);d.appendChild(r);}
@@ -728,7 +734,7 @@ function renderMix8(){
     el("path",{d:`M${X(a0)+1},${y1+bh}L${X(a1)-1},${y1+bh}L${X(b1)-1},${y2}L${X(b0)+1},${y2}Z`,fill:COL[c],"fill-opacity":.16,"data-co":c},f.svg);
     const r1=el("rect",{x:X(a0)+1,y:y1,width:Math.max(1,X(a1)-X(a0)-2),height:bh,rx:3,fill:COL[c],class:"mark","data-co":c},f.svg);
     const r2=el("rect",{x:X(b0)+1,y:y2,width:Math.max(1,X(b1)-X(b0)-2),height:bh,rx:3,fill:COL[c],class:"mark","data-co":c},f.svg);
-    const tips=[{k:"Share of revenue",v:f1(rv[i]*100)+"%",c:COL[c]},{k:"Share of AI revenue",v:f1(av[i]*100)+"%"},{k:"AI share index",v:f2(av[i]/rv[i])},{k:"AI grade",v:POOL[c].evidence_grade}];
+    const tips=[{k:"Share of revenue",v:f1(rv[i]*100)+"%",c:COL[c]},{k:"Share of AI services revenue",v:f1(av[i]*100)+"%"},{k:"AI share index",v:f2(av[i]/rv[i])},{k:"AI grade",v:POOL[c].evidence_grade}];
     bindTip(r1,c,tips);bindTip(r2,c,tips);
     if(X(a1)-X(a0)>30){const t=el("text",{x:(X(a0)+X(a1))/2,y:y1-6,"text-anchor":"middle"},f.svg);t.textContent=Math.round(rv[i]*100)+"%";}
     if(X(b1)-X(b0)>30){const t=el("text",{x:(X(b0)+X(b1))/2,y:y2+bh+14,"text-anchor":"middle"},f.svg);t.textContent=Math.round(av[i]*100)+"%";}
@@ -739,8 +745,8 @@ function renderMix8(){
 
 /* ---------- Revenue bridge (waterfall) ---------- */
 function renderBridge(id,lgId){
-  const r=CORE[state.bfirm], mob=isMob();
-  const dC=r.core_end_usd_m-r.core_start_usd_m, dA=r.ai_end_usd_m-r.ai_start_usd_m;
+  const r=NONAI[state.bfirm], mob=isMob();
+  const dC=r.non_ai_end_usd_m-r.non_ai_start_usd_m, dA=r.ai_end_usd_m-r.ai_start_usd_m;
   const lo=Math.min(r.revenue_start_usd_m,r.revenue_end_usd_m,r.revenue_start_usd_m+dC), hi=Math.max(r.revenue_start_usd_m,r.revenue_end_usd_m,r.revenue_start_usd_m+dC);
   const span=hi-lo||1, yt=niceTicks(lo-span*0.9,hi+span*0.35,4);
   const f=frame(id,560,250,{t:22,r:12,b:38,l:mob?50:58});const y=v=>f.m.t+f.ih-(v-yt[0])/(yt[yt.length-1]-yt[0])*f.ih;
@@ -748,7 +754,7 @@ function renderBridge(id,lgId){
   yt.forEach(t=>{el("line",{x1:f.m.l,x2:f.W-f.m.r,y1:y(t),y2:y(t),stroke:"var(--grid)"},f.svg);const tx=el("text",{x:f.m.l-6,y:y(t)+3.5,"text-anchor":"end"},f.svg);tx.textContent=ft(t);});
   const bars=[
     {k:"Start",s:r.window.split("->")[0].trim(),from:yt[0],to:r.revenue_start_usd_m,c:"var(--muted)",v:r.revenue_start_usd_m,tot:1},
-    {k:"Core (non-AI)",s:"change",from:r.revenue_start_usd_m,to:r.revenue_start_usd_m+dC,c:dC<0?"var(--neg)":"var(--pos)",v:dC},
+    {k:"Traditional services (non-AI)",s:"change",from:r.revenue_start_usd_m,to:r.revenue_start_usd_m+dC,c:dC<0?"var(--neg)":"var(--pos)",v:dC},
     {k:"AI",s:"change",from:r.revenue_start_usd_m+dC,to:r.revenue_end_usd_m,c:"var(--c7)",v:dA},
     {k:"End",s:r.window.split("->")[1].trim(),from:yt[0],to:r.revenue_end_usd_m,c:"var(--text-secondary)",v:r.revenue_end_usd_m,tot:1}];
   const gw=f.iw/4,bw=Math.min(70,gw*0.55);
@@ -756,17 +762,17 @@ function renderBridge(id,lgId){
     const rc=el("rect",{x:x0,y:top,width:bw,height:hg,rx:3,fill:b.c,class:"mark"},f.svg);
     if(i<3){const yn=y(b.to);el("line",{x1:x0+bw,x2:x0+gw,y1:yn,y2:yn,stroke:"var(--axis)","stroke-dasharray":"3 3"},f.svg);}
     const lv=el("text",{x:cx,y:top-6,"text-anchor":"middle",class:"lbl"},f.svg);lv.textContent=b.tot?fm(b.v):((b.v>0?"+":"−")+fm(Math.abs(b.v)));
-    const l1=el("text",{x:cx,y:f.H-f.m.b+15,"text-anchor":"middle",class:"lbl"},f.svg);l1.textContent=mob&&b.k==="Core (non-AI)"?"Core":b.k;
+    const l1=el("text",{x:cx,y:f.H-f.m.b+15,"text-anchor":"middle",class:"lbl"},f.svg);l1.textContent=b.k==="Traditional services (non-AI)"?"Traditional":b.k;
     const l2=el("text",{x:cx,y:f.H-f.m.b+29,"text-anchor":"middle"},f.svg);l2.textContent=b.s;
     bindTip(rc,r.company+" · "+b.k,[{k:b.tot?"Revenue":"Change",v:(b.tot?"":(b.v>0?"+":"−"))+"$"+f0(Math.abs(b.v))+" m",c:b.c},{k:"Window",v:r.window.replace("->","→")},{k:"AI share",v:f1(r.ai_share_start_pct)+"% → "+f1(r.ai_share_end_pct)+"%"}]);});
-  legend(lgId,[{k:"Total revenue",c:"var(--muted)"},{k:"Core change",c:dC<0?"var(--neg)":"var(--pos)"},{k:"AI change",c:"var(--c7)"}],true);
+  legend(lgId,[{k:"Total revenue",c:"var(--muted)"},{k:"Traditional services change",c:dC<0?"var(--neg)":"var(--pos)"},{k:"AI change",c:"var(--c7)"}],true);
 }
 function renderBridges(){
   document.querySelectorAll(".bpills").forEach(P=>{P.replaceChildren();["TCS","Infosys","HCLTech","Accenture"].forEach(c=>{const b=h("button",{class:"pill",type:"button","aria-pressed":state.bfirm===c},c);const i=h("i");i.style.cssText="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle;background:"+COL[c];b.prepend(i);b.addEventListener("click",()=>{state.bfirm=c;renderAll();});P.appendChild(b);});});
   document.querySelectorAll(".bname").forEach(s=>s.textContent=state.bfirm);
-  const r=CORE[state.bfirm], dC=r.core_end_usd_m-r.core_start_usd_m, dA=r.ai_end_usd_m-r.ai_start_usd_m;
-  const txt=dC<0?`${r.company} added $${f0(dA)} m of AI revenue but lost $${f0(-dC)} m of core revenue, so ${dA+dC>=0?"total revenue rose only $"+f0(dA+dC)+" m":"total revenue fell $"+f0(-(dA+dC))+" m"}. Core is shrinking ${pct(r.core_growth_annualised_pct)} a year.`
-    :`${r.company} grew both: core +$${f0(dC)} m and AI +$${f0(dA)} m, so AI added to the business rather than replacing it.`;
+  const r=NONAI[state.bfirm], dC=r.non_ai_end_usd_m-r.non_ai_start_usd_m, dA=r.ai_end_usd_m-r.ai_start_usd_m;
+  const txt=dC<0?`${r.company} added $${f0(dA)} m of AI services revenue but lost $${f0(-dC)} m of traditional services revenue, so ${dA+dC>=0?"total revenue rose only $"+f0(dA+dC)+" m":"total revenue fell $"+f0(-(dA+dC))+" m"}. Traditional services are shrinking ${pct(r.non_ai_growth_annualised_pct)} a year.`
+    :`${r.company} grew both: traditional services +$${f0(dC)} m and AI +$${f0(dA)} m, so AI added to the business rather than replacing it.`;
   document.querySelectorAll(".tk-bridge").forEach(p=>p.textContent=txt);
   renderBridge("cBridgeO","lgBridgeO");renderBridge("cBridge","lgBridge");
 }
@@ -774,9 +780,9 @@ function renderBridges(){
 /* ---------- Overview: implications ---------- */
 function renderImpl(){
   const I=document.getElementById("impl");I.replaceChildren();
-  [{n:"1",c:"var(--neg)",t:"Count AI net of the core",s:`AI is growing 70–140% a year, yet core revenue shrinks at Infosys (${pct(CORE.Infosys.core_growth_annualised_pct)}/yr) and TCS (${pct(CORE.TCS.core_growth_annualised_pct)}/yr).`,go:"core",lk:"See AI vs core"},
+  [{n:"1",c:"var(--neg)",t:"Count AI net of traditional services",s:`AI is growing 70–140% a year, yet traditional services revenue shrinks at Infosys (${pct(NONAI.Infosys.non_ai_growth_annualised_pct)}/yr) and TCS (${pct(NONAI.TCS.non_ai_growth_annualised_pct)}/yr).`,go:"trad",lk:"See AI vs traditional services"},
    {n:"2",c:"var(--c7)",t:"Size the market by definition",s:`"AI services" is $${f0(D.sizing[0].value_usd_bn)} bn or $${f0(SN.implied_vendor_labelled_usd_bn)} bn depending on who counts. Always state the basis.`,go:"market",lk:"See market sizing"},
-   {n:"3",c:"var(--c1)",t:"Track revenue, not press releases",s:`More AI announcements went with slower growth, not faster (ρ ${rho(ST.spearman_p1_events_vs_growth)}). Disclosed AI revenue is the better signal.`,go:"position",lk:"See positioning"}]
+   {n:"3",c:"var(--c1)",t:"Track revenue, not press releases",s:`More AI announcements went with slower growth, not faster (ρ ${rho(ST.spearman_p1_events_vs_growth)}). Disclosed AI services revenue is the better signal.`,go:"position",lk:"See positioning"}]
   .forEach(x=>{const b=h("button",{class:"imp",type:"button"});b.style.setProperty("--icc",x.c);b.dataset.goto=x.go;const ic=h("span",{class:"ic","aria-hidden":"true"},x.n);ic.style.background=x.c;b.appendChild(ic);const d=h("div");d.appendChild(h("b",{},x.t));d.appendChild(h("span",{},x.s));d.appendChild(h("span",{class:"lnk"},x.lk+" →"));b.appendChild(d);I.appendChild(b);});
 }
 
@@ -838,7 +844,7 @@ function renderIndex(){
     const hit=el("rect",{x:f.m.l,y:cy-rh/2,width:f.iw,height:rh,class:"hit"},f.svg);bindTip(hit,r.c+" · grade "+POOL[r.c].evidence_grade,[{k:"AI share index",v:f2(r.v)+"×",c:COL[r.c]},{k:"Share of AI pool",v:f1(aiOf(r.c)/poolTot()*100)+"%"},{k:"Share of revenue",v:f1(shareOf(r.c)*100)+"%"}]);});
   legend("lgIndex",[{k:"Company-based (A/B)",c:"var(--text-secondary)"},{k:"Estimate (C), hollow",c:"var(--text-secondary)",o:.35},{k:"1.0× = AI in line with size",c:"var(--text-primary)"}],true);
   const top=rows.filter(r=>r.v>1.15).map(r=>r.c);
-  document.getElementById("tkIndex").textContent=`${top.join(" and ")} earn ${f2(rows[top.length-1].v)}–${f2(rows[0].v)}× their size-weighted share of AI revenue. Accenture sits close to 1.0; the estimated firms sit below it.`;
+  document.getElementById("tkIndex").textContent=`${top.join(" and ")} earn ${f2(rows[top.length-1].v)}–${f2(rows[0].v)}× their size-weighted share of AI services revenue. Accenture sits close to 1.0; the estimated firms sit below it.`;
 }
 
 /* ---------- Monetise: evidence-grade waffle ---------- */
@@ -849,17 +855,17 @@ function renderGrade(){
   const mob=isMob(), nC=20, nR=5, f=frame("cGrade",560,240,{t:6,r:0,b:0,l:0}), gap=mob?2:3, cw=Math.min(26,Math.floor((f.W-8)/nC)-gap), W=nC*(cw+gap)-gap, ox=(f.W-W)/2;let k=0;
   ["A","B","C"].forEach(g=>{for(let i=0;i<cells[g];i++,k++){const col=Math.floor(k/nR),row=k%nR;
     const rc=el("rect",{x:ox+col*(cw+gap),y:f.m.t+row*(cw+gap),width:cw,height:cw,rx:4,fill:cols[g],"fill-opacity":op[g],class:"mark"},f.svg);
-    bindTip(rc,"Grade "+g,[{k:"AI revenue",v:"$"+f1(G[g])+" bn",c:cols[g]},{k:"Share of pool",v:cells[g]+"%"},{k:"Firms",v:COS.filter(c=>POOL[c].evidence_grade===g).join(", ")}]);}});
+    bindTip(rc,"Grade "+g,[{k:"AI services revenue",v:"$"+f1(G[g])+" bn",c:cols[g]},{k:"Share of pool",v:cells[g]+"%"},{k:"Firms",v:COS.filter(c=>POOL[c].evidence_grade===g).join(", ")}]);}});
   const yb=f.m.t+nR*(cw+gap)+18, cwid=W/3;f.svg.setAttribute("viewBox",`0 0 ${f.W} ${yb+16+3*15}`);
   ["A","B","C"].forEach((g,j)=>{const x0=ox+j*cwid;const t=el("text",{x:x0,y:yb,class:"lbl"},f.svg);t.textContent=g==="A"?"Reported":g==="B"?"Derived":"Estimated";
     COS.filter(c=>POOL[c].evidence_grade===g).sort((a,b)=>aiOf(b)-aiOf(a)).forEach((c,n)=>{const yy=yb+16+n*15;el("circle",{cx:x0+4,cy:yy-4,r:3.5,fill:COL[c],"data-co":c},f.svg);const tt=el("text",{x:x0+12,y:yy,"data-co":c},f.svg);tt.textContent=(mob&&c==="Tech Mahindra"?"Tech M.":c)+" $"+f1(aiOf(c));});});
   legend("lgGrade",[{k:`A, company-reported: ${cells.A}% ($${f1(G.A)} bn)`,c:"var(--c1)"},{k:`B, derived: ${cells.B}% ($${f1(G.B)} bn)`,c:"var(--c1)",o:.5},{k:`C, estimated: ${cells.C}% ($${f1(G.C)} bn)`,c:"var(--muted)",o:.45}],true);
-  document.getElementById("tkGrade").textContent=`${cells.A+cells.B}% of the $${f1(pt)} bn rests on company figures (grades A and B). The ${cells.C}% estimated share is the four firms that publish no AI revenue figure, so treat that slice as a range.`;
+  document.getElementById("tkGrade").textContent=`${cells.A+cells.B}% of the $${f1(pt)} bn rests on company figures (grades A and B). The ${cells.C}% estimated share is the four firms that publish no AI services revenue figure, so treat that slice as a range.`;
 }
 
-/* ---------- Core: AI share then vs now ---------- */
+/* ---------- Traditional vs AI: AI share then vs now ---------- */
 function renderShift(){
-  const mob=isMob(), rows=["Infosys","TCS","HCLTech","Accenture"].map(c=>CORE[c]);
+  const mob=isMob(), rows=["Infosys","TCS","HCLTech","Accenture"].map(c=>NONAI[c]);
   const f=frame("cShift",560,250,{t:14,r:mob?50:60,b:26,l:96});const xt=niceTicks(0,12,mob?3:6);
   const x=v=>f.m.l+v/xt[xt.length-1]*f.iw, rh=f.ih/rows.length;
   xt.forEach(t=>{el("line",{x1:x(t),x2:x(t),y1:f.m.t,y2:f.H-f.m.b,stroke:"var(--grid)"},f.svg);const tx=el("text",{x:x(t),y:f.H-f.m.b+14,"text-anchor":"middle"},f.svg);tx.textContent=t+"%";});
@@ -875,14 +881,14 @@ function renderShift(){
   legend("lgShift",[{k:"Start of window",c:"transparent"},{k:"End of window",c:"var(--text-secondary)"}],true);
   const L=document.getElementById("lgShift").firstChild.querySelector("i");L.style.cssText="display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--text-secondary);background:transparent";
   document.getElementById("lgShift").children[1].querySelector("i").style.borderRadius="50%";
-  document.getElementById("tkShift").textContent=`Infosys's AI share nearly doubled (${f1(CORE.Infosys.ai_share_start_pct)}% → ${f1(CORE.Infosys.ai_share_end_pct)}%) within a year. AI is quickly becoming a tenth of revenue at the Indian leaders.`;
+  document.getElementById("tkShift").textContent=`Infosys's AI share nearly doubled (${f1(NONAI.Infosys.ai_share_start_pct)}% → ${f1(NONAI.Infosys.ai_share_end_pct)}%) within a year. AI is quickly becoming a tenth of revenue at the Indian leaders.`;
 }
 
 /* ---------- Positioning ---------- */
 function renderPos(){
   const pts=COS.map(c=>({c,x:aiOf(c)/MS[c].revenue_runrate_usd_bn*100,y:MS[c].yoy_cc_pct,s:MS[c].revenue_runrate_usd_bn,r:5+Math.sqrt(MS[c].revenue_runrate_usd_bn)*1.6,hollow:POOL[c].evidence_grade==="C",tip:[{k:"AI share of revenue",v:f1(aiOf(c)/MS[c].revenue_runrate_usd_bn*100)+"%",c:COL[c]},{k:"Growth YoY CC",v:pct(MS[c].yoy_cc_pct)},{k:"Revenue run-rate",v:"$"+f1(MS[c].revenue_runrate_usd_bn)+" bn"},{k:"AI grade",v:POOL[c].evidence_grade}]}));
   scatter("cPos",pts,{min:0,max:12,n:6,fmt:t=>t+"%",label:"AI share of revenue →"},{min:0,max:12});
-  document.getElementById("tkPos").textContent=`The two most AI-intensive firms, Infosys and TCS, are among the slowest growers. Rank correlation is ${rho(ST.spearman_ai_intensity_vs_growth_all8)} across all eight and ${rho(ST.spearman_ai_intensity_vs_growth_disclosers)} across the four disclosers: AI revenue is not yet a growth signal.`;
+  document.getElementById("tkPos").textContent=`The two most AI-intensive firms, Infosys and TCS, are among the slowest growers. Rank correlation is ${rho(ST.spearman_ai_intensity_vs_growth_all8)} across all eight and ${rho(ST.spearman_ai_intensity_vs_growth_disclosers)} across the four disclosers: AI services revenue is not yet a growth signal.`;
 }
 function renderMom(){
   const pts=COS.map(c=>({c,x:MOM[c].p1_events,y:MS[c].yoy_cc_pct,s:MS[c].revenue_runrate_usd_bn,r:7,hollow:false,tip:[{k:"Project 1 verified events",v:String(MOM[c].p1_events),c:COL[c]},{k:"Frontier-lab ties",v:MOM[c].frontier_labs},{k:"Partnerships",v:String(MOM[c].partnerships)},{k:"Growth YoY CC",v:pct(MS[c].yoy_cc_pct)}]}));
@@ -904,27 +910,27 @@ function renderScore(){
 }
 
 /* ---------- Scenarios ---------- */
-function simCalc(a,c){const ai=CAL.start_ai_usd_bn*Math.pow(1+a/100,4),core=CAL.start_core_usd_bn*Math.pow(1+c/100,4),tot=ai+core;
-  const need=(CAL.start_total_usd_bn-core)>0?(Math.pow((CAL.start_total_usd_bn-core)/CAL.start_ai_usd_bn,1/4)-1)*100:null;
-  return {ai,core,tot,cagr:(Math.pow(tot/CAL.start_total_usd_bn,1/4)-1)*100,share:ai/tot*100,need,
-    path:[0,1,2,3,4].map(k=>CAL.start_ai_usd_bn*Math.pow(1+a/100,k)+CAL.start_core_usd_bn*Math.pow(1+c/100,k))};}
+function simCalc(a,c){const ai=CAL.start_ai_usd_bn*Math.pow(1+a/100,4),trad=CAL.start_non_ai_usd_bn*Math.pow(1+c/100,4),tot=ai+trad;
+  const need=(CAL.start_total_usd_bn-trad)>0?(Math.pow((CAL.start_total_usd_bn-trad)/CAL.start_ai_usd_bn,1/4)-1)*100:null;
+  return {ai,trad,tot,cagr:(Math.pow(tot/CAL.start_total_usd_bn,1/4)-1)*100,share:ai/tot*100,need,
+    path:[0,1,2,3,4].map(k=>CAL.start_ai_usd_bn*Math.pow(1+a/100,k)+CAL.start_non_ai_usd_bn*Math.pow(1+c/100,k))};}
 function renderSim(){
   if(!state.sim)state.sim=simDefault(state.scen);
-  const sA=document.getElementById("sAi"),sC=document.getElementById("sCore");sA.value=state.sim.ai;sC.value=state.sim.core;
-  document.getElementById("vAi").textContent=state.sim.ai+"%";document.getElementById("vCore").textContent=(state.sim.core>0?"+":"")+state.sim.core+"%";
-  const r=simCalc(state.sim.ai,state.sim.core), O=document.getElementById("simOut");O.replaceChildren();
+  const sA=document.getElementById("sAi"),sC=document.getElementById("sTrad");sA.value=state.sim.ai;sC.value=state.sim.trad;
+  document.getElementById("vAi").textContent=state.sim.ai+"%";document.getElementById("vTrad").textContent=(state.sim.trad>0?"+":"")+state.sim.trad+"%";
+  const r=simCalc(state.sim.ai,state.sim.trad), O=document.getElementById("simOut");O.replaceChildren();
   const mkt=ST.gartner_it_services_growth_2026_pct;
   [{l:"Total revenue in 2030",v:"$"+f0(r.tot)+" bn",s:"from $"+f0(CAL.start_total_usd_bn)+" bn today"},
    {l:"Growth a year, 2026–30",v:pct(r.cagr),s:r.cagr<mkt?"below the market's "+pct(mkt):"at or above the market",neg:r.cagr<0},
-   {l:"AI share of revenue, 2030",v:f0(r.share)+"%",s:"$"+f0(r.ai)+" bn AI · $"+f0(r.core)+" bn core"},
-   {l:"AI growth needed to stand still",v:r.need==null?"0%":f0(Math.max(0,r.need))+"% a year",s:r.need==null||r.need<=0?"core alone holds revenue flat":"to offset the shrinking core"}]
+   {l:"AI share of revenue, 2030",v:f0(r.share)+"%",s:"$"+f0(r.ai)+" bn AI · $"+f0(r.trad)+" bn traditional"},
+   {l:"AI growth needed to stand still",v:r.need==null?"0%":f0(Math.max(0,r.need))+"% a year",s:r.need==null||r.need<=0?"traditional services alone hold revenue flat":"to offset shrinking traditional services"}]
   .forEach(x=>{const d=h("div",{class:"so"});d.appendChild(h("div",{class:"l"},x.l));const v=h("div",{class:"v"},x.v);if(x.neg)v.style.color="var(--neg)";d.appendChild(v);d.appendChild(h("div",{class:"s"},x.s));O.appendChild(d);});
-  const pre=simDefault(state.scen),mod=pre.ai!==state.sim.ai||pre.core!==state.sim.core;
+  const pre=simDefault(state.scen),mod=pre.ai!==state.sim.ai||pre.trad!==state.sim.trad;
   document.getElementById("tkSim").textContent=mod?`Your settings give $${f0(r.tot)} bn by 2030 (${pct(r.cagr)} a year). Move the sliders to test what it takes to beat the market.`:`The sliders start at the ${state.scen} case's average rates. Move them to test what it takes to beat the market; your path appears as a dotted line below.`;
 }
-["sAi","sCore"].forEach(id=>document.getElementById(id).addEventListener("input",e=>{state.sim=state.sim||simDefault(state.scen);state.sim[id==="sAi"?"ai":"core"]=+e.target.value;renderSim();renderScen();}));
+["sAi","sTrad"].forEach(id=>document.getElementById(id).addEventListener("input",e=>{state.sim=state.sim||simDefault(state.scen);state.sim[id==="sAi"?"ai":"trad"]=+e.target.value;renderSim();renderScen();}));
 function renderScen(){
-  const yrs=[2026,2027,2028,2029,2030], sim=state.sim?simCalc(state.sim.ai,state.sim.core):null, mob=isMob();
+  const yrs=[2026,2027,2028,2029,2030], sim=state.sim?simCalc(state.sim.ai,state.sim.trad):null, mob=isMob();
   const all=D.scenarios.map(r=>r.total_usd_bn).concat(sim?sim.path:[]);
   const endLabs=["Bear","Base","Bull"].map(sn=>{const l=D.scenarios.filter(r=>r.scenario===sn).slice(-1)[0];return mob?(sn+" $"+f0(l.total_usd_bn)+"bn"):(sn+" $"+f0(l.total_usd_bn)+"bn · "+pct(l.cagr_2026_2030_pct));});
   if(sim)endLabs.push(mob?("Yours $"+f0(sim.tot)+"bn"):("Yours $"+f0(sim.tot)+"bn · "+pct(sim.cagr)));
@@ -947,15 +953,15 @@ function renderScen(){
   legend("lgScen",[...["Bear","Base","Bull"].map(s=>({k:s+(s===state.scen?" (selected)":""),c:SCOL[s]})),{k:"Your scenario (dotted)",c:"var(--text-primary)"}]);
   const s30=D.scenarios.find(r=>r.scenario===state.scen&&r.year===2030);
   document.getElementById("tkScen").textContent=`${state.scen}: $${f0(s30.total_usd_bn)} bn by 2030 (${pct(s30.cagr_2026_2030_pct)} a year), with AI at ${f1(s30.ai_share_pct)}% of revenue. Even the Bull case grows slower than the IT services market (${pct(ST.gartner_it_services_growth_2026_pct)} in 2026). ${LEV[state.scen].story}`;
-  document.getElementById("ftScen").textContent="Levers (2027→2030): "+["Bear","Base","Bull"].map(s=>`${s}: AI ${LEV[s].ai_growth.map(v=>Math.round(v*100)).join("/")}%, core ${LEV[s].core_growth.map(v=>(v*100).toFixed(1)).join("/")}%`).join(" · ")+". Start: $"+f1(CAL.start_ai_usd_bn)+" bn AI of $"+f1(CAL.start_total_usd_bn)+" bn total.";
-  table("tScen",["Scenario","Year","AI $bn","Core $bn","Total $bn","AI share","Growth","AI growth needed for flat total"],D.scenarios.map(r=>[r.scenario,r.year,f1(r.ai_usd_bn),f1(r.core_usd_bn),f1(r.total_usd_bn),f1(r.ai_share_pct)+"%",r.total_growth_pct==null?"–":pct(r.total_growth_pct),r.ai_growth_needed_for_flat_total_pct==null?"–":f1(r.ai_growth_needed_for_flat_total_pct)+"%"]),[2,3,4,5,6,7]);
+  document.getElementById("ftScen").textContent="Levers (2027→2030): "+["Bear","Base","Bull"].map(s=>`${s}: AI ${LEV[s].ai_growth.map(v=>Math.round(v*100)).join("/")}%, traditional ${LEV[s].non_ai_growth.map(v=>(v*100).toFixed(1)).join("/")}%`).join(" · ")+". Start: $"+f1(CAL.start_ai_usd_bn)+" bn AI of $"+f1(CAL.start_total_usd_bn)+" bn total.";
+  table("tScen",["Scenario","Year","AI $bn","Traditional $bn","Total $bn","AI share","Growth","AI growth needed for flat total"],D.scenarios.map(r=>[r.scenario,r.year,f1(r.ai_usd_bn),f1(r.non_ai_usd_bn),f1(r.total_usd_bn),f1(r.ai_share_pct)+"%",r.total_growth_pct==null?"–":pct(r.total_growth_pct),r.ai_growth_needed_for_flat_total_pct==null?"–":f1(r.ai_growth_needed_for_flat_total_pct)+"%"]),[2,3,4,5,6,7]);
 }
 
 /* ---------- Hypotheses cards ---------- */
 function renderHyp(){
   const H=document.getElementById("hcards");H.replaceChildren();const pt=poolTot();
-  const K={H1:{n:"$"+f1(pt)+" bn",t:"AI revenue run-rate, "+f1(pt/revTot*100)+"% of revenue",go:"monetise"},
-    H2:{n:pct(CORE.Infosys.core_growth_annualised_pct),t:"Infosys core growth a year (TCS "+pct(CORE.TCS.core_growth_annualised_pct)+")",go:"core"},
+  const K={H1:{n:"$"+f1(pt)+" bn",t:"AI services revenue run-rate, "+f1(pt/revTot*100)+"% of revenue",go:"monetise"},
+    H2:{n:pct(NONAI.Infosys.non_ai_growth_annualised_pct),t:"Infosys traditional services growth a year (TCS "+pct(NONAI.TCS.non_ai_growth_annualised_pct)+")",go:"trad"},
     H3:{n:"ρ "+rho(ST.spearman_ai_intensity_vs_growth_all8),t:"AI share vs growth, 8 firms (p "+ST.p_value_ai_intensity_vs_growth_all8+")",go:"position"},
     H4:{n:(ST.median_decoupling_gap_pp>0?"+":"")+ST.median_decoupling_gap_pp+" pp",t:"median gap: revenue minus headcount growth",go:"position"},
     H5:{n:"ρ "+rho(ST.spearman_p1_events_vs_growth),t:"announcements vs growth (p "+ST.p_value_p1_events_vs_growth+", n=8)",go:"position"}};
@@ -972,7 +978,7 @@ function renderHyp(){
   const s=h("article",{class:"hc sum"});s.appendChild(h("span",{class:"id"},"OVERALL"));
   const dots=h("div",{class:"dots"});D.hypotheses.forEach(r=>{const ok=/^supported/i.test(r.verdict);const d=h("span",{class:"dot"+(ok?" ok":""),title:r.id+": "+r.verdict.split(":")[0]},r.id);dots.appendChild(d);});s.appendChild(dots);
   s.appendChild(h("div",{class:"q"},`${yes} of ${D.hypotheses.length} supported, ${no} not (yet)`));
-  s.appendChild(h("div",{class:"sw"},"AI is real money but is replacing core revenue at TCS and Infosys, and neither AI intensity nor announcements predict growth."));
+  s.appendChild(h("div",{class:"sw"},"AI is real money but is replacing traditional services revenue at TCS and Infosys, and neither AI intensity nor announcements predict growth."));
   H.appendChild(s);
 }
 
@@ -982,7 +988,7 @@ function renderFocus(){const g=document.getElementById("coFilter");[...g.querySe
   b.addEventListener("click",()=>{state.co=c;renderFocus();applyFocus();});g.appendChild(b);});}
 function applyFocus(){document.querySelectorAll("[data-co]").forEach(e=>{e.style.opacity=(state.co==="All"||e.dataset.co===state.co)?"":"0.15";});
   document.querySelectorAll("#tScore tbody tr").forEach(tr=>{tr.style.opacity=(state.co==="All"||tr.firstChild.textContent===state.co)?"":"0.35";});}
-const R={overview:[renderFlow,renderMix8,renderBridges,renderImpl],market:[renderSizing,renderTree,renderGrowth],monetise:[renderPool,renderIndex,renderTs,renderGrade],core:[renderBridges,renderShift,renderCore],position:[renderPos,renderMom,renderProd,renderScore],scenarios:[renderSim,renderScen,renderMix],hyp:[renderHyp],method:[]};
+const R={overview:[renderFlow,renderMix8,renderBridges,renderImpl],market:[renderSizing,renderTree,renderGrowth],monetise:[renderPool,renderIndex,renderTs,renderGrade],trad:[renderBridges,renderShift,renderTrad],position:[renderPos,renderMom,renderProd,renderScore],scenarios:[renderSim,renderScen,renderMix],hyp:[renderHyp],method:[]};
 function renderAll(){renderFilters();renderKpis();(R[state.tab]||[]).forEach(fn=>fn());shortenTakeaways();applyFocus();alignRows();}
 let lastW=0;addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>{const w=wrapW();if(w!==lastW){lastW=w;renderAll();}else alignRows();},150);});
 addEventListener("beforeprint",()=>{Object.values(R).flat().forEach(fn=>{try{fn();}catch(e){}});});

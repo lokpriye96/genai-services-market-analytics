@@ -19,9 +19,9 @@
   "scenario_calibration": {
     "start_ai_usd_bn": 15.8,
     "start_total_usd_bn": 207.8,
-    "start_core_usd_bn": 192.0,
+    "start_non_ai_usd_bn": 192.0,
     "observed_ai_growth": "TCS +72% in three quarters; HCLTech +78% YoY CC; Accenture tripled in FY25",
-    "observed_core_growth": "Infosys -5.9%/yr, TCS -3.6%/yr, HCLTech -0.5%/yr (2025-26); Accenture +4.7% (FY25)",
+    "observed_non_ai_growth": "Infosys -5.9%/yr, TCS -3.6%/yr, HCLTech -0.5%/yr (2025-26); Accenture +4.7% (FY25)",
     "deflation_benchmarks": "Kotak 3-3.5%/yr through FY29; HCLTech 2-3%; analysts 10-15% cumulative over 3-5 years",
     "gartner_it_services_growth_2026_pct": 8.69
   }

@@ -32,7 +32,7 @@ Open the **Model** view and create these relationships. All are one-to-many, sin
 | dim_company | fact_ai_pool | company |
 | dim_company | fact_ai_timeseries | company |
 | dim_company | fact_p1_events | company |
-| dim_company | fact_core_vs_ai | company |
+| dim_company | fact_non_ai_vs_ai | company |
 
 `dim_ai_case` and `dim_scenario` stay **disconnected**. They only drive slicers, which DAX reads with `SELECTEDVALUE`.
 
@@ -92,8 +92,8 @@ CALCULATE ( SUM ( fact_scenarios[total_usd_bn] ), fact_scenarios[scenario] = [Se
 Scenario AI ($bn) =
 CALCULATE ( SUM ( fact_scenarios[ai_usd_bn] ), fact_scenarios[scenario] = [Selected Scenario] )
 
-Scenario Core ($bn) =
-CALCULATE ( SUM ( fact_scenarios[core_usd_bn] ), fact_scenarios[scenario] = [Selected Scenario] )
+Scenario Traditional ($bn) =
+CALCULATE ( SUM ( fact_scenarios[non_ai_usd_bn] ), fact_scenarios[scenario] = [Selected Scenario] )
 
 Scenario 2030 Total ($bn) =
 CALCULATE ( [Scenario Total ($bn)], fact_scenarios[year] = 2030 )
@@ -125,7 +125,7 @@ Use one theme colour per company, matching the web dashboard (**Format → Data 
 
 ### Page 2: Is AI adding or replacing?
 
-- **Clustered column:** axis `fact_core_vs_ai[company]`, values `total_growth_annualised_pct` and `core_growth_annualised_pct` (set the summarisation to *Don't summarize* / Average).
+- **Clustered column:** axis `fact_non_ai_vs_ai[company]`, values `total_growth_annualised_pct` and `non_ai_growth_annualised_pct` (set the summarisation to *Don't summarize* / Average).
 - **Line chart:** x `fact_ai_timeseries[quarter_end]`, y `ai_annualised_usd_m` (Sum), legend company. Add a filter to drop rows where `ai_annualised_usd_m` is blank.
 - **Text box** with the H2 finding (see the README).
 
@@ -140,7 +140,7 @@ Use one theme colour per company, matching the web dashboard (**Format → Data 
 
 - **Slicer:** `dim_scenario[scenario]`.
 - **Line chart:** x `fact_scenarios[year]`, y Sum of `total_usd_bn`, legend `fact_scenarios[scenario]`.
-- **Stacked column:** x `fact_scenarios[year]`, values `Scenario Core ($bn)` and `Scenario AI ($bn)`.
+- **Stacked column:** x `fact_scenarios[year]`, values `Scenario Traditional ($bn)` and `Scenario AI ($bn)`.
 - **Card:** `Scenario 2030 Total ($bn)`.
 - **Table:** `hypotheses` (id, hypothesis, verdict, so_what).
 
@@ -155,7 +155,7 @@ Use one theme colour per company, matching the web dashboard (**Format → Data 
 | Company-based AI %, Mid | **73.7%** |
 | Share of Eight %, Accenture | **36.0%** |
 | AI Run-rate, Mid: Accenture / TCS / Infosys | **5.50 / 3.10 / 2.16** |
-| Core growth p.a.: Infosys / TCS / HCLTech / Accenture | **−5.9% / −3.6% / −0.5% / +4.7%** |
+| Traditional services growth p.a.: Infosys / TCS / HCLTech / Accenture | **−5.9% / −3.6% / −0.5% / +4.7%** |
 | Book-to-bill: TCS / Tech Mahindra | **1.26 / 0.60** |
 | P1 Events (all) | **70** |
 | Scenario 2030 Total: Bear / Base / Bull | **205.2 / 233.3 / 264.1** |
