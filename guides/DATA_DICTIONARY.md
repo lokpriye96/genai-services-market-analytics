@@ -1,6 +1,6 @@
 # Data dictionary
 
-All money is in **USD millions** unless a column ends in `_bn`.
+All monetary values are in **USD millions** unless a column ends in `_bn`.
 
 - **Run-rate** = latest quarter × 4.
 - **Latest quarter** = calendar Q3 2026 (Accenture: Q4 FY26, Jun–Aug 2026; the others Jul–Sep 2026).

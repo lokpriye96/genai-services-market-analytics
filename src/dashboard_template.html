@@ -706,7 +706,7 @@ function renderKpis(){
   tiles.forEach(t=>{const d=h("button",{class:"tile",type:"button","aria-label":t.lab+": "+t.val+". Open details"});d.style.setProperty("--ac","var("+t.ac+")");d.appendChild(h("span",{class:"go","aria-hidden":"true"},"→"));d.appendChild(h("span",{class:"tic","aria-hidden":"true"},t.ic));d.appendChild(h("div",{class:"lab"},t.lab));const v=h("div",{class:"val"},t.val);if(t.neg)v.style.color="var(--neg)";d.appendChild(v);d.appendChild(h("div",{class:"sub"},t.sub));d.addEventListener("click",()=>{showTab(t.go,true);scrollTo({top:document.querySelector(".tabs").offsetTop-4,behavior:"smooth"});});K.appendChild(d);});
 }
 
-/* ---------- Overview: market-to-money flow ---------- */
+/* ---------- Overview: market-to-revenue flow ---------- */
 function renderFlow(){
   const IT=SN.gartner_it_services_2026_usd_bn, G=D.sizing[0].value_usd_bn, V=SN.implied_vendor_labelled_usd_bn, E=poolTot();
   const steps=[
@@ -719,7 +719,7 @@ function renderFlow(){
   steps.forEach((st,i)=>{const d=h("div",{class:"fstep"});if(st.r){const r=h("span",{class:"fratio",title:"Share of the previous step"},st.r);d.appendChild(r);}
     const fv=h("div",{class:"fv"},st.v);fv.style.color=i?st.c:"var(--text-primary)";d.appendChild(fv);d.style.setProperty("--ac",st.c);d.appendChild(h("div",{class:"fl"},st.l));d.appendChild(h("div",{class:"fs"},st.s));
     const b=h("div",{class:"fbar"}),bi=h("i");bi.style.width=Math.max(1.5,st.w*100)+"%";bi.style.background=st.c;b.appendChild(bi);d.appendChild(b);F.appendChild(d);});
-  document.getElementById("tkFlow").textContent=`Of $${(IT/1000).toFixed(2)} tn spent on IT services, Gartner calls $${f0(G)} bn "AI services", but vendors themselves report only about $${f0(V)} bn as AI. The eight leaders earn $${f1(E)} bn of it: real money, but still a small slice of their business.`;
+  document.getElementById("tkFlow").textContent=`Of $${(IT/1000).toFixed(2)} tn spent on IT services, Gartner calls $${f0(G)} bn "AI services", but vendors themselves report only about $${f0(V)} bn as AI. The eight leaders earn $${f1(E)} bn of it: real revenue, but still a small slice of their business.`;
 }
 
 /* ---------- Overview: revenue share vs AI share ribbons ---------- */
@@ -978,7 +978,7 @@ function renderHyp(){
   const s=h("article",{class:"hc sum"});s.appendChild(h("span",{class:"id"},"OVERALL"));
   const dots=h("div",{class:"dots"});D.hypotheses.forEach(r=>{const ok=/^supported/i.test(r.verdict);const d=h("span",{class:"dot"+(ok?" ok":""),title:r.id+": "+r.verdict.split(":")[0]},r.id);dots.appendChild(d);});s.appendChild(dots);
   s.appendChild(h("div",{class:"q"},`${yes} of ${D.hypotheses.length} supported, ${no} not (yet)`));
-  s.appendChild(h("div",{class:"sw"},"AI is real money but is replacing traditional services revenue at TCS and Infosys, and neither AI intensity nor announcements predict growth."));
+  s.appendChild(h("div",{class:"sw"},"AI services revenue is real but is replacing traditional services revenue at TCS and Infosys, and neither AI intensity nor announcements predict growth."));
   H.appendChild(s);
 }
 

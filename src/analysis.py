@@ -83,7 +83,7 @@ def hypotheses(con) -> tuple[pd.DataFrame, dict]:
     pool = pd.read_csv(RES / "02_ai_pool.csv").set_index("company")
     trad = pd.read_csv(RES / "03_non_ai_vs_ai.csv").set_index("company")
     prod = pd.read_csv(RES / "04_productivity.csv").set_index("company")
-    mom = pd.read_csv(RES / "05_momentum_vs_money.csv").set_index("company")
+    mom = pd.read_csv(RES / "05_momentum_vs_revenue.csv").set_index("company")
     share = pd.read_csv(RES / "01_market_share.csv")
 
     rho_ai_growth = spearman(mom.ai_share_of_revenue_pct, mom.revenue_yoy_cc_pct)
@@ -245,7 +245,7 @@ def main() -> None:
 
     sql = {p.stem: pd.read_csv(p) for p in RES.glob("*.csv")}
     snap = json.loads((ROOT / "data" / "raw" / "p1_snapshot.json").read_text())
-    (OUT / "facts.json").write_text(json.dumps(text_facts(stats, sql["05_momentum_vs_money"], snap), indent=2, ensure_ascii=False) + "\n")
+    (OUT / "facts.json").write_text(json.dumps(text_facts(stats, sql["05_momentum_vs_revenue"], snap), indent=2, ensure_ascii=False) + "\n")
     bundle = {
         "p1_snapshot": snap,
         "as_of": "2026-11-12",
@@ -253,7 +253,7 @@ def main() -> None:
         "ai_pool": sql["02_ai_pool"].to_dict("records"),
         "non_ai_vs_ai": sql["03_non_ai_vs_ai"].to_dict("records"),
         "productivity": sql["04_productivity"].to_dict("records"),
-        "momentum": sql["05_momentum_vs_money"].to_dict("records"),
+        "momentum": sql["05_momentum_vs_revenue"].to_dict("records"),
         "scorecard": sql["06_scorecard"].to_dict("records"),
         "ai_timeseries": q(con, "SELECT * FROM fact_ai_timeseries").to_dict("records"),
         "ai_assumptions": q(con, "SELECT company, method, evidence_grade, rationale FROM fact_ai_pool").to_dict("records"),

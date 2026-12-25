@@ -19,7 +19,7 @@
 
 > **How big is the GenAI services revenue pool, who is actually monetising it, and is AI growing IT services firms or eating into their traditional services business?**
 
-Project 1 tracked *what* eight IT services leaders announced about GenAI: partnerships, acquisitions and deals. This project follows the money. It asks whether those announcements show up as revenue, and whether that revenue is net-new or simply replaces older work at lower prices ("AI deflation").
+Project 1 tracked *what* eight IT services leaders announced about GenAI: partnerships, acquisitions and deals. This project asks whether those announcements show up as revenue, and whether that revenue is net-new or simply replaces older work at lower prices ("AI deflation").
 
 **The eight firms:** Accenture, TCS, Infosys, HCLTech, Cognizant, Capgemini, Wipro, Tech Mahindra.
 
@@ -49,7 +49,7 @@ Project 1 tracked *what* eight IT services leaders announced about GenAI: partne
 | 3 | **"AI market size" is a definition choice.** Gartner's $576.5 bn AI services market is ~4.1× the ~$142 bn that vendors actually label as AI. The eight firms hold only 2.7% of Gartner's figure. | `outputs/analysis/market_sizing.csv` |
 | 4 | **More AI services revenue is not (yet) more growth.** The most AI-intensive firms (Infosys, TCS) are among the slowest growers. Spearman ρ = <!--f:rho_ai_growth-->−0.05<!--/f--> across all eight (p≈<!--f:p_ai_growth-->0.91<!--/f-->); the four disclosers cannot be tested for significance. | Positioning chart |
 | 5 | **Growth trails the market forecast.** The eight grew +5.1% YoY in USD against Gartner's +8.7% 2026 IT services forecast. The periods differ (fiscal quarters vs a calendar-year forecast), and Capgemini's growth includes WNS. | `sql/01_market_share.sql` |
-| 6 | **Announcements do not predict money.** Project 1 event counts correlate <!--f:rho_events_growth-->−0.45<!--/f--> with growth (n=8, p≈<!--f:p_events_growth-->0.27<!--/f-->, not significant). The most active announcers (<!--f:busiest_announcers-->TCS, Cognizant, then HCLTech and Wipro<!--/f-->) all grew under <!--f:busiest_growth_ceiling-->5%<!--/f--><!--f:fastest_grower_note-->, while Capgemini, with the fewest events, grew fastest<!--/f-->. | `sql/05_momentum_vs_money.sql` |
+| 6 | **Announcements do not predict revenue growth.** Project 1 event counts correlate <!--f:rho_events_growth-->−0.45<!--/f--> with growth (n=8, p≈<!--f:p_events_growth-->0.27<!--/f-->, not significant). The most active announcers (<!--f:busiest_announcers-->TCS, Cognizant, then HCLTech and Wipro<!--/f-->) all grew under <!--f:busiest_growth_ceiling-->5%<!--/f--><!--f:fastest_grower_note-->, while Capgemini, with the fewest events, grew fastest<!--/f-->. | `sql/05_momentum_vs_revenue.sql` |
 | 7 | **Little sign yet of non-linear growth.** The median gap between revenue growth and headcount growth is only +1.4pp. Tech Mahindra is the exception (+6.9% revenue per employee). | `sql/04_productivity.sql` |
 
 **So what:** judge AI by traditional services growth and book-to-bill, not by the AI services revenue line or partnership headlines. With ~$190 bn of traditional services revenue shrinking, AI must grow ~7–9% a year just to hold total revenue flat.
@@ -104,7 +104,7 @@ The test and evidence for each are in `outputs/analysis/hypotheses.csv` and on t
 
 | Deliverable | Where |
 |---|---|
-| Interactive web dashboard: 8 tabs (overview, market, AI monetisation, AI vs traditional services, positioning, 2030 scenario builder, hypotheses, method), market-to-money flow, revenue bridge, AI-share ribbons, treemap, filters, tooltips, table views, dark mode | `docs/index.html` → GitHub Pages |
+| Interactive web dashboard: 8 tabs (overview, market, AI monetisation, AI vs traditional services, positioning, 2030 scenario builder, hypotheses, method), market-to-revenue flow, revenue bridge, AI-share ribbons, treemap, filters, tooltips, table views, dark mode | `docs/index.html` → GitHub Pages |
 | Excel model: inputs, 300+ live formulas, Low/Mid/High and scenario dropdowns, checks sheet, Project 1 COUNTIFS join | `outputs/GenAI_Services_Market_Model.xlsx` |
 | Power BI star schema and step-by-step build guide with DAX and expected values | `powerbi/`, `guides/POWERBI_GUIDE.md` |
 | One-slide executive summary | `outputs/Executive_Summary.pptx` / `.pdf` |
